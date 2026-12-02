@@ -394,6 +394,8 @@ from .error_code import ErrorCode
 from .error_envelope import ErrorEnvelope
 from .error_info import ErrorInfo
 from .error_info_metadata_type_0 import ErrorInfoMetadataType0
+from .error_log_detail import ErrorLogDetail
+from .error_log_detail_response import ErrorLogDetailResponse
 from .error_response import ErrorResponse
 from .event_category import EventCategory
 from .event_media import EventMedia
@@ -4311,6 +4313,8 @@ __all__ = (
     "ErrorEnvelope",
     "ErrorInfo",
     "ErrorInfoMetadataType0",
+    "ErrorLogDetail",
+    "ErrorLogDetailResponse",
     "ErrorResponse",
     "EventCategory",
     "EventMedia",
