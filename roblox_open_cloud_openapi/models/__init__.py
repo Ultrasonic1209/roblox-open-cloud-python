@@ -1183,7 +1183,6 @@ from .roblox_account_information_api_models_verify_email_response import (
 from .roblox_account_information_api_models_verify_phone_request import (
     RobloxAccountInformationApiModelsVerifyPhoneRequest,
 )
-from .roblox_account_information_api_roblox_badge_response import RobloxAccountInformationApiRobloxBadgeResponse
 from .roblox_account_settings_api_current_emails_response import RobloxAccountSettingsApiCurrentEmailsResponse
 from .roblox_account_settings_api_email_response import RobloxAccountSettingsApiEmailResponse
 from .roblox_account_settings_api_models_accounts_settings_metadata_model import (
@@ -4960,7 +4959,6 @@ __all__ = (
     "RobloxAccountInformationApiModelsVerifyEmailRequest",
     "RobloxAccountInformationApiModelsVerifyEmailResponse",
     "RobloxAccountInformationApiModelsVerifyPhoneRequest",
-    "RobloxAccountInformationApiRobloxBadgeResponse",
     "RobloxAccountSettingsApiCurrentEmailsResponse",
     "RobloxAccountSettingsApiEmailResponse",
     "RobloxAccountSettingsApiModelsAccountsSettingsMetadataModel",

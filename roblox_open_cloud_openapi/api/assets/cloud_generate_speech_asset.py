@@ -23,7 +23,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response
 
 """
-{'x-long-running-operation-parameters': {'metadata': {'$ref': '#/components/schemas/GenerateSpeechAssetMetadata'}, 'response': {'$ref': '#/components/schemas/GenerateSpeechAssetResponse'}}, 'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'SECOND', 'maxInPeriod': 4}, 'perOauth2Authorization': {'period': 'SECOND', 'maxInPeriod': 4}}, 'x-roblox-scopes': [{'name': 'universe:write', 'targetResourceSpecifier': 'universes'}, {'name': 'asset:read', 'targetResourceSpecifier': ''}, {'name': 'asset:write', 'targetResourceSpecifier': ''}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
+{'x-long-running-operation-parameters': {'metadata': {'$ref': '#/components/schemas/GenerateSpeechAssetMetadata'}, 'response': {'$ref': '#/components/schemas/GenerateSpeechAssetResponse'}}, 'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'SECOND', 'maxInPeriod': 4}, 'perOauth2Authorization': {'period': 'SECOND', 'maxInPeriod': 4}}, 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
 """
 
 

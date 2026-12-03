@@ -96,7 +96,9 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """Deletes the specified entry. Unlike standard data stores, which mark entries for deletion, ordered
+    """Delete Ordered Data Store Entry
+
+     Deletes the specified entry. Unlike standard data stores, which mark entries for deletion, ordered
     data store entries are deleted immediately.
 
     Args:
@@ -138,7 +140,9 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """Deletes the specified entry. Unlike standard data stores, which mark entries for deletion, ordered
+    """Delete Ordered Data Store Entry
+
+     Deletes the specified entry. Unlike standard data stores, which mark entries for deletion, ordered
     data store entries are deleted immediately.
 
     Args:

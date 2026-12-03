@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 from urllib.parse import quote
 
 if TYPE_CHECKING:
@@ -33,6 +33,8 @@ if sys.version_info >= (3, 13):
 else:
     from typing_extensions import deprecated
 
+from ...models.roblox_badges_api_badge_award_response import RobloxBadgesApiBadgeAwardResponse
+
 
 def _get_kwargs(
     user_id: int,
@@ -50,12 +52,21 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | None:
+def _parse_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Any | RobloxBadgesApiBadgeAwardResponse | None:
     if response.status_code == 200:
-        return None
+        response_200 = RobloxBadgesApiBadgeAwardResponse.from_dict(response.json())
+
+        return response_200
+
+    if response.status_code == 204:
+        response_204 = cast(Any, None)
+        return response_204
 
     if response.status_code == 404:
-        return None
+        response_404 = cast(Any, None)
+        return response_404
 
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
@@ -63,7 +74,9 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any]:
+def _build_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[Any | RobloxBadgesApiBadgeAwardResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -80,7 +93,7 @@ def sync_detailed(
     badge_id: int,
     *,
     client: AuthenticatedClient,
-) -> Response[Any]:
+) -> Response[Any | RobloxBadgesApiBadgeAwardResponse]:
     """Gets timestamp for when a single badge was awarded to a user.
 
      Returns 204 when the user has not been awarded the badge or the badge is filtered from view.
@@ -94,7 +107,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any]
+        Response[Any | RobloxBadgesApiBadgeAwardResponse]
     """
 
     kwargs = _get_kwargs(
@@ -112,12 +125,12 @@ def sync_detailed(
 @deprecated(
     "Roblox has deprecated this endpoint. See documentation: https://create.roblox.com/docs/cloud/reference/features/badges#badges_get_v1_users__userId__badges__badgeId__awarded_date"
 )
-async def asyncio_detailed(
+def sync(
     user_id: int,
     badge_id: int,
     *,
     client: AuthenticatedClient,
-) -> Response[Any]:
+) -> Any | RobloxBadgesApiBadgeAwardResponse | None:
     """Gets timestamp for when a single badge was awarded to a user.
 
      Returns 204 when the user has not been awarded the badge or the badge is filtered from view.
@@ -131,7 +144,39 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any]
+        Any | RobloxBadgesApiBadgeAwardResponse
+    """
+
+    return sync_detailed(
+        user_id=user_id,
+        badge_id=badge_id,
+        client=client,
+    ).parsed
+
+
+@deprecated(
+    "Roblox has deprecated this endpoint. See documentation: https://create.roblox.com/docs/cloud/reference/features/badges#badges_get_v1_users__userId__badges__badgeId__awarded_date"
+)
+async def asyncio_detailed(
+    user_id: int,
+    badge_id: int,
+    *,
+    client: AuthenticatedClient,
+) -> Response[Any | RobloxBadgesApiBadgeAwardResponse]:
+    """Gets timestamp for when a single badge was awarded to a user.
+
+     Returns 204 when the user has not been awarded the badge or the badge is filtered from view.
+
+    Args:
+        user_id (int):
+        badge_id (int):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Any | RobloxBadgesApiBadgeAwardResponse]
     """
 
     kwargs = _get_kwargs(
@@ -142,3 +187,37 @@ async def asyncio_detailed(
     response = await client.get_async_httpx_client().request(**kwargs)
 
     return _build_response(client=client, response=response)
+
+
+@deprecated(
+    "Roblox has deprecated this endpoint. See documentation: https://create.roblox.com/docs/cloud/reference/features/badges#badges_get_v1_users__userId__badges__badgeId__awarded_date"
+)
+async def asyncio(
+    user_id: int,
+    badge_id: int,
+    *,
+    client: AuthenticatedClient,
+) -> Any | RobloxBadgesApiBadgeAwardResponse | None:
+    """Gets timestamp for when a single badge was awarded to a user.
+
+     Returns 204 when the user has not been awarded the badge or the badge is filtered from view.
+
+    Args:
+        user_id (int):
+        badge_id (int):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Any | RobloxBadgesApiBadgeAwardResponse
+    """
+
+    return (
+        await asyncio_detailed(
+            user_id=user_id,
+            badge_id=badge_id,
+            client=client,
+        )
+    ).parsed

@@ -114,7 +114,9 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: IncrementEntryRequest,
 ) -> Response[Any | Entry]:
-    """Increments the value of the key by the provided amount and returns the updated entry.
+    """Increment Ordered Data Store Entry
+
+     Increments the value of the key by the provided amount and returns the updated entry.
 
     Known issue: Entry values can increment past the valid range and this may persist in the backend.
     Returned values will clamp to the valid range.
@@ -161,7 +163,9 @@ def sync(
     client: AuthenticatedClient,
     body: IncrementEntryRequest,
 ) -> Any | Entry | None:
-    """Increments the value of the key by the provided amount and returns the updated entry.
+    """Increment Ordered Data Store Entry
+
+     Increments the value of the key by the provided amount and returns the updated entry.
 
     Known issue: Entry values can increment past the valid range and this may persist in the backend.
     Returned values will clamp to the valid range.
@@ -203,7 +207,9 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: IncrementEntryRequest,
 ) -> Response[Any | Entry]:
-    """Increments the value of the key by the provided amount and returns the updated entry.
+    """Increment Ordered Data Store Entry
+
+     Increments the value of the key by the provided amount and returns the updated entry.
 
     Known issue: Entry values can increment past the valid range and this may persist in the backend.
     Returned values will clamp to the valid range.
@@ -248,7 +254,9 @@ async def asyncio(
     client: AuthenticatedClient,
     body: IncrementEntryRequest,
 ) -> Any | Entry | None:
-    """Increments the value of the key by the provided amount and returns the updated entry.
+    """Increment Ordered Data Store Entry
+
+     Increments the value of the key by the provided amount and returns the updated entry.
 
     Known issue: Entry values can increment past the valid range and this may persist in the backend.
     Returned values will clamp to the valid range.

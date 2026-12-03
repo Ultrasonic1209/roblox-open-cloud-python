@@ -124,7 +124,9 @@ def sync_detailed(
     order_by: str | Unset = UNSET,
     filter_: str | Unset = UNSET,
 ) -> Response[Any | ListEntriesResponse]:
-    """Returns a list of entries from an ordered data store.
+    """List Ordered Data Store Entries
+
+     Returns a list of entries from an ordered data store.
 
     Args:
         universe_id (str):
@@ -174,7 +176,9 @@ def sync(
     order_by: str | Unset = UNSET,
     filter_: str | Unset = UNSET,
 ) -> Any | ListEntriesResponse | None:
-    """Returns a list of entries from an ordered data store.
+    """List Ordered Data Store Entries
+
+     Returns a list of entries from an ordered data store.
 
     Args:
         universe_id (str):
@@ -219,7 +223,9 @@ async def asyncio_detailed(
     order_by: str | Unset = UNSET,
     filter_: str | Unset = UNSET,
 ) -> Response[Any | ListEntriesResponse]:
-    """Returns a list of entries from an ordered data store.
+    """List Ordered Data Store Entries
+
+     Returns a list of entries from an ordered data store.
 
     Args:
         universe_id (str):
@@ -267,7 +273,9 @@ async def asyncio(
     order_by: str | Unset = UNSET,
     filter_: str | Unset = UNSET,
 ) -> Any | ListEntriesResponse | None:
-    """Returns a list of entries from an ordered data store.
+    """List Ordered Data Store Entries
+
+     Returns a list of entries from an ordered data store.
 
     Args:
         universe_id (str):

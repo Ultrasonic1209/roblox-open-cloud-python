@@ -128,7 +128,9 @@ def sync_detailed(
     body: UpdateEntryRequest,
     allow_missing: bool | Unset = UNSET,
 ) -> Response[Any | Entry]:
-    """Updates an entry value and returns the updated entry.
+    """Update Ordered Data Store Entry
+
+     Updates an entry value and returns the updated entry.
 
     Args:
         universe_id (str):
@@ -175,7 +177,9 @@ def sync(
     body: UpdateEntryRequest,
     allow_missing: bool | Unset = UNSET,
 ) -> Any | Entry | None:
-    """Updates an entry value and returns the updated entry.
+    """Update Ordered Data Store Entry
+
+     Updates an entry value and returns the updated entry.
 
     Args:
         universe_id (str):
@@ -217,7 +221,9 @@ async def asyncio_detailed(
     body: UpdateEntryRequest,
     allow_missing: bool | Unset = UNSET,
 ) -> Response[Any | Entry]:
-    """Updates an entry value and returns the updated entry.
+    """Update Ordered Data Store Entry
+
+     Updates an entry value and returns the updated entry.
 
     Args:
         universe_id (str):
@@ -262,7 +268,9 @@ async def asyncio(
     body: UpdateEntryRequest,
     allow_missing: bool | Unset = UNSET,
 ) -> Any | Entry | None:
-    """Updates an entry value and returns the updated entry.
+    """Update Ordered Data Store Entry
+
+     Updates an entry value and returns the updated entry.
 
     Args:
         universe_id (str):

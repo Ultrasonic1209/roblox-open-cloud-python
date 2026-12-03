@@ -120,7 +120,9 @@ def sync_detailed(
     body: CreateEntryRequest,
     id: str,
 ) -> Response[Any | Entry]:
-    """Creates a new entry with the content value provided.
+    """Create Ordered Data Store Entry
+
+     Creates a new entry with the content value provided.
 
     Args:
         universe_id (str):
@@ -164,7 +166,9 @@ def sync(
     body: CreateEntryRequest,
     id: str,
 ) -> Any | Entry | None:
-    """Creates a new entry with the content value provided.
+    """Create Ordered Data Store Entry
+
+     Creates a new entry with the content value provided.
 
     Args:
         universe_id (str):
@@ -203,7 +207,9 @@ async def asyncio_detailed(
     body: CreateEntryRequest,
     id: str,
 ) -> Response[Any | Entry]:
-    """Creates a new entry with the content value provided.
+    """Create Ordered Data Store Entry
+
+     Creates a new entry with the content value provided.
 
     Args:
         universe_id (str):
@@ -245,7 +251,9 @@ async def asyncio(
     body: CreateEntryRequest,
     id: str,
 ) -> Any | Entry | None:
-    """Creates a new entry with the content value provided.
+    """Create Ordered Data Store Entry
+
+     Creates a new entry with the content value provided.
 
     Args:
         universe_id (str):
