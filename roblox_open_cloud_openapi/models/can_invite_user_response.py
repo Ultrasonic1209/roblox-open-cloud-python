@@ -13,10 +13,11 @@ T = TypeVar("T", bound="CanInviteUserResponse")
 
 @_attrs_define
 class CanInviteUserResponse:
-    """
+    """Response model for private server can-invite user.
+
     Attributes:
-        can_invite (bool | Unset):
-        does_owner_privacy_restrict_joins (bool | Unset):
+        can_invite (bool | Unset): Sufficient permissions to invite user
+        does_owner_privacy_restrict_joins (bool | Unset): Does owner privacy restrict joins
         invite_response_type (PrivateServerInviteResponseType | Unset):
     """
 

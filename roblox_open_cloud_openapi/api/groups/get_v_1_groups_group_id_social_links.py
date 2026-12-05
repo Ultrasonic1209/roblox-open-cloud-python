@@ -74,6 +74,10 @@ def _parse_response(
         response_404 = cast(Any, None)
         return response_404
 
+    if response.status_code == 500:
+        response_500 = cast(Any, None)
+        return response_500
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -99,8 +103,8 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | RobloxGroupsApiGetSocialLinkResponse]:
-    """Gets the social links of a group. Callers under 13 years old get an error. Callers get an error
-    where local policy does not allow external links.
+    """Gets the social links of a group. Callers who are not eligible to view social links get an error.
+    Callers get an error where local policy does not allow external links.
 
     Args:
         group_id (int):
@@ -132,8 +136,8 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | RobloxGroupsApiGetSocialLinkResponse | None:
-    """Gets the social links of a group. Callers under 13 years old get an error. Callers get an error
-    where local policy does not allow external links.
+    """Gets the social links of a group. Callers who are not eligible to view social links get an error.
+    Callers get an error where local policy does not allow external links.
 
     Args:
         group_id (int):
@@ -160,8 +164,8 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | RobloxGroupsApiGetSocialLinkResponse]:
-    """Gets the social links of a group. Callers under 13 years old get an error. Callers get an error
-    where local policy does not allow external links.
+    """Gets the social links of a group. Callers who are not eligible to view social links get an error.
+    Callers get an error where local policy does not allow external links.
 
     Args:
         group_id (int):
@@ -191,8 +195,8 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | RobloxGroupsApiGetSocialLinkResponse | None:
-    """Gets the social links of a group. Callers under 13 years old get an error. Callers get an error
-    where local policy does not allow external links.
+    """Gets the social links of a group. Callers who are not eligible to view social links get an error.
+    Callers get an error where local policy does not allow external links.
 
     Args:
         group_id (int):

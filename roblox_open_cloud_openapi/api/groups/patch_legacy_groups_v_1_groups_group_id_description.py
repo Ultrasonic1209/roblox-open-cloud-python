@@ -23,7 +23,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-recommended-alternatives': [{'url': 'https://apis.roblox.com/legacy-groups/v1/groups/{groupId}/description', 'httpMethod': 'PATCH', 'documentationUrl': 'https://create.roblox.com/docs/cloud/reference/features/groups#patch_legacy_groups_v1_groups__groupId__description'}], 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 100}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 100}}, 'x-roblox-scopes': [{'name': 'legacy-group:manage', 'targetResourceSpecifier': ''}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
+{'x-roblox-recommended-alternatives': [{'url': 'https://apis.roblox.com/legacy-groups/v1/groups/{groupId}/description', 'httpMethod': 'PATCH', 'documentationUrl': 'https://create.roblox.com/docs/cloud/reference/features/groups#patch_legacy_groups_v1_groups__groupId__description'}], 'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 100}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 100}}, 'x-roblox-scopes': [{'name': 'legacy-group:manage', 'targetResourceSpecifier': ''}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
 """
 
 import sys
@@ -110,14 +110,16 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: RobloxGroupsApiUpdateGroupDescriptionRequest | RobloxGroupsApiUpdateGroupDescriptionRequest | Unset = UNSET,
 ) -> Response[Any | RobloxGroupsApiGroupDescriptionResponse]:
-    """Updates the groups description
+    """Changes the description of a group. Only the group owner or a user with permission to change the
+    group description can call it.
+    The new description goes through text filtering. The change is recorded in the audit log of the
+    group.
+    Callers get an error when the group is locked, or when policy does not allow content for the group.
 
     Args:
         group_id (int):
-        body (RobloxGroupsApiUpdateGroupDescriptionRequest): A request model for setting a
-            description for the group
-        body (RobloxGroupsApiUpdateGroupDescriptionRequest): A request model for setting a
-            description for the group
+        body (RobloxGroupsApiUpdateGroupDescriptionRequest): The new description of a group.
+        body (RobloxGroupsApiUpdateGroupDescriptionRequest): The new description of a group.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -148,14 +150,16 @@ def sync(
     client: AuthenticatedClient,
     body: RobloxGroupsApiUpdateGroupDescriptionRequest | RobloxGroupsApiUpdateGroupDescriptionRequest | Unset = UNSET,
 ) -> Any | RobloxGroupsApiGroupDescriptionResponse | None:
-    """Updates the groups description
+    """Changes the description of a group. Only the group owner or a user with permission to change the
+    group description can call it.
+    The new description goes through text filtering. The change is recorded in the audit log of the
+    group.
+    Callers get an error when the group is locked, or when policy does not allow content for the group.
 
     Args:
         group_id (int):
-        body (RobloxGroupsApiUpdateGroupDescriptionRequest): A request model for setting a
-            description for the group
-        body (RobloxGroupsApiUpdateGroupDescriptionRequest): A request model for setting a
-            description for the group
+        body (RobloxGroupsApiUpdateGroupDescriptionRequest): The new description of a group.
+        body (RobloxGroupsApiUpdateGroupDescriptionRequest): The new description of a group.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -181,14 +185,16 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: RobloxGroupsApiUpdateGroupDescriptionRequest | RobloxGroupsApiUpdateGroupDescriptionRequest | Unset = UNSET,
 ) -> Response[Any | RobloxGroupsApiGroupDescriptionResponse]:
-    """Updates the groups description
+    """Changes the description of a group. Only the group owner or a user with permission to change the
+    group description can call it.
+    The new description goes through text filtering. The change is recorded in the audit log of the
+    group.
+    Callers get an error when the group is locked, or when policy does not allow content for the group.
 
     Args:
         group_id (int):
-        body (RobloxGroupsApiUpdateGroupDescriptionRequest): A request model for setting a
-            description for the group
-        body (RobloxGroupsApiUpdateGroupDescriptionRequest): A request model for setting a
-            description for the group
+        body (RobloxGroupsApiUpdateGroupDescriptionRequest): The new description of a group.
+        body (RobloxGroupsApiUpdateGroupDescriptionRequest): The new description of a group.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -217,14 +223,16 @@ async def asyncio(
     client: AuthenticatedClient,
     body: RobloxGroupsApiUpdateGroupDescriptionRequest | RobloxGroupsApiUpdateGroupDescriptionRequest | Unset = UNSET,
 ) -> Any | RobloxGroupsApiGroupDescriptionResponse | None:
-    """Updates the groups description
+    """Changes the description of a group. Only the group owner or a user with permission to change the
+    group description can call it.
+    The new description goes through text filtering. The change is recorded in the audit log of the
+    group.
+    Callers get an error when the group is locked, or when policy does not allow content for the group.
 
     Args:
         group_id (int):
-        body (RobloxGroupsApiUpdateGroupDescriptionRequest): A request model for setting a
-            description for the group
-        body (RobloxGroupsApiUpdateGroupDescriptionRequest): A request model for setting a
-            description for the group
+        body (RobloxGroupsApiUpdateGroupDescriptionRequest): The new description of a group.
+        body (RobloxGroupsApiUpdateGroupDescriptionRequest): The new description of a group.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

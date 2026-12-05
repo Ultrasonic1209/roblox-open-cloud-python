@@ -12,35 +12,41 @@ T = TypeVar("T", bound="TransactionUsedTypesResponse")
 
 @_attrs_define
 class TransactionUsedTypesResponse:
-    """
+    """Response model detailing the transaction types a user has used in their account lifetime.
+
     Attributes:
-        has_purchase (bool | Unset):
-        has_sale (bool | Unset):
-        has_affiliate_payout (bool | Unset):
-        has_affiliate_sale (bool | Unset):
-        has_group_payout (bool | Unset):
-        has_currency_purchase (bool | Unset):
-        has_trade_robux (bool | Unset):
-        has_premium_stipend (bool | Unset):
-        has_engagement_payout (bool | Unset):
-        has_group_engagement_payout (bool | Unset):
-        has_ad_spend (bool | Unset):
-        has_dev_ex (bool | Unset):
-        has_pending_robux (bool | Unset):
+        has_purchase (bool | Unset): Whether or not the user has purchased goods
+        has_sale (bool | Unset): Whether or not the user has sold goods
+        has_affiliate_payout (bool | Unset): Whether or not the user has made affiliate payout
+        has_affiliate_sale (bool | Unset): Whether or not the user has made affiliate sales (commissions)
+        has_group_payout (bool | Unset): Whether or not the user has received group payouts
+        has_currency_purchase (bool | Unset): Whether or not the user has purchased currency
+        has_trade_robux (bool | Unset): Whether or not the user has given or received robux in a trade
+        has_premium_stipend (bool | Unset): Whether or not the user has received a stipend from their Premium membership
+        has_engagement_payout (bool | Unset): Whether or not the user has received engagement payouts
+        has_group_engagement_payout (bool | Unset): Whether or not the user has received group engagement payouts
+        has_ad_spend (bool | Unset): Whether or not the user has spent on Ads
+        has_dev_ex (bool | Unset): Whether or not the user has cashed out through DevEx before
+        has_pending_robux (bool | Unset): Whether or not the user has had Pending Robux funds
         has_individual_to_group (bool | Unset):
-        has_cs_adjustment (bool | Unset):
-        has_ads_revshare_payout (bool | Unset):
-        has_group_ads_revshare_payout (bool | Unset):
-        has_subscriptions_revshare_payout (bool | Unset):
-        has_group_subscriptions_revshare_payout (bool | Unset):
-        has_publishing_advance_rebates (bool | Unset):
-        has_licensing_payment (bool | Unset):
-        has_transfer (bool | Unset):
-        has_roblox_select_transfer (bool | Unset):
-        has_private_server_engagement_payout (bool | Unset):
-        has_creator_rewards_payout (bool | Unset):
-        has_subscription_referral_payout (bool | Unset):
-        has_gifts (bool | Unset):
+        has_cs_adjustment (bool | Unset): Whether or not the user has had CS adjust their funds
+        has_ads_revshare_payout (bool | Unset): Whether or not the user has received ads revshare payouts
+        has_group_ads_revshare_payout (bool | Unset): Whether or not the user has received group ads revshare payouts
+        has_subscriptions_revshare_payout (bool | Unset): Whether or not the user has received subscriptions revshare
+            payouts
+        has_group_subscriptions_revshare_payout (bool | Unset): Whether or not the user has received group subscriptions
+            revshare payouts
+        has_publishing_advance_rebates (bool | Unset): Whether or not the user has publishing advance rebates.
+        has_licensing_payment (bool | Unset): Whether or not the user has licensing payments.
+        has_transfer (bool | Unset): Whether or not the user has currency transfer records.
+        has_roblox_select_transfer (bool | Unset): Whether or not the user has roblox select transactions.
+        has_private_server_engagement_payout (bool | Unset): Whether or not the user has received private server
+            engagement payouts.
+        has_creator_rewards_payout (bool | Unset): Whether or not the user has received creator rewards payouts.
+        has_subscription_referral_payout (bool | Unset): Whether or not the user has received subscription referral
+            payouts.
+        has_gifts (bool | Unset): Whether the user has accepted any gift, i.e. has at least one gift receipt.
+        has_ad_rewards (bool | Unset): Whether the user has received any ad reward grant.
     """
 
     has_purchase: bool | Unset = UNSET
@@ -70,6 +76,7 @@ class TransactionUsedTypesResponse:
     has_creator_rewards_payout: bool | Unset = UNSET
     has_subscription_referral_payout: bool | Unset = UNSET
     has_gifts: bool | Unset = UNSET
+    has_ad_rewards: bool | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         has_purchase = self.has_purchase
@@ -125,6 +132,8 @@ class TransactionUsedTypesResponse:
         has_subscription_referral_payout = self.has_subscription_referral_payout
 
         has_gifts = self.has_gifts
+
+        has_ad_rewards = self.has_ad_rewards
 
         field_dict: dict[str, Any] = {}
 
@@ -183,6 +192,8 @@ class TransactionUsedTypesResponse:
             field_dict["HasSubscriptionReferralPayout"] = has_subscription_referral_payout
         if has_gifts is not UNSET:
             field_dict["HasGifts"] = has_gifts
+        if has_ad_rewards is not UNSET:
+            field_dict["HasAdRewards"] = has_ad_rewards
 
         return field_dict
 
@@ -243,6 +254,8 @@ class TransactionUsedTypesResponse:
 
         has_gifts = d.pop("HasGifts", UNSET)
 
+        has_ad_rewards = d.pop("HasAdRewards", UNSET)
+
         transaction_used_types_response = cls(
             has_purchase=has_purchase,
             has_sale=has_sale,
@@ -271,6 +284,7 @@ class TransactionUsedTypesResponse:
             has_creator_rewards_payout=has_creator_rewards_payout,
             has_subscription_referral_payout=has_subscription_referral_payout,
             has_gifts=has_gifts,
+            has_ad_rewards=has_ad_rewards,
         )
 
         return transaction_used_types_response

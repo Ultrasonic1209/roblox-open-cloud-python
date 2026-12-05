@@ -13,12 +13,14 @@ T = TypeVar("T", bound="CreateUniverseRegexHttpRequest")
 
 @_attrs_define
 class CreateUniverseRegexHttpRequest:
-    """
+    """HTTP body for creating a creator-managed universe regex row.
+
     Attributes:
-        universe_id (int | Unset):
-        pattern (None | str | Unset):
-        output (None | str | Unset):
-        regex_operation (RegexOperation | Unset):
+        universe_id (int | Unset): Universe to which the regex belongs.
+        pattern (None | str | Unset): Regex pattern; required and non-empty.
+        output (None | str | Unset): Replacement / group output. Optional, defaults to empty.
+        regex_operation (RegexOperation | Unset): RegexOperation defines the operation type for a regex pattern, such as
+            whether to ignore matching logs or to group them under a specific output.
     """
 
     universe_id: int | Unset = UNSET

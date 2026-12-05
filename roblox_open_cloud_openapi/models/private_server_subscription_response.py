@@ -17,7 +17,8 @@ T = TypeVar("T", bound="PrivateServerSubscriptionResponse")
 
 @_attrs_define
 class PrivateServerSubscriptionResponse:
-    """
+    """Response model for private server subscription.
+
     Attributes:
         active (bool | Unset):
         expired (bool | Unset):
@@ -27,9 +28,14 @@ class PrivateServerSubscriptionResponse:
         has_insufficient_funds (bool | Unset):
         has_recurring_profile (bool | Unset):
         has_price_changed (bool | Unset):
-        purchase_schedule_id (int | None | Unset):
-        total_discount_amount_in_robux (int | None | Unset):
-        metadata (None | PrivateServerSubscriptionMetadata | Unset):
+        purchase_schedule_id (int | None | Unset): The ID of the purchase schedule for this private server subscription.
+            Null when the private server does not have a purchase schedule.
+        total_discount_amount_in_robux (int | None | Unset): The total discount amount in Robux applied to the price
+            (e.g. from a Roblox subscription).
+            Null when no discount is present; 0 when a discount source exists but the amount is zero.
+        metadata (None | PrivateServerSubscriptionMetadata | Unset): Metadata associated with the private server
+            subscription purchase (e.g. whether the server was purchased with a roblox subscription).
+            Null when the metadata entity does not exist.
     """
 
     active: bool | Unset = UNSET

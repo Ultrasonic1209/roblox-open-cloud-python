@@ -98,11 +98,15 @@ def sync_detailed(
     | CreateUniverseRegexHttpRequest
     | Unset = UNSET,
 ) -> Response[UniverseRegexMutationHttpResponse]:
-    """
+    """Creates a universe regex for a universe.
+
     Args:
-        body (CreateUniverseRegexHttpRequest | Unset):
-        body (CreateUniverseRegexHttpRequest | Unset):
-        body (CreateUniverseRegexHttpRequest | Unset):
+        body (CreateUniverseRegexHttpRequest | Unset): HTTP body for creating a creator-managed
+            universe regex row.
+        body (CreateUniverseRegexHttpRequest | Unset): HTTP body for creating a creator-managed
+            universe regex row.
+        body (CreateUniverseRegexHttpRequest | Unset): HTTP body for creating a creator-managed
+            universe regex row.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -131,11 +135,15 @@ def sync(
     | CreateUniverseRegexHttpRequest
     | Unset = UNSET,
 ) -> UniverseRegexMutationHttpResponse | None:
-    """
+    """Creates a universe regex for a universe.
+
     Args:
-        body (CreateUniverseRegexHttpRequest | Unset):
-        body (CreateUniverseRegexHttpRequest | Unset):
-        body (CreateUniverseRegexHttpRequest | Unset):
+        body (CreateUniverseRegexHttpRequest | Unset): HTTP body for creating a creator-managed
+            universe regex row.
+        body (CreateUniverseRegexHttpRequest | Unset): HTTP body for creating a creator-managed
+            universe regex row.
+        body (CreateUniverseRegexHttpRequest | Unset): HTTP body for creating a creator-managed
+            universe regex row.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -159,11 +167,15 @@ async def asyncio_detailed(
     | CreateUniverseRegexHttpRequest
     | Unset = UNSET,
 ) -> Response[UniverseRegexMutationHttpResponse]:
-    """
+    """Creates a universe regex for a universe.
+
     Args:
-        body (CreateUniverseRegexHttpRequest | Unset):
-        body (CreateUniverseRegexHttpRequest | Unset):
-        body (CreateUniverseRegexHttpRequest | Unset):
+        body (CreateUniverseRegexHttpRequest | Unset): HTTP body for creating a creator-managed
+            universe regex row.
+        body (CreateUniverseRegexHttpRequest | Unset): HTTP body for creating a creator-managed
+            universe regex row.
+        body (CreateUniverseRegexHttpRequest | Unset): HTTP body for creating a creator-managed
+            universe regex row.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -190,11 +202,15 @@ async def asyncio(
     | CreateUniverseRegexHttpRequest
     | Unset = UNSET,
 ) -> UniverseRegexMutationHttpResponse | None:
-    """
+    """Creates a universe regex for a universe.
+
     Args:
-        body (CreateUniverseRegexHttpRequest | Unset):
-        body (CreateUniverseRegexHttpRequest | Unset):
-        body (CreateUniverseRegexHttpRequest | Unset):
+        body (CreateUniverseRegexHttpRequest | Unset): HTTP body for creating a creator-managed
+            universe regex row.
+        body (CreateUniverseRegexHttpRequest | Unset): HTTP body for creating a creator-managed
+            universe regex row.
+        body (CreateUniverseRegexHttpRequest | Unset): HTTP body for creating a creator-managed
+            universe regex row.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

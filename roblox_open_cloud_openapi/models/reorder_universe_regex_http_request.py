@@ -12,9 +12,10 @@ T = TypeVar("T", bound="ReorderUniverseRegexHttpRequest")
 
 @_attrs_define
 class ReorderUniverseRegexHttpRequest:
-    """
+    """HTTP body for reordering an existing universe regex row.
+
     Attributes:
-        order (int | Unset):
+        order (int | Unset): 1-based target position within the (universe, status) bucket.
     """
 
     order: int | Unset = UNSET

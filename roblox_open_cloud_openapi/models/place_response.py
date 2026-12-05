@@ -12,10 +12,11 @@ T = TypeVar("T", bound="PlaceResponse")
 
 @_attrs_define
 class PlaceResponse:
-    """
+    """Response model for a private server place
+
     Attributes:
-        id (int | Unset):
-        name (None | str | Unset):
+        id (int | Unset): Place id
+        name (None | str | Unset): Place name
     """
 
     id: int | Unset = UNSET

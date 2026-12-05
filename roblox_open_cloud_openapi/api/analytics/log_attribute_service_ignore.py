@@ -65,7 +65,8 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """
+    """Marks an auto-generated universe regex as ignored.
+
     Args:
         id (int):
 
@@ -93,7 +94,8 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """
+    """Marks an auto-generated universe regex as ignored.
+
     Args:
         id (int):
 

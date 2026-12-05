@@ -74,7 +74,8 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[TransactionUsedTypesResponse]:
-    """
+    """Gets the transaction types that a user has used at any point in their account's lifetime.
+
     Args:
         user_id (int):
 
@@ -102,7 +103,8 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> TransactionUsedTypesResponse | None:
-    """
+    """Gets the transaction types that a user has used at any point in their account's lifetime.
+
     Args:
         user_id (int):
 
@@ -125,7 +127,8 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[TransactionUsedTypesResponse]:
-    """
+    """Gets the transaction types that a user has used at any point in their account's lifetime.
+
     Args:
         user_id (int):
 
@@ -151,7 +154,8 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> TransactionUsedTypesResponse | None:
-    """
+    """Gets the transaction types that a user has used at any point in their account's lifetime.
+
     Args:
         user_id (int):
 

@@ -17,13 +17,13 @@ T = TypeVar("T", bound="RobloxGroupsApiModelsResponseGroupAuditLogResponseItem")
 
 @_attrs_define
 class RobloxGroupsApiModelsResponseGroupAuditLogResponseItem:
-    """A group audit log response model
+    """An entry in the audit log of a group.
 
     Attributes:
-        actor (RobloxGroupsApiUserGroupRoleResponse | Unset): A user group role response model
-        action_type (str | Unset): The action type
-        description (Any | Unset): Information on the action performed
-        created (datetime.datetime | Unset): Date the group action was performed
+        actor (RobloxGroupsApiUserGroupRoleResponse | Unset): A user and the role of the user in a group.
+        action_type (str | Unset): The type of the action.
+        description (Any | Unset): The details of the action. The fields depend on the type of the action.
+        created (datetime.datetime | Unset): The time when the action happened, in UTC, without milliseconds.
     """
 
     actor: RobloxGroupsApiUserGroupRoleResponse | Unset = UNSET

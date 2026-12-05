@@ -10,6 +10,8 @@ T = TypeVar("T", bound="TransactionDetailsResponse")
 
 @_attrs_define
 class TransactionDetailsResponse:
+    """Base class that represents the item in the transaction."""
+
     def to_dict(self) -> dict[str, Any]:
 
         field_dict: dict[str, Any] = {}

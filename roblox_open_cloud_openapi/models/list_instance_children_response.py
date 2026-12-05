@@ -4,7 +4,6 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
-from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
@@ -21,14 +20,12 @@ class ListInstanceChildrenResponse:
 
     Attributes:
         instances (list[Instance] | Unset): A list of children instances.
-
         next_page_token (str | Unset): A token, which can be sent as `page_token` to retrieve the next page.
             If this field is omitted, there are no subsequent pages.
     """
 
     instances: list[Instance] | Unset = UNSET
     next_page_token: str | Unset = UNSET
-    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         instances: list[dict[str, Any]] | Unset = UNSET
@@ -41,7 +38,7 @@ class ListInstanceChildrenResponse:
         next_page_token = self.next_page_token
 
         field_dict: dict[str, Any] = {}
-        field_dict.update(self.additional_properties)
+
         field_dict.update({})
         if instances is not UNSET:
             field_dict["instances"] = instances
@@ -71,21 +68,4 @@ class ListInstanceChildrenResponse:
             next_page_token=next_page_token,
         )
 
-        list_instance_children_response.additional_properties = d
         return list_instance_children_response
-
-    @property
-    def additional_keys(self) -> list[str]:
-        return list(self.additional_properties.keys())
-
-    def __getitem__(self, key: str) -> Any:
-        return self.additional_properties[key]
-
-    def __setitem__(self, key: str, value: Any) -> None:
-        self.additional_properties[key] = value
-
-    def __delitem__(self, key: str) -> None:
-        del self.additional_properties[key]
-
-    def __contains__(self, key: str) -> bool:
-        return key in self.additional_properties

@@ -12,12 +12,15 @@ T = TypeVar("T", bound="CreatePrivateServerRequest")
 
 @_attrs_define
 class CreatePrivateServerRequest:
-    """
+    """An create request for a private server
+
     Attributes:
-        name (None | str | Unset):
-        expected_price (int | Unset):
-        is_purchase_confirmed (bool | None | Unset):
-        idempotency_key (None | str | Unset):
+        name (None | str | Unset): The name new private server will be
+        expected_price (int | Unset): the expected price of the private server
+        is_purchase_confirmed (bool | None | Unset): Optional bool to confirm intention to purchase multiple private
+            servers in quick succession.
+        idempotency_key (None | str | Unset): Optional client-generated idempotency key (UUID v4).
+            When present, used as the VPv2 purchase token directly (skipping RequestPurchaseToken).
     """
 
     name: None | str | Unset = UNSET

@@ -13,7 +13,8 @@ T = TypeVar("T", bound="AgentResponse")
 
 @_attrs_define
 class AgentResponse:
-    """
+    """The user or group on the other side of a transaction, such as a buyer, trade partner, seller, or payout target.
+
     Attributes:
         id (int | Unset):
         type_ (AgentType | Unset):

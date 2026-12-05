@@ -65,7 +65,8 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """
+    """Deletes a universe regex.
+
     Args:
         id (int):
 
@@ -93,7 +94,8 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """
+    """Deletes a universe regex.
+
     Args:
         id (int):
 

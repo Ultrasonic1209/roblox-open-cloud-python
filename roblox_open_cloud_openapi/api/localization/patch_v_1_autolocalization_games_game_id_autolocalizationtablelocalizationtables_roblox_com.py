@@ -23,7 +23,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 6000}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 6000}}, 'x-roblox-scopes': [{'name': 'universe.localization:write', 'targetResourceSpecifier': 'games'}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
+{'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 6000}}, 'x-roblox-scopes': [{'name': 'universe.localization:write', 'targetResourceSpecifier': 'games', 'firstPartyOAuthOnly': True}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
 """
 
 
@@ -103,7 +103,8 @@ def sync_detailed(
     | RobloxLocalizationTablesApiSetAutolocalizationTableForGameRequest
     | Unset = UNSET,
 ) -> Response[Any | RobloxWebWebAPIApiEmptyResponseModel]:
-    """
+    """Sets the auto-localization table for a game
+
     Args:
         game_id (int):
         body (RobloxLocalizationTablesApiSetAutolocalizationTableForGameRequest):
@@ -137,7 +138,8 @@ def sync(
     | RobloxLocalizationTablesApiSetAutolocalizationTableForGameRequest
     | Unset = UNSET,
 ) -> Any | RobloxWebWebAPIApiEmptyResponseModel | None:
-    """
+    """Sets the auto-localization table for a game
+
     Args:
         game_id (int):
         body (RobloxLocalizationTablesApiSetAutolocalizationTableForGameRequest):
@@ -166,7 +168,8 @@ async def asyncio_detailed(
     | RobloxLocalizationTablesApiSetAutolocalizationTableForGameRequest
     | Unset = UNSET,
 ) -> Response[Any | RobloxWebWebAPIApiEmptyResponseModel]:
-    """
+    """Sets the auto-localization table for a game
+
     Args:
         game_id (int):
         body (RobloxLocalizationTablesApiSetAutolocalizationTableForGameRequest):
@@ -198,7 +201,8 @@ async def asyncio(
     | RobloxLocalizationTablesApiSetAutolocalizationTableForGameRequest
     | Unset = UNSET,
 ) -> Any | RobloxWebWebAPIApiEmptyResponseModel | None:
-    """
+    """Sets the auto-localization table for a game
+
     Args:
         game_id (int):
         body (RobloxLocalizationTablesApiSetAutolocalizationTableForGameRequest):

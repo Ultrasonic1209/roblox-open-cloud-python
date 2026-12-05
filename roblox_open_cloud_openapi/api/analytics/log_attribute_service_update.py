@@ -103,12 +103,16 @@ def sync_detailed(
     | UpdateUniverseRegexHttpRequest
     | Unset = UNSET,
 ) -> Response[UniverseRegexMutationHttpResponse]:
-    """
+    """Updates the pattern, output, and operation of a universe regex.
+
     Args:
         id (int):
-        body (UpdateUniverseRegexHttpRequest | Unset):
-        body (UpdateUniverseRegexHttpRequest | Unset):
-        body (UpdateUniverseRegexHttpRequest | Unset):
+        body (UpdateUniverseRegexHttpRequest | Unset): HTTP body for updating an existing universe
+            regex row.
+        body (UpdateUniverseRegexHttpRequest | Unset): HTTP body for updating an existing universe
+            regex row.
+        body (UpdateUniverseRegexHttpRequest | Unset): HTTP body for updating an existing universe
+            regex row.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -139,12 +143,16 @@ def sync(
     | UpdateUniverseRegexHttpRequest
     | Unset = UNSET,
 ) -> UniverseRegexMutationHttpResponse | None:
-    """
+    """Updates the pattern, output, and operation of a universe regex.
+
     Args:
         id (int):
-        body (UpdateUniverseRegexHttpRequest | Unset):
-        body (UpdateUniverseRegexHttpRequest | Unset):
-        body (UpdateUniverseRegexHttpRequest | Unset):
+        body (UpdateUniverseRegexHttpRequest | Unset): HTTP body for updating an existing universe
+            regex row.
+        body (UpdateUniverseRegexHttpRequest | Unset): HTTP body for updating an existing universe
+            regex row.
+        body (UpdateUniverseRegexHttpRequest | Unset): HTTP body for updating an existing universe
+            regex row.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -170,12 +178,16 @@ async def asyncio_detailed(
     | UpdateUniverseRegexHttpRequest
     | Unset = UNSET,
 ) -> Response[UniverseRegexMutationHttpResponse]:
-    """
+    """Updates the pattern, output, and operation of a universe regex.
+
     Args:
         id (int):
-        body (UpdateUniverseRegexHttpRequest | Unset):
-        body (UpdateUniverseRegexHttpRequest | Unset):
-        body (UpdateUniverseRegexHttpRequest | Unset):
+        body (UpdateUniverseRegexHttpRequest | Unset): HTTP body for updating an existing universe
+            regex row.
+        body (UpdateUniverseRegexHttpRequest | Unset): HTTP body for updating an existing universe
+            regex row.
+        body (UpdateUniverseRegexHttpRequest | Unset): HTTP body for updating an existing universe
+            regex row.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -204,12 +216,16 @@ async def asyncio(
     | UpdateUniverseRegexHttpRequest
     | Unset = UNSET,
 ) -> UniverseRegexMutationHttpResponse | None:
-    """
+    """Updates the pattern, output, and operation of a universe regex.
+
     Args:
         id (int):
-        body (UpdateUniverseRegexHttpRequest | Unset):
-        body (UpdateUniverseRegexHttpRequest | Unset):
-        body (UpdateUniverseRegexHttpRequest | Unset):
+        body (UpdateUniverseRegexHttpRequest | Unset): HTTP body for updating an existing universe
+            regex row.
+        body (UpdateUniverseRegexHttpRequest | Unset): HTTP body for updating an existing universe
+            regex row.
+        body (UpdateUniverseRegexHttpRequest | Unset): HTTP body for updating an existing universe
+            regex row.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

@@ -23,7 +23,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-recommended-alternatives': [{'url': 'https://apis.roblox.com/legacy-groups/v1/groups/{groupId}/audit-log', 'httpMethod': 'GET', 'documentationUrl': 'https://create.roblox.com/docs/cloud/reference/features/groups#get_legacy_groups_v1_groups__groupId__audit_log'}], 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 100}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 100}}, 'x-roblox-scopes': [{'name': 'legacy-group:manage', 'targetResourceSpecifier': ''}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
+{'x-roblox-recommended-alternatives': [{'url': 'https://apis.roblox.com/legacy-groups/v1/groups/{groupId}/audit-log', 'httpMethod': 'GET', 'documentationUrl': 'https://create.roblox.com/docs/cloud/reference/features/groups#get_legacy_groups_v1_groups__groupId__audit_log'}], 'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 100}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 100}}, 'x-roblox-scopes': [{'name': 'legacy-group:manage', 'targetResourceSpecifier': ''}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
 """
 
 import sys
@@ -149,7 +149,11 @@ def sync_detailed(
     sort_order: GetLegacyGroupsV1GroupsGroupIdAuditLogSortOrder
     | Unset = GetLegacyGroupsV1GroupsGroupIdAuditLogSortOrder.ASC,
 ) -> Response[Any | RobloxGroupsApiGroupAuditLogPageResponseRobloxGroupsApiModelsResponseGroupAuditLogResponseItem]:
-    """Gets the Group's audit log
+    """Gets a page of the audit log of a group. The caller needs permission to view the audit log of the
+    group.
+    Callers get an error when the group is locked. A limit above 500 gets an error.
+    When no action type is set, the page does not include join and leave actions.
+    The number of entries on a page can differ from the limit.
 
     Args:
         group_id (int):
@@ -199,7 +203,11 @@ def sync(
     sort_order: GetLegacyGroupsV1GroupsGroupIdAuditLogSortOrder
     | Unset = GetLegacyGroupsV1GroupsGroupIdAuditLogSortOrder.ASC,
 ) -> Any | RobloxGroupsApiGroupAuditLogPageResponseRobloxGroupsApiModelsResponseGroupAuditLogResponseItem | None:
-    """Gets the Group's audit log
+    """Gets a page of the audit log of a group. The caller needs permission to view the audit log of the
+    group.
+    Callers get an error when the group is locked. A limit above 500 gets an error.
+    When no action type is set, the page does not include join and leave actions.
+    The number of entries on a page can differ from the limit.
 
     Args:
         group_id (int):
@@ -244,7 +252,11 @@ async def asyncio_detailed(
     sort_order: GetLegacyGroupsV1GroupsGroupIdAuditLogSortOrder
     | Unset = GetLegacyGroupsV1GroupsGroupIdAuditLogSortOrder.ASC,
 ) -> Response[Any | RobloxGroupsApiGroupAuditLogPageResponseRobloxGroupsApiModelsResponseGroupAuditLogResponseItem]:
-    """Gets the Group's audit log
+    """Gets a page of the audit log of a group. The caller needs permission to view the audit log of the
+    group.
+    Callers get an error when the group is locked. A limit above 500 gets an error.
+    When no action type is set, the page does not include join and leave actions.
+    The number of entries on a page can differ from the limit.
 
     Args:
         group_id (int):
@@ -292,7 +304,11 @@ async def asyncio(
     sort_order: GetLegacyGroupsV1GroupsGroupIdAuditLogSortOrder
     | Unset = GetLegacyGroupsV1GroupsGroupIdAuditLogSortOrder.ASC,
 ) -> Any | RobloxGroupsApiGroupAuditLogPageResponseRobloxGroupsApiModelsResponseGroupAuditLogResponseItem | None:
-    """Gets the Group's audit log
+    """Gets a page of the audit log of a group. The caller needs permission to view the audit log of the
+    group.
+    Callers get an error when the group is locked. A limit above 500 gets an error.
+    When no action type is set, the page does not include join and leave actions.
+    The number of entries on a page can differ from the limit.
 
     Args:
         group_id (int):

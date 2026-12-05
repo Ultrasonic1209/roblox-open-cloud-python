@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 
-from ..models.asset_type import AssetType
+from ..models.assets_upload_api_asset_type import AssetsUploadApiAssetType
 from ..models.state import State
 from ..types import UNSET, Unset
 
@@ -34,7 +34,7 @@ class AssetsUploadApiAsset:
         display_name (None | str | Unset): Display name of the asset. Required for [Create Asset](#Assets_CreateAsset).
         description (None | str | Unset): The description of the asset. Limit to 1000 characters. Required for [Create
             Asset](#Assets_CreateAsset).
-        asset_type (AssetType | Unset): Type of the Asset.
+        asset_type (AssetsUploadApiAssetType | Unset): Type of the Asset.
         creation_context (CreationContext | Unset): The context of creation that is not part of the asset content, such
             as metadata and creator information. Required for [Create Asset](#Assets_CreateAsset).
         moderation_result (ModerationResult | Unset): The moderation result of the asset.
@@ -108,7 +108,7 @@ class AssetsUploadApiAsset:
     asset_id: str | Unset = UNSET
     display_name: None | str | Unset = UNSET
     description: None | str | Unset = UNSET
-    asset_type: AssetType | Unset = UNSET
+    asset_type: AssetsUploadApiAssetType | Unset = UNSET
     creation_context: CreationContext | Unset = UNSET
     moderation_result: ModerationResult | Unset = UNSET
     published: bool | Unset = UNSET
@@ -359,11 +359,11 @@ class AssetsUploadApiAsset:
         description = _parse_description(d.pop("description", UNSET))
 
         _asset_type = d.pop("assetType", UNSET)
-        asset_type: AssetType | Unset
+        asset_type: AssetsUploadApiAssetType | Unset
         if isinstance(_asset_type, Unset):
             asset_type = UNSET
         else:
-            asset_type = AssetType(_asset_type)
+            asset_type = AssetsUploadApiAssetType(_asset_type)
 
         _creation_context = d.pop("creationContext", UNSET)
         creation_context: CreationContext | Unset

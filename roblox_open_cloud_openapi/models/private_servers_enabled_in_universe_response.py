@@ -12,9 +12,10 @@ T = TypeVar("T", bound="PrivateServersEnabledInUniverseResponse")
 
 @_attrs_define
 class PrivateServersEnabledInUniverseResponse:
-    """
+    """Response model for getting whether a universe has private servers enabled.
+
     Attributes:
-        private_servers_enabled (bool | Unset):
+        private_servers_enabled (bool | Unset): Whether private servers are enabled in the universe.
     """
 
     private_servers_enabled: bool | Unset = UNSET

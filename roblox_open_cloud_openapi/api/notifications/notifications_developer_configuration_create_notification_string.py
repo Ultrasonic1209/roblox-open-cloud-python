@@ -105,7 +105,8 @@ def sync_detailed(
     | CreateNotificationStringRequest
     | Unset = UNSET,
 ) -> Response[CreateNotificationStringResponse]:
-    """
+    """Creates a notification string for an experience.
+
     Args:
         body (CreateNotificationStringRequest | Unset):
         body (CreateNotificationStringRequest | Unset):
@@ -140,7 +141,8 @@ def sync(
     | CreateNotificationStringRequest
     | Unset = UNSET,
 ) -> CreateNotificationStringResponse | None:
-    """
+    """Creates a notification string for an experience.
+
     Args:
         body (CreateNotificationStringRequest | Unset):
         body (CreateNotificationStringRequest | Unset):
@@ -170,7 +172,8 @@ async def asyncio_detailed(
     | CreateNotificationStringRequest
     | Unset = UNSET,
 ) -> Response[CreateNotificationStringResponse]:
-    """
+    """Creates a notification string for an experience.
+
     Args:
         body (CreateNotificationStringRequest | Unset):
         body (CreateNotificationStringRequest | Unset):
@@ -203,7 +206,8 @@ async def asyncio(
     | CreateNotificationStringRequest
     | Unset = UNSET,
 ) -> CreateNotificationStringResponse | None:
-    """
+    """Creates a notification string for an experience.
+
     Args:
         body (CreateNotificationStringRequest | Unset):
         body (CreateNotificationStringRequest | Unset):

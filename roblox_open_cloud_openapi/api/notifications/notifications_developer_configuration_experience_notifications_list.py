@@ -96,7 +96,8 @@ def sync_detailed(
     previous: bool | Unset = UNSET,
     reverse_order: bool | Unset = UNSET,
 ) -> Response[ConfigureExperienceNotificationsListResponse]:
-    """
+    """Lists the notification strings for an experience.
+
     Args:
         universe_id (int | Unset):
         count (int | Unset):
@@ -136,7 +137,8 @@ def sync(
     previous: bool | Unset = UNSET,
     reverse_order: bool | Unset = UNSET,
 ) -> ConfigureExperienceNotificationsListResponse | None:
-    """
+    """Lists the notification strings for an experience.
+
     Args:
         universe_id (int | Unset):
         count (int | Unset):
@@ -171,7 +173,8 @@ async def asyncio_detailed(
     previous: bool | Unset = UNSET,
     reverse_order: bool | Unset = UNSET,
 ) -> Response[ConfigureExperienceNotificationsListResponse]:
-    """
+    """Lists the notification strings for an experience.
+
     Args:
         universe_id (int | Unset):
         count (int | Unset):
@@ -209,7 +212,8 @@ async def asyncio(
     previous: bool | Unset = UNSET,
     reverse_order: bool | Unset = UNSET,
 ) -> ConfigureExperienceNotificationsListResponse | None:
-    """
+    """Lists the notification strings for an experience.
+
     Args:
         universe_id (int | Unset):
         count (int | Unset):

@@ -72,7 +72,8 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[PrivateServerResponse]:
-    """
+    """Get necessary data to generate webpage for a private server
+
     Args:
         id (int):
 
@@ -100,7 +101,8 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> PrivateServerResponse | None:
-    """
+    """Get necessary data to generate webpage for a private server
+
     Args:
         id (int):
 
@@ -123,7 +125,8 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[PrivateServerResponse]:
-    """
+    """Get necessary data to generate webpage for a private server
+
     Args:
         id (int):
 
@@ -149,7 +152,8 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> PrivateServerResponse | None:
-    """
+    """Get necessary data to generate webpage for a private server
+
     Args:
         id (int):
 

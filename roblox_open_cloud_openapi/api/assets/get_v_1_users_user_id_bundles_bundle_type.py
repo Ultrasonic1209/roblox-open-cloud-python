@@ -104,7 +104,8 @@ def sync_detailed(
     limit: int | Unset = 10,
     sort_order: GetV1UsersUserIdBundlesBundleTypeSortOrder | Unset = GetV1UsersUserIdBundlesBundleTypeSortOrder.VALUE_2,
 ) -> Response[RobloxWebWebAPIModelsApiPageResponseRobloxCatalogApiOwnedBundleModel]:
-    """
+    """Lists the bundles of a given bundle type owned by a given user.
+
     Args:
         user_id (int):
         bundle_type (GetV1UsersUserIdBundlesBundleTypeBundleType):
@@ -145,7 +146,8 @@ def sync(
     limit: int | Unset = 10,
     sort_order: GetV1UsersUserIdBundlesBundleTypeSortOrder | Unset = GetV1UsersUserIdBundlesBundleTypeSortOrder.VALUE_2,
 ) -> RobloxWebWebAPIModelsApiPageResponseRobloxCatalogApiOwnedBundleModel | None:
-    """
+    """Lists the bundles of a given bundle type owned by a given user.
+
     Args:
         user_id (int):
         bundle_type (GetV1UsersUserIdBundlesBundleTypeBundleType):
@@ -181,7 +183,8 @@ async def asyncio_detailed(
     limit: int | Unset = 10,
     sort_order: GetV1UsersUserIdBundlesBundleTypeSortOrder | Unset = GetV1UsersUserIdBundlesBundleTypeSortOrder.VALUE_2,
 ) -> Response[RobloxWebWebAPIModelsApiPageResponseRobloxCatalogApiOwnedBundleModel]:
-    """
+    """Lists the bundles of a given bundle type owned by a given user.
+
     Args:
         user_id (int):
         bundle_type (GetV1UsersUserIdBundlesBundleTypeBundleType):
@@ -220,7 +223,8 @@ async def asyncio(
     limit: int | Unset = 10,
     sort_order: GetV1UsersUserIdBundlesBundleTypeSortOrder | Unset = GetV1UsersUserIdBundlesBundleTypeSortOrder.VALUE_2,
 ) -> RobloxWebWebAPIModelsApiPageResponseRobloxCatalogApiOwnedBundleModel | None:
-    """
+    """Lists the bundles of a given bundle type owned by a given user.
+
     Args:
         user_id (int):
         bundle_type (GetV1UsersUserIdBundlesBundleTypeBundleType):

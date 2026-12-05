@@ -93,9 +93,11 @@ def sync_detailed(
     items_per_page: int | Unset = 25,
     cursor: str | Unset = "",
 ) -> Response[MyPrivateServersResponse]:
-    """
+    """Get private servers for the authenticated user
+
     Args:
-        private_servers_tab (PrivateServersTab | Unset):  Default:
+        private_servers_tab (PrivateServersTab | Unset): The type for a Private Servers tab.
+            Can be either MyPrivateServers or OtherPrivateServers. Default:
             PrivateServersTab.MYPRIVATESERVERS.
         items_per_page (int | Unset):  Default: 25.
         cursor (str | Unset):  Default: ''.
@@ -128,9 +130,11 @@ def sync(
     items_per_page: int | Unset = 25,
     cursor: str | Unset = "",
 ) -> MyPrivateServersResponse | None:
-    """
+    """Get private servers for the authenticated user
+
     Args:
-        private_servers_tab (PrivateServersTab | Unset):  Default:
+        private_servers_tab (PrivateServersTab | Unset): The type for a Private Servers tab.
+            Can be either MyPrivateServers or OtherPrivateServers. Default:
             PrivateServersTab.MYPRIVATESERVERS.
         items_per_page (int | Unset):  Default: 25.
         cursor (str | Unset):  Default: ''.
@@ -158,9 +162,11 @@ async def asyncio_detailed(
     items_per_page: int | Unset = 25,
     cursor: str | Unset = "",
 ) -> Response[MyPrivateServersResponse]:
-    """
+    """Get private servers for the authenticated user
+
     Args:
-        private_servers_tab (PrivateServersTab | Unset):  Default:
+        private_servers_tab (PrivateServersTab | Unset): The type for a Private Servers tab.
+            Can be either MyPrivateServers or OtherPrivateServers. Default:
             PrivateServersTab.MYPRIVATESERVERS.
         items_per_page (int | Unset):  Default: 25.
         cursor (str | Unset):  Default: ''.
@@ -191,9 +197,11 @@ async def asyncio(
     items_per_page: int | Unset = 25,
     cursor: str | Unset = "",
 ) -> MyPrivateServersResponse | None:
-    """
+    """Get private servers for the authenticated user
+
     Args:
-        private_servers_tab (PrivateServersTab | Unset):  Default:
+        private_servers_tab (PrivateServersTab | Unset): The type for a Private Servers tab.
+            Can be either MyPrivateServers or OtherPrivateServers. Default:
             PrivateServersTab.MYPRIVATESERVERS.
         items_per_page (int | Unset):  Default: 25.
         cursor (str | Unset):  Default: ''.

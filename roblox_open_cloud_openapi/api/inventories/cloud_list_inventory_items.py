@@ -97,6 +97,9 @@ def sync_detailed(
 
      List the inventory items in a user's inventory.
 
+    Only items the user owns are listed. Assets owned by a group the user belongs to aren't included.
+    `DECAL` items are decal IDs. Texture properties such as `Decal.Texture` need the decal's image ID.
+
     The inventory items returned depend on the target user’s choice under
     **Settings > Privacy > Who can see my inventory?**:
     * If the user granted inventory visibility to "Everyone," then any API key
@@ -149,6 +152,9 @@ def sync(
 
      List the inventory items in a user's inventory.
 
+    Only items the user owns are listed. Assets owned by a group the user belongs to aren't included.
+    `DECAL` items are decal IDs. Texture properties such as `Decal.Texture` need the decal's image ID.
+
     The inventory items returned depend on the target user’s choice under
     **Settings > Privacy > Who can see my inventory?**:
     * If the user granted inventory visibility to "Everyone," then any API key
@@ -195,6 +201,9 @@ async def asyncio_detailed(
     """List Inventory Items
 
      List the inventory items in a user's inventory.
+
+    Only items the user owns are listed. Assets owned by a group the user belongs to aren't included.
+    `DECAL` items are decal IDs. Texture properties such as `Decal.Texture` need the decal's image ID.
 
     The inventory items returned depend on the target user’s choice under
     **Settings > Privacy > Who can see my inventory?**:
@@ -245,6 +254,9 @@ async def asyncio(
     """List Inventory Items
 
      List the inventory items in a user's inventory.
+
+    Only items the user owns are listed. Assets owned by a group the user belongs to aren't included.
+    `DECAL` items are decal IDs. Texture properties such as `Decal.Texture` need the decal's image ID.
 
     The inventory items returned depend on the target user’s choice under
     **Settings > Privacy > Who can see my inventory?**:

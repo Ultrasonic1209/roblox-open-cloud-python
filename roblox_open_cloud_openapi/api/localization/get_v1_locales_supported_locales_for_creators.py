@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 if TYPE_CHECKING:
     import httpx2 as httpx
@@ -54,13 +54,17 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> RobloxWebWebAPIModelsApiArrayResponseRobloxLocaleApiSupportedLocaleLocus | None:
+) -> Any | RobloxWebWebAPIModelsApiArrayResponseRobloxLocaleApiSupportedLocaleLocus | None:
     if response.status_code == 200:
         response_200 = RobloxWebWebAPIModelsApiArrayResponseRobloxLocaleApiSupportedLocaleLocus.from_dict(
             response.json()
         )
 
         return response_200
+
+    if response.status_code == 500:
+        response_500 = cast(Any, None)
+        return response_500
 
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
@@ -70,7 +74,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[RobloxWebWebAPIModelsApiArrayResponseRobloxLocaleApiSupportedLocaleLocus]:
+) -> Response[Any | RobloxWebWebAPIModelsApiArrayResponseRobloxLocaleApiSupportedLocaleLocus]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -83,8 +87,12 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     display_value_locale: str | Unset = UNSET,
-) -> Response[RobloxWebWebAPIModelsApiArrayResponseRobloxLocaleApiSupportedLocaleLocus]:
-    """
+) -> Response[Any | RobloxWebWebAPIModelsApiArrayResponseRobloxLocaleApiSupportedLocaleLocus]:
+    """Get list of Supported locales with user locus information for creators.
+
+     Creators should see the full list of Roblox-supported languages.
+    Supports optional display locale for localized language and locale names.
+
     Args:
         display_value_locale (str | Unset):
 
@@ -93,7 +101,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[RobloxWebWebAPIModelsApiArrayResponseRobloxLocaleApiSupportedLocaleLocus]
+        Response[Any | RobloxWebWebAPIModelsApiArrayResponseRobloxLocaleApiSupportedLocaleLocus]
     """
 
     kwargs = _get_kwargs(
@@ -111,8 +119,12 @@ def sync(
     *,
     client: AuthenticatedClient,
     display_value_locale: str | Unset = UNSET,
-) -> RobloxWebWebAPIModelsApiArrayResponseRobloxLocaleApiSupportedLocaleLocus | None:
-    """
+) -> Any | RobloxWebWebAPIModelsApiArrayResponseRobloxLocaleApiSupportedLocaleLocus | None:
+    """Get list of Supported locales with user locus information for creators.
+
+     Creators should see the full list of Roblox-supported languages.
+    Supports optional display locale for localized language and locale names.
+
     Args:
         display_value_locale (str | Unset):
 
@@ -121,7 +133,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        RobloxWebWebAPIModelsApiArrayResponseRobloxLocaleApiSupportedLocaleLocus
+        Any | RobloxWebWebAPIModelsApiArrayResponseRobloxLocaleApiSupportedLocaleLocus
     """
 
     return sync_detailed(
@@ -134,8 +146,12 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     display_value_locale: str | Unset = UNSET,
-) -> Response[RobloxWebWebAPIModelsApiArrayResponseRobloxLocaleApiSupportedLocaleLocus]:
-    """
+) -> Response[Any | RobloxWebWebAPIModelsApiArrayResponseRobloxLocaleApiSupportedLocaleLocus]:
+    """Get list of Supported locales with user locus information for creators.
+
+     Creators should see the full list of Roblox-supported languages.
+    Supports optional display locale for localized language and locale names.
+
     Args:
         display_value_locale (str | Unset):
 
@@ -144,7 +160,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[RobloxWebWebAPIModelsApiArrayResponseRobloxLocaleApiSupportedLocaleLocus]
+        Response[Any | RobloxWebWebAPIModelsApiArrayResponseRobloxLocaleApiSupportedLocaleLocus]
     """
 
     kwargs = _get_kwargs(
@@ -160,8 +176,12 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     display_value_locale: str | Unset = UNSET,
-) -> RobloxWebWebAPIModelsApiArrayResponseRobloxLocaleApiSupportedLocaleLocus | None:
-    """
+) -> Any | RobloxWebWebAPIModelsApiArrayResponseRobloxLocaleApiSupportedLocaleLocus | None:
+    """Get list of Supported locales with user locus information for creators.
+
+     Creators should see the full list of Roblox-supported languages.
+    Supports optional display locale for localized language and locale names.
+
     Args:
         display_value_locale (str | Unset):
 
@@ -170,7 +190,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        RobloxWebWebAPIModelsApiArrayResponseRobloxLocaleApiSupportedLocaleLocus
+        Any | RobloxWebWebAPIModelsApiArrayResponseRobloxLocaleApiSupportedLocaleLocus
     """
 
     return (

@@ -108,11 +108,12 @@ def sync_detailed(
     transaction_type: TransactionType | Unset = UNSET,
     item_pricing_type: ItemPricingType | Unset = UNSET,
 ) -> Response[TransactionRecordResponseApiPageResponse]:
-    """
+    """Fetches the transaction history for the authenticated user.
+
     Args:
         user_id (int):
         exclusive_start_cursor (Int64ExclusiveStartKeyCursor | Unset):
-        transaction_type (TransactionType | Unset):
+        transaction_type (TransactionType | Unset): Transaction types.
         item_pricing_type (ItemPricingType | Unset):
 
     Raises:
@@ -145,11 +146,12 @@ def sync(
     transaction_type: TransactionType | Unset = UNSET,
     item_pricing_type: ItemPricingType | Unset = UNSET,
 ) -> TransactionRecordResponseApiPageResponse | None:
-    """
+    """Fetches the transaction history for the authenticated user.
+
     Args:
         user_id (int):
         exclusive_start_cursor (Int64ExclusiveStartKeyCursor | Unset):
-        transaction_type (TransactionType | Unset):
+        transaction_type (TransactionType | Unset): Transaction types.
         item_pricing_type (ItemPricingType | Unset):
 
     Raises:
@@ -177,11 +179,12 @@ async def asyncio_detailed(
     transaction_type: TransactionType | Unset = UNSET,
     item_pricing_type: ItemPricingType | Unset = UNSET,
 ) -> Response[TransactionRecordResponseApiPageResponse]:
-    """
+    """Fetches the transaction history for the authenticated user.
+
     Args:
         user_id (int):
         exclusive_start_cursor (Int64ExclusiveStartKeyCursor | Unset):
-        transaction_type (TransactionType | Unset):
+        transaction_type (TransactionType | Unset): Transaction types.
         item_pricing_type (ItemPricingType | Unset):
 
     Raises:
@@ -212,11 +215,12 @@ async def asyncio(
     transaction_type: TransactionType | Unset = UNSET,
     item_pricing_type: ItemPricingType | Unset = UNSET,
 ) -> TransactionRecordResponseApiPageResponse | None:
-    """
+    """Fetches the transaction history for the authenticated user.
+
     Args:
         user_id (int):
         exclusive_start_cursor (Int64ExclusiveStartKeyCursor | Unset):
-        transaction_type (TransactionType | Unset):
+        transaction_type (TransactionType | Unset): Transaction types.
         item_pricing_type (ItemPricingType | Unset):
 
     Raises:

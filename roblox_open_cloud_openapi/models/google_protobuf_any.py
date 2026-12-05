@@ -6,20 +6,17 @@ from typing import Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..types import UNSET, Unset
-
 T = TypeVar("T", bound="GoogleProtobufAny")
 
 
 @_attrs_define
 class GoogleProtobufAny:
-    """Contains an arbitrary serialized message along with a @type that describes the type of the serialized message.
-
+    """
     Attributes:
-        type_ (str | Unset): The type of the serialized message.
+        type_ (str):
     """
 
-    type_: str | Unset = UNSET
+    type_: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -27,16 +24,18 @@ class GoogleProtobufAny:
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
-        if type_ is not UNSET:
-            field_dict["@type"] = type_
+        field_dict.update(
+            {
+                "@type": type_,
+            }
+        )
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        type_ = d.pop("@type", UNSET)
+        type_ = d.pop("@type")
 
         google_protobuf_any = cls(
             type_=type_,

@@ -100,7 +100,8 @@ def sync_detailed(
     aggregation_start_date_time: datetime.datetime | Unset = UNSET,
     aggregation_end_date_time: datetime.datetime | Unset = UNSET,
 ) -> Response[GetNotificationsAnalyticsResponse]:
-    """
+    """Gets notification analytics for an experience over a date range.
+
     Args:
         universe_id (int | Unset):
         user_id (int | Unset):
@@ -137,7 +138,8 @@ def sync(
     aggregation_start_date_time: datetime.datetime | Unset = UNSET,
     aggregation_end_date_time: datetime.datetime | Unset = UNSET,
 ) -> GetNotificationsAnalyticsResponse | None:
-    """
+    """Gets notification analytics for an experience over a date range.
+
     Args:
         universe_id (int | Unset):
         user_id (int | Unset):
@@ -169,7 +171,8 @@ async def asyncio_detailed(
     aggregation_start_date_time: datetime.datetime | Unset = UNSET,
     aggregation_end_date_time: datetime.datetime | Unset = UNSET,
 ) -> Response[GetNotificationsAnalyticsResponse]:
-    """
+    """Gets notification analytics for an experience over a date range.
+
     Args:
         universe_id (int | Unset):
         user_id (int | Unset):
@@ -204,7 +207,8 @@ async def asyncio(
     aggregation_start_date_time: datetime.datetime | Unset = UNSET,
     aggregation_end_date_time: datetime.datetime | Unset = UNSET,
 ) -> GetNotificationsAnalyticsResponse | None:
-    """
+    """Gets notification analytics for an experience over a date range.
+
     Args:
         universe_id (int | Unset):
         user_id (int | Unset):

@@ -89,10 +89,13 @@ def sync_detailed(
     universe_id: int | Unset = UNSET,
     status: RegexStatus | Unset = UNSET,
 ) -> Response[FindUniverseRegexesHttpResponse]:
-    """
+    """Lists the universe regexes for a universe that have the given status.
+
     Args:
         universe_id (int | Unset):
-        status (RegexStatus | Unset):
+        status (RegexStatus | Unset): RegexStatus defines the status of a universe regex, such as
+            whether it is auto-generated, creator-created, or invalid.
+            created ignored are the rules that have been auto-generated but later ignored by creator.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -120,10 +123,13 @@ def sync(
     universe_id: int | Unset = UNSET,
     status: RegexStatus | Unset = UNSET,
 ) -> FindUniverseRegexesHttpResponse | None:
-    """
+    """Lists the universe regexes for a universe that have the given status.
+
     Args:
         universe_id (int | Unset):
-        status (RegexStatus | Unset):
+        status (RegexStatus | Unset): RegexStatus defines the status of a universe regex, such as
+            whether it is auto-generated, creator-created, or invalid.
+            created ignored are the rules that have been auto-generated but later ignored by creator.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -146,10 +152,13 @@ async def asyncio_detailed(
     universe_id: int | Unset = UNSET,
     status: RegexStatus | Unset = UNSET,
 ) -> Response[FindUniverseRegexesHttpResponse]:
-    """
+    """Lists the universe regexes for a universe that have the given status.
+
     Args:
         universe_id (int | Unset):
-        status (RegexStatus | Unset):
+        status (RegexStatus | Unset): RegexStatus defines the status of a universe regex, such as
+            whether it is auto-generated, creator-created, or invalid.
+            created ignored are the rules that have been auto-generated but later ignored by creator.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -175,10 +184,13 @@ async def asyncio(
     universe_id: int | Unset = UNSET,
     status: RegexStatus | Unset = UNSET,
 ) -> FindUniverseRegexesHttpResponse | None:
-    """
+    """Lists the universe regexes for a universe that have the given status.
+
     Args:
         universe_id (int | Unset):
-        status (RegexStatus | Unset):
+        status (RegexStatus | Unset): RegexStatus defines the status of a universe regex, such as
+            whether it is auto-generated, creator-created, or invalid.
+            created ignored are the rules that have been auto-generated but later ignored by creator.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

@@ -12,10 +12,11 @@ T = TypeVar("T", bound="PrivateServerUpdateSubscriptionRequest")
 
 @_attrs_define
 class PrivateServerUpdateSubscriptionRequest:
-    """
+    """Request model to update subscriptions for a private server.
+
     Attributes:
-        active (bool | None | Unset):
-        price (int | None | Unset):
+        active (bool | None | Unset): Active
+        price (int | None | Unset): Price
     """
 
     active: bool | None | Unset = UNSET

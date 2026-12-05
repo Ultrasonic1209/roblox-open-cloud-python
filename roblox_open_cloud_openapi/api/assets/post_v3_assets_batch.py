@@ -84,7 +84,8 @@ def sync_detailed(
     roblox_place_id: int,
     accept_encoding: str,
 ) -> Response[Any]:
-    """
+    """Retrieves a download location, asset ID, and version number for each asset in a batch.
+
     Args:
         roblox_place_id (int):
         accept_encoding (str):
@@ -119,7 +120,8 @@ async def asyncio_detailed(
     roblox_place_id: int,
     accept_encoding: str,
 ) -> Response[Any]:
-    """
+    """Retrieves a download location, asset ID, and version number for each asset in a batch.
+
     Args:
         roblox_place_id (int):
         accept_encoding (str):

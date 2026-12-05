@@ -13,20 +13,25 @@ T = TypeVar("T", bound="RobloxGroupsApiGroupRoleResponse")
 
 @_attrs_define
 class RobloxGroupsApiGroupRoleResponse:
-    """A group role response model
+    """A role in a group.
 
     Attributes:
-        id (int | Unset): The role id
-        name (str | Unset): The role name
-        description (str | Unset): The role description
-        rank (int | Unset): The role rank
+        id (int | Unset): The ID of the role.
+        name (str | Unset): The name of the role.
+        description (str | Unset): The description of the role.
+            Not all endpoints return it. Some endpoints return it only to callers who can change member ranks in the group.
+            When not returned, the field is absent.
+        rank (int | Unset): The rank of the role, from 0 to 255.
         member_count (int | Unset): The number of members in the role.
-        is_base (bool | Unset): Whether or not the role is the base role for the group
-        color (RobloxGroupsApiGroupRoleResponseColor | Unset): The role color. ['Invalid' = 0, 'Blue' = 1, 'Green' = 2,
-            'Purple' = 3, 'Yellow' = 4, 'Orange' = 5, 'Red' = 6, 'Magenta' = 7, 'Teal' = 8, 'Turquoise' = 9, 'Rust' = 10,
-            'Pistachio' = 11, 'Midnight' = 12, 'Lavender' = 13, 'Pink' = 14, 'Crimson' = 15, 'Plum' = 16]
-        is_private (bool | Unset): Whether the role is private (only visible to members with permission).
-            Omitted from the response when false.
+            Not all endpoints return it. When not returned, the field is absent.
+        is_base (bool | Unset): Whether the role is the base Member role of the group.
+            Returned only when the value is true. Otherwise the field is absent.
+        color (RobloxGroupsApiGroupRoleResponseColor | Unset): The color of the role. ['Invalid' = 0, 'Blue' = 1,
+            'Green' = 2, 'Purple' = 3, 'Yellow' = 4, 'Orange' = 5, 'Red' = 6, 'Magenta' = 7, 'Teal' = 8, 'Turquoise' = 9,
+            'Rust' = 10, 'Pistachio' = 11, 'Midnight' = 12, 'Lavender' = 13, 'Pink' = 14, 'Crimson' = 15, 'Plum' = 16]
+        is_private (bool | Unset): Whether the role is private. Most routes return a private role only to callers who
+            can view private roles in the group. The audit log shows the role of each actor, even when the role is private.
+            Returned only when the value is true. Otherwise the field is absent.
     """
 
     id: int | Unset = UNSET

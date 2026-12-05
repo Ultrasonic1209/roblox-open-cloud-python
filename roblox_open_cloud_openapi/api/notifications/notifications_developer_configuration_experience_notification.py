@@ -80,7 +80,8 @@ def sync_detailed(
     client: AuthenticatedClient,
     id: str | Unset = UNSET,
 ) -> Response[ConfigureExperienceNotificationResponse]:
-    """
+    """Gets a notification string by ID.
+
     Args:
         id (str | Unset):
 
@@ -108,7 +109,8 @@ def sync(
     client: AuthenticatedClient,
     id: str | Unset = UNSET,
 ) -> ConfigureExperienceNotificationResponse | None:
-    """
+    """Gets a notification string by ID.
+
     Args:
         id (str | Unset):
 
@@ -131,7 +133,8 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     id: str | Unset = UNSET,
 ) -> Response[ConfigureExperienceNotificationResponse]:
-    """
+    """Gets a notification string by ID.
+
     Args:
         id (str | Unset):
 
@@ -157,7 +160,8 @@ async def asyncio(
     client: AuthenticatedClient,
     id: str | Unset = UNSET,
 ) -> ConfigureExperienceNotificationResponse | None:
-    """
+    """Gets a notification string by ID.
+
     Args:
         id (str | Unset):
 

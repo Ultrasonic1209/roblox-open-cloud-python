@@ -12,26 +12,31 @@ T = TypeVar("T", bound="RevenueSummaryResponse")
 
 @_attrs_define
 class RevenueSummaryResponse:
-    """
+    """Robux revenue summary response.
+
     Attributes:
-        recurring_robux_stipend (int | Unset):
-        item_sale_robux (int | Unset):
-        purchased_robux (int | Unset):
-        trade_system_robux (int | Unset):
-        pending_robux (int | Unset):
-        group_payout_robux (int | Unset):
-        individual_to_group_robux (int | Unset):
-        premium_payouts (int | Unset):
-        group_premium_payouts (int | Unset):
-        adjustment_robux (int | Unset):
-        immersive_ad_payouts (int | Unset):
-        subscription_payouts (int | Unset):
-        subscription_clawbacks (int | Unset):
-        is_show_immersive_ad_payout_summary_on_zero_enabled (bool | Unset):
-        commission_robux (int | Unset):
-        publishing_advance_rebates (int | Unset):
-        group_affiliate_payout_robux (int | Unset):
-        creator_rewards_payout_robux (int | Unset):
+        recurring_robux_stipend (int | Unset): Number of Robux from recurring stipends.
+        item_sale_robux (int | Unset): Robux from sale of goods.
+        purchased_robux (int | Unset): Robux purchased.
+        trade_system_robux (int | Unset): Robux obtained via trade.
+        pending_robux (int | Unset): Number of Robux in pending.
+        group_payout_robux (int | Unset): Robux via group payouts.
+        individual_to_group_robux (int | Unset): Robux paid to the group by individual users.
+        premium_payouts (int | Unset): Robux directly from Engagement-Based Payouts
+        group_premium_payouts (int | Unset): Robux distributed from group payouts that came from Engagement-Based
+            Payouts
+        adjustment_robux (int | Unset): Robux attributed to Adjustments performed on the user/group's balance
+        immersive_ad_payouts (int | Unset): Robux distributed from group payouts that came from immersive ad earning
+            Payouts
+        subscription_payouts (int | Unset): Robux distributed from subscription payouts.
+        subscription_clawbacks (int | Unset): Robux that were debited from group balance as a result of subscription
+            payments being refunded.
+        is_show_immersive_ad_payout_summary_on_zero_enabled (bool | Unset): Is show immersive ad payout type on group
+            summary page as default when amount is 0
+        commission_robux (int | Unset): Robux via commissions (aka affiliate sales).
+        publishing_advance_rebates (int | Unset): Publishing advance rebates total.
+        group_affiliate_payout_robux (int | Unset): Robux via affiliate payouts.
+        creator_rewards_payout_robux (int | Unset): Robux via creator rewards payouts.
     """
 
     recurring_robux_stipend: int | Unset = UNSET

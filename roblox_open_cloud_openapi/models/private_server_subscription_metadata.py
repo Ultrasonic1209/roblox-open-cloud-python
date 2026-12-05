@@ -13,9 +13,11 @@ T = TypeVar("T", bound="PrivateServerSubscriptionMetadata")
 
 @_attrs_define
 class PrivateServerSubscriptionMetadata:
-    """
+    """Model for private server subscription metadata.
+
     Attributes:
-        private_server_subscription_tags (list[PrivateServerSubscriptionTag] | None | Unset):
+        private_server_subscription_tags (list[PrivateServerSubscriptionTag] | None | Unset): List of tags associated
+            with the private server subscription on purchase.
     """
 
     private_server_subscription_tags: list[PrivateServerSubscriptionTag] | None | Unset = UNSET

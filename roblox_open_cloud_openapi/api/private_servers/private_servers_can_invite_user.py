@@ -72,7 +72,9 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[CanInviteUserResponse]:
-    """
+    """Determines if a user by id is allowed to receive a private server invite from the authenticated
+    user.
+
     Args:
         user_id (int):
 
@@ -100,7 +102,9 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> CanInviteUserResponse | None:
-    """
+    """Determines if a user by id is allowed to receive a private server invite from the authenticated
+    user.
+
     Args:
         user_id (int):
 
@@ -123,7 +127,9 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[CanInviteUserResponse]:
-    """
+    """Determines if a user by id is allowed to receive a private server invite from the authenticated
+    user.
+
     Args:
         user_id (int):
 
@@ -149,7 +155,9 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> CanInviteUserResponse | None:
-    """
+    """Determines if a user by id is allowed to receive a private server invite from the authenticated
+    user.
+
     Args:
         user_id (int):
 

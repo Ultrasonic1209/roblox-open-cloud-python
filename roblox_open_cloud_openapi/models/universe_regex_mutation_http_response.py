@@ -12,9 +12,10 @@ T = TypeVar("T", bound="UniverseRegexMutationHttpResponse")
 
 @_attrs_define
 class UniverseRegexMutationHttpResponse:
-    """
+    """HTTP response for create / update universe regex operations.
+
     Attributes:
-        order (int | Unset):
+        order (int | Unset): The resulting order of the row within its universe / status group.
     """
 
     order: int | Unset = UNSET

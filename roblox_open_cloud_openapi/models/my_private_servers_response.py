@@ -16,11 +16,12 @@ T = TypeVar("T", bound="MyPrivateServersResponse")
 
 @_attrs_define
 class MyPrivateServersResponse:
-    """
+    """Response model for getting private servers
+
     Attributes:
-        next_page_cursor (None | str | Unset):
-        previous_page_cursor (None | str | Unset):
-        data (list[MyPrivateServersData] | None | Unset):
+        next_page_cursor (None | str | Unset): The cursor to use for the next page of data.
+        previous_page_cursor (None | str | Unset): The cursor to use for the previous page of data.
+        data (list[MyPrivateServersData] | None | Unset): The data of the response.
     """
 
     next_page_cursor: None | str | Unset = UNSET

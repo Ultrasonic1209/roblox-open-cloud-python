@@ -23,7 +23,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
+{'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'SECOND', 'maxInPeriod': 4}, 'perOauth2Authorization': {'period': 'SECOND', 'maxInPeriod': 4}}, 'x-roblox-scopes': [{'name': 'user.inventory-item:read'}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
 """
 
 

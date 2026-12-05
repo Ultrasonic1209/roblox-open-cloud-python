@@ -90,7 +90,8 @@ def sync_detailed(
     roblox_place_id: int,
     roblox_browser_asset_request: str,
 ) -> Response[Any]:
-    """
+    """Retrieves every available download location for each asset in a batch.
+
     Args:
         roblox_place_id (int):
         roblox_browser_asset_request (str):
@@ -125,7 +126,8 @@ async def asyncio_detailed(
     roblox_place_id: int,
     roblox_browser_asset_request: str,
 ) -> Response[Any]:
-    """
+    """Retrieves every available download location for each asset in a batch.
+
     Args:
         roblox_place_id (int):
         roblox_browser_asset_request (str):

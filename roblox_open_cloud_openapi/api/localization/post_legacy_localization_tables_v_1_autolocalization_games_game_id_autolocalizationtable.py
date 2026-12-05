@@ -84,7 +84,8 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | RobloxLocalizationTablesApiGameAutolocalizationInformationResponse]:
-    """
+    """Gets the auto-localization table for a game, creating it if it doesn't exist
+
     Args:
         game_id (int):
 
@@ -112,7 +113,8 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | RobloxLocalizationTablesApiGameAutolocalizationInformationResponse | None:
-    """
+    """Gets the auto-localization table for a game, creating it if it doesn't exist
+
     Args:
         game_id (int):
 
@@ -135,7 +137,8 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | RobloxLocalizationTablesApiGameAutolocalizationInformationResponse]:
-    """
+    """Gets the auto-localization table for a game, creating it if it doesn't exist
+
     Args:
         game_id (int):
 
@@ -161,7 +164,8 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | RobloxLocalizationTablesApiGameAutolocalizationInformationResponse | None:
-    """
+    """Gets the auto-localization table for a game, creating it if it doesn't exist
+
     Args:
         game_id (int):
 

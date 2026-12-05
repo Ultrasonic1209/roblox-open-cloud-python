@@ -103,12 +103,16 @@ def sync_detailed(
     | PrivateServerUpdateSubscriptionRequest
     | Unset = UNSET,
 ) -> Response[PrivateServerSubscriptionResponse]:
-    """
+    """Updates subscription status of a private server
+
     Args:
         id (int):
-        body (PrivateServerUpdateSubscriptionRequest | Unset):
-        body (PrivateServerUpdateSubscriptionRequest | Unset):
-        body (PrivateServerUpdateSubscriptionRequest | Unset):
+        body (PrivateServerUpdateSubscriptionRequest | Unset): Request model to update
+            subscriptions for a private server.
+        body (PrivateServerUpdateSubscriptionRequest | Unset): Request model to update
+            subscriptions for a private server.
+        body (PrivateServerUpdateSubscriptionRequest | Unset): Request model to update
+            subscriptions for a private server.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -139,12 +143,16 @@ def sync(
     | PrivateServerUpdateSubscriptionRequest
     | Unset = UNSET,
 ) -> PrivateServerSubscriptionResponse | None:
-    """
+    """Updates subscription status of a private server
+
     Args:
         id (int):
-        body (PrivateServerUpdateSubscriptionRequest | Unset):
-        body (PrivateServerUpdateSubscriptionRequest | Unset):
-        body (PrivateServerUpdateSubscriptionRequest | Unset):
+        body (PrivateServerUpdateSubscriptionRequest | Unset): Request model to update
+            subscriptions for a private server.
+        body (PrivateServerUpdateSubscriptionRequest | Unset): Request model to update
+            subscriptions for a private server.
+        body (PrivateServerUpdateSubscriptionRequest | Unset): Request model to update
+            subscriptions for a private server.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -170,12 +178,16 @@ async def asyncio_detailed(
     | PrivateServerUpdateSubscriptionRequest
     | Unset = UNSET,
 ) -> Response[PrivateServerSubscriptionResponse]:
-    """
+    """Updates subscription status of a private server
+
     Args:
         id (int):
-        body (PrivateServerUpdateSubscriptionRequest | Unset):
-        body (PrivateServerUpdateSubscriptionRequest | Unset):
-        body (PrivateServerUpdateSubscriptionRequest | Unset):
+        body (PrivateServerUpdateSubscriptionRequest | Unset): Request model to update
+            subscriptions for a private server.
+        body (PrivateServerUpdateSubscriptionRequest | Unset): Request model to update
+            subscriptions for a private server.
+        body (PrivateServerUpdateSubscriptionRequest | Unset): Request model to update
+            subscriptions for a private server.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -204,12 +216,16 @@ async def asyncio(
     | PrivateServerUpdateSubscriptionRequest
     | Unset = UNSET,
 ) -> PrivateServerSubscriptionResponse | None:
-    """
+    """Updates subscription status of a private server
+
     Args:
         id (int):
-        body (PrivateServerUpdateSubscriptionRequest | Unset):
-        body (PrivateServerUpdateSubscriptionRequest | Unset):
-        body (PrivateServerUpdateSubscriptionRequest | Unset):
+        body (PrivateServerUpdateSubscriptionRequest | Unset): Request model to update
+            subscriptions for a private server.
+        body (PrivateServerUpdateSubscriptionRequest | Unset): Request model to update
+            subscriptions for a private server.
+        body (PrivateServerUpdateSubscriptionRequest | Unset): Request model to update
+            subscriptions for a private server.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

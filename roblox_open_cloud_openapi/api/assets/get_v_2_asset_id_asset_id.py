@@ -136,7 +136,8 @@ def sync_detailed(
     roblox_asset_format: str,
     roblox_usage_context: str | Unset = UNSET,
 ) -> Response[Any]:
-    """
+    """Retrieves the download locations for an asset by its ID.
+
     Args:
         asset_id (int):
         skip_signing_scripts (bool | Unset):  Default: False.
@@ -209,7 +210,8 @@ async def asyncio_detailed(
     roblox_asset_format: str,
     roblox_usage_context: str | Unset = UNSET,
 ) -> Response[Any]:
-    """
+    """Retrieves the download locations for an asset by its ID.
+
     Args:
         asset_id (int):
         skip_signing_scripts (bool | Unset):  Default: False.

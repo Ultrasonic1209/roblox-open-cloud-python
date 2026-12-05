@@ -23,12 +23,12 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response
 
 """
-{'x-roblox-scopes': [{'name': 'asset:write', 'description': 'Required.'}], 'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 100}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 100}}, 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
+{'x-roblox-scopes': [{'name': 'asset:write', 'description': 'Required.'}, {'name': 'universe-places:write', 'description': "Accepted instead of asset:write for uploads that update a place, for the place's experience."}, {'name': 'universe:publish', 'description': "Accepted instead of asset:write for uploads that update a place, for the place's experience."}], 'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 100}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 100}}, 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
 """
 
 
-from ...models.assets_upload_api_operation import AssetsUploadApiOperation
 from ...models.assets_upload_api_status import AssetsUploadApiStatus
+from ...models.operation import Operation
 
 
 def _get_kwargs(
@@ -47,9 +47,9 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> AssetsUploadApiOperation | AssetsUploadApiStatus | None:
+) -> AssetsUploadApiStatus | Operation | None:
     if response.status_code == 200:
-        response_200 = AssetsUploadApiOperation.from_dict(response.text)
+        response_200 = Operation.from_dict(response.text)
 
         return response_200
 
@@ -76,7 +76,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[AssetsUploadApiOperation | AssetsUploadApiStatus]:
+) -> Response[AssetsUploadApiStatus | Operation]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -89,7 +89,7 @@ def sync_detailed(
     operation_id: str,
     *,
     client: AuthenticatedClient,
-) -> Response[AssetsUploadApiOperation | AssetsUploadApiStatus]:
+) -> Response[AssetsUploadApiStatus | Operation]:
     """Records a multipart upload complete and returns a URL to poll the status.
 
     Args:
@@ -100,7 +100,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AssetsUploadApiOperation | AssetsUploadApiStatus]
+        Response[AssetsUploadApiStatus | Operation]
     """
 
     kwargs = _get_kwargs(
@@ -118,7 +118,7 @@ def sync(
     operation_id: str,
     *,
     client: AuthenticatedClient,
-) -> AssetsUploadApiOperation | AssetsUploadApiStatus | None:
+) -> AssetsUploadApiStatus | Operation | None:
     """Records a multipart upload complete and returns a URL to poll the status.
 
     Args:
@@ -129,7 +129,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AssetsUploadApiOperation | AssetsUploadApiStatus
+        AssetsUploadApiStatus | Operation
     """
 
     return sync_detailed(
@@ -142,7 +142,7 @@ async def asyncio_detailed(
     operation_id: str,
     *,
     client: AuthenticatedClient,
-) -> Response[AssetsUploadApiOperation | AssetsUploadApiStatus]:
+) -> Response[AssetsUploadApiStatus | Operation]:
     """Records a multipart upload complete and returns a URL to poll the status.
 
     Args:
@@ -153,7 +153,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AssetsUploadApiOperation | AssetsUploadApiStatus]
+        Response[AssetsUploadApiStatus | Operation]
     """
 
     kwargs = _get_kwargs(
@@ -169,7 +169,7 @@ async def asyncio(
     operation_id: str,
     *,
     client: AuthenticatedClient,
-) -> AssetsUploadApiOperation | AssetsUploadApiStatus | None:
+) -> AssetsUploadApiStatus | Operation | None:
     """Records a multipart upload complete and returns a URL to poll the status.
 
     Args:
@@ -180,7 +180,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AssetsUploadApiOperation | AssetsUploadApiStatus
+        AssetsUploadApiStatus | Operation
     """
 
     return (

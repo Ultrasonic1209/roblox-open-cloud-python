@@ -18,16 +18,16 @@ else:
             ) from None
 
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-long-running-operation-parameters': {'metadata': {'$ref': '#/components/schemas/ListInstanceChildrenMetadata'}, 'response': {'$ref': '#/components/schemas/ListInstanceChildrenResponse'}}, 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-scopes': [{'name': 'universe.place.instance:read', 'targetResourceSpecifier': 'universes', 'firstPartyOAuthOnly': True}, {'name': 'universe.place.instance:read', 'firstPartyOAuthOnly': True}], 'x-roblox-docs': {'category': 'Universes and places', 'methodProperties': {'scopes': ['universe.place.instance:read']}, 'resource': {'$ref': '#/components/schemas/Instance', 'name': 'Instance'}}, 'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 45}}}
+{'x-long-running-operation-parameters': {'metadata': {'$ref': '#/components/schemas/ListInstanceChildrenMetadata'}, 'response': {'$ref': '#/components/schemas/ListInstanceChildrenResponse'}}, 'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 45}}, 'x-roblox-scopes': [{'name': 'universe.place.instance:read', 'targetResourceSpecifier': 'universes', 'firstPartyOAuthOnly': True}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
 """
 
 
-from ...models.operation import Operation
+from ...models.dmaas_operation import DmaasOperation
+from ...models.status import Status
 from ...types import Unset
 
 
@@ -61,19 +61,20 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Operation | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> DmaasOperation | Status:
     if response.status_code == 200:
-        response_200 = Operation.from_dict(response.json())
+        response_200 = DmaasOperation.from_dict(response.json())
 
         return response_200
 
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+    response_default = Status.from_dict(response.json())
+
+    return response_default
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Operation]:
+def _build_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[DmaasOperation | Status]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -90,7 +91,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     max_page_size: int | Unset = UNSET,
     page_token: str | Unset = UNSET,
-) -> Response[Operation]:
+) -> Response[DmaasOperation | Status]:
     """List Instance Children
 
      Lists an instance's children.
@@ -99,12 +100,11 @@ def sync_detailed(
     exceeded, the returned `Operation` will be completed with an error result
     that has an error code of `422`.
 
-
     Args:
         universe_id (str):
         place_id (str):
         instance_id (str):
-        max_page_size (int | Unset):
+        max_page_size (int | Unset):  Example: 100.
         page_token (str | Unset):
 
     Raises:
@@ -112,7 +112,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Operation]
+        Response[DmaasOperation | Status]
     """
 
     kwargs = _get_kwargs(
@@ -138,7 +138,7 @@ def sync(
     client: AuthenticatedClient,
     max_page_size: int | Unset = UNSET,
     page_token: str | Unset = UNSET,
-) -> Operation | None:
+) -> DmaasOperation | Status | None:
     """List Instance Children
 
      Lists an instance's children.
@@ -147,12 +147,11 @@ def sync(
     exceeded, the returned `Operation` will be completed with an error result
     that has an error code of `422`.
 
-
     Args:
         universe_id (str):
         place_id (str):
         instance_id (str):
-        max_page_size (int | Unset):
+        max_page_size (int | Unset):  Example: 100.
         page_token (str | Unset):
 
     Raises:
@@ -160,7 +159,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Operation
+        DmaasOperation | Status
     """
 
     return sync_detailed(
@@ -181,7 +180,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     max_page_size: int | Unset = UNSET,
     page_token: str | Unset = UNSET,
-) -> Response[Operation]:
+) -> Response[DmaasOperation | Status]:
     """List Instance Children
 
      Lists an instance's children.
@@ -190,12 +189,11 @@ async def asyncio_detailed(
     exceeded, the returned `Operation` will be completed with an error result
     that has an error code of `422`.
 
-
     Args:
         universe_id (str):
         place_id (str):
         instance_id (str):
-        max_page_size (int | Unset):
+        max_page_size (int | Unset):  Example: 100.
         page_token (str | Unset):
 
     Raises:
@@ -203,7 +201,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Operation]
+        Response[DmaasOperation | Status]
     """
 
     kwargs = _get_kwargs(
@@ -227,7 +225,7 @@ async def asyncio(
     client: AuthenticatedClient,
     max_page_size: int | Unset = UNSET,
     page_token: str | Unset = UNSET,
-) -> Operation | None:
+) -> DmaasOperation | Status | None:
     """List Instance Children
 
      Lists an instance's children.
@@ -236,12 +234,11 @@ async def asyncio(
     exceeded, the returned `Operation` will be completed with an error result
     that has an error code of `422`.
 
-
     Args:
         universe_id (str):
         place_id (str):
         instance_id (str):
-        max_page_size (int | Unset):
+        max_page_size (int | Unset):  Example: 100.
         page_token (str | Unset):
 
     Raises:
@@ -249,7 +246,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Operation
+        DmaasOperation | Status
     """
 
     return (

@@ -12,10 +12,11 @@ T = TypeVar("T", bound="RobloxGroupsApiUpdateGroupDescriptionRequest")
 
 @_attrs_define
 class RobloxGroupsApiUpdateGroupDescriptionRequest:
-    """A request model for setting a description for the group
+    """The new description of a group.
 
     Attributes:
-        description (str | Unset): The group description being set.
+        description (str | Unset): The new description of the group. It is required. A description that is too long gets
+            an error.
     """
 
     description: str | Unset = UNSET

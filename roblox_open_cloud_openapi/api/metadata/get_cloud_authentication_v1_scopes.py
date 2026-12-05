@@ -25,8 +25,8 @@ from ...types import UNSET, Response
 """
 
 
-from ...models.cloud_authentication_service_status import CloudAuthenticationServiceStatus
 from ...models.get_scopes_response import GetScopesResponse
+from ...models.status import Status
 from ...types import Unset
 
 
@@ -53,22 +53,20 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> CloudAuthenticationServiceStatus | GetScopesResponse:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> GetScopesResponse | Status:
     if response.status_code == 200:
         response_200 = GetScopesResponse.from_dict(response.json())
 
         return response_200
 
-    response_default = CloudAuthenticationServiceStatus.from_dict(response.json())
+    response_default = Status.from_dict(response.json())
 
     return response_default
 
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[CloudAuthenticationServiceStatus | GetScopesResponse]:
+) -> Response[GetScopesResponse | Status]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -82,7 +80,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     group_id_value: int | Unset = UNSET,
     locale: str | Unset = UNSET,
-) -> Response[CloudAuthenticationServiceStatus | GetScopesResponse]:
+) -> Response[GetScopesResponse | Status]:
     """Gets the current scope-centric (v2) configuration, mainly for the UI.
 
     Args:
@@ -94,7 +92,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[CloudAuthenticationServiceStatus | GetScopesResponse]
+        Response[GetScopesResponse | Status]
     """
 
     kwargs = _get_kwargs(
@@ -114,7 +112,7 @@ def sync(
     client: AuthenticatedClient,
     group_id_value: int | Unset = UNSET,
     locale: str | Unset = UNSET,
-) -> CloudAuthenticationServiceStatus | GetScopesResponse | None:
+) -> GetScopesResponse | Status | None:
     """Gets the current scope-centric (v2) configuration, mainly for the UI.
 
     Args:
@@ -126,7 +124,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        CloudAuthenticationServiceStatus | GetScopesResponse
+        GetScopesResponse | Status
     """
 
     return sync_detailed(
@@ -141,7 +139,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     group_id_value: int | Unset = UNSET,
     locale: str | Unset = UNSET,
-) -> Response[CloudAuthenticationServiceStatus | GetScopesResponse]:
+) -> Response[GetScopesResponse | Status]:
     """Gets the current scope-centric (v2) configuration, mainly for the UI.
 
     Args:
@@ -153,7 +151,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[CloudAuthenticationServiceStatus | GetScopesResponse]
+        Response[GetScopesResponse | Status]
     """
 
     kwargs = _get_kwargs(
@@ -171,7 +169,7 @@ async def asyncio(
     client: AuthenticatedClient,
     group_id_value: int | Unset = UNSET,
     locale: str | Unset = UNSET,
-) -> CloudAuthenticationServiceStatus | GetScopesResponse | None:
+) -> GetScopesResponse | Status | None:
     """Gets the current scope-centric (v2) configuration, mainly for the UI.
 
     Args:
@@ -183,7 +181,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        CloudAuthenticationServiceStatus | GetScopesResponse
+        GetScopesResponse | Status
     """
 
     return (

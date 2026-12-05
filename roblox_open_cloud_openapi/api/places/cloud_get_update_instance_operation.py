@@ -18,7 +18,6 @@ else:
             ) from None
 
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...types import Response
 
@@ -27,7 +26,8 @@ from ...types import Response
 """
 
 
-from ...models.ocv2_operations_operation import OCV2OperationsOperation
+from ...models.dmaas_operation import DmaasOperation
+from ...models.status import Status
 
 
 def _get_kwargs(
@@ -50,23 +50,20 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> OCV2OperationsOperation | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> DmaasOperation | Status:
     if response.status_code == 200:
-        response_200 = OCV2OperationsOperation.from_dict(response.json())
+        response_200 = DmaasOperation.from_dict(response.json())
 
         return response_200
 
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+    response_default = Status.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[OCV2OperationsOperation]:
+) -> Response[DmaasOperation | Status]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -82,7 +79,7 @@ def sync_detailed(
     operation_id: str,
     *,
     client: AuthenticatedClient,
-) -> Response[OCV2OperationsOperation]:
+) -> Response[DmaasOperation | Status]:
     """Get Update Instance Operation
 
      Retrieves the status of the operation to [update an
@@ -99,7 +96,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[OCV2OperationsOperation]
+        Response[DmaasOperation | Status]
     """
 
     kwargs = _get_kwargs(
@@ -123,7 +120,7 @@ def sync(
     operation_id: str,
     *,
     client: AuthenticatedClient,
-) -> OCV2OperationsOperation | None:
+) -> DmaasOperation | Status | None:
     """Get Update Instance Operation
 
      Retrieves the status of the operation to [update an
@@ -140,7 +137,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        OCV2OperationsOperation
+        DmaasOperation | Status
     """
 
     return sync_detailed(
@@ -159,7 +156,7 @@ async def asyncio_detailed(
     operation_id: str,
     *,
     client: AuthenticatedClient,
-) -> Response[OCV2OperationsOperation]:
+) -> Response[DmaasOperation | Status]:
     """Get Update Instance Operation
 
      Retrieves the status of the operation to [update an
@@ -176,7 +173,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[OCV2OperationsOperation]
+        Response[DmaasOperation | Status]
     """
 
     kwargs = _get_kwargs(
@@ -198,7 +195,7 @@ async def asyncio(
     operation_id: str,
     *,
     client: AuthenticatedClient,
-) -> OCV2OperationsOperation | None:
+) -> DmaasOperation | Status | None:
     """Get Update Instance Operation
 
      Retrieves the status of the operation to [update an
@@ -215,7 +212,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        OCV2OperationsOperation
+        DmaasOperation | Status
     """
 
     return (

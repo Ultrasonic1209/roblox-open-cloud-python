@@ -98,7 +98,8 @@ def sync_detailed(
     | UnfollowExperienceNotificationRequest
     | Unset = UNSET,
 ) -> Response[Any]:
-    """
+    """Unfollows an experience for the authenticated user.
+
     Args:
         body (UnfollowExperienceNotificationRequest | Unset):
         body (UnfollowExperienceNotificationRequest | Unset):
@@ -133,7 +134,8 @@ async def asyncio_detailed(
     | UnfollowExperienceNotificationRequest
     | Unset = UNSET,
 ) -> Response[Any]:
-    """
+    """Unfollows an experience for the authenticated user.
+
     Args:
         body (UnfollowExperienceNotificationRequest | Unset):
         body (UnfollowExperienceNotificationRequest | Unset):

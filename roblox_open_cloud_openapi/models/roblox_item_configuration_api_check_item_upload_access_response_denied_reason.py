@@ -146,6 +146,11 @@ class RobloxItemConfigurationApiCheckItemUploadAccessResponseDeniedReason(IntEnu
     VALUE_149 = 149
     VALUE_150 = 150
     VALUE_151 = 151
+    VALUE_152 = 152
+    VALUE_153 = 153
+    VALUE_154 = 154
+    VALUE_155 = 155
+    VALUE_156 = 156
 
     def __str__(self) -> str:
         return str(self.value)

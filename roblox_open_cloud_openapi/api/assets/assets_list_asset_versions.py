@@ -113,6 +113,9 @@ def sync_detailed(
 
      List all versions of a specific asset, with optional pagination.
 
+    A place ID is also its asset ID, so this lists a place's saved versions. Versions with `published`
+    set to `true` were published.
+
     Args:
         asset_id (int):
         max_page_size (int | Unset):  Default: 8.
@@ -153,6 +156,9 @@ def sync(
 
      List all versions of a specific asset, with optional pagination.
 
+    A place ID is also its asset ID, so this lists a place's saved versions. Versions with `published`
+    set to `true` were published.
+
     Args:
         asset_id (int):
         max_page_size (int | Unset):  Default: 8.
@@ -187,6 +193,9 @@ async def asyncio_detailed(
     """List Asset Versions of an Asset
 
      List all versions of a specific asset, with optional pagination.
+
+    A place ID is also its asset ID, so this lists a place's saved versions. Versions with `published`
+    set to `true` were published.
 
     Args:
         asset_id (int):
@@ -225,6 +234,9 @@ async def asyncio(
     """List Asset Versions of an Asset
 
      List all versions of a specific asset, with optional pagination.
+
+    A place ID is also its asset ID, so this lists a place's saved versions. Versions with `published`
+    set to `true` were published.
 
     Args:
         asset_id (int):

@@ -92,6 +92,8 @@ class GetV2UsersUserIdInventoryAssetTypesItem(IntEnum):
     VALUE_95 = 95
     VALUE_96 = 96
     VALUE_97 = 97
+    VALUE_98 = 98
+    VALUE_99 = 99
 
     def __str__(self) -> str:
         return str(self.value)

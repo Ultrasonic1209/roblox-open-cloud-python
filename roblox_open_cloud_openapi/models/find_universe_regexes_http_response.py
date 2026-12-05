@@ -16,9 +16,11 @@ T = TypeVar("T", bound="FindUniverseRegexesHttpResponse")
 
 @_attrs_define
 class FindUniverseRegexesHttpResponse:
-    """
+    """HTTP response for the find/list universe regex endpoint.
+
     Attributes:
-        universe_regexes (list[UniverseRegexHttpResponse] | None | Unset):
+        universe_regexes (list[UniverseRegexHttpResponse] | None | Unset): The matching universe regex rows, ordered by
+            (Order, Id).
     """
 
     universe_regexes: list[UniverseRegexHttpResponse] | None | Unset = UNSET

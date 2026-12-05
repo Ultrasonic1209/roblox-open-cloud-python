@@ -13,11 +13,13 @@ T = TypeVar("T", bound="UpdateUniverseRegexHttpRequest")
 
 @_attrs_define
 class UpdateUniverseRegexHttpRequest:
-    """
+    """HTTP body for updating an existing universe regex row.
+
     Attributes:
-        pattern (None | str | Unset):
-        output (None | str | Unset):
-        regex_operation (RegexOperation | Unset):
+        pattern (None | str | Unset): Regex pattern; required and non-empty.
+        output (None | str | Unset): Replacement / group output. Optional, defaults to empty.
+        regex_operation (RegexOperation | Unset): RegexOperation defines the operation type for a regex pattern, such as
+            whether to ignore matching logs or to group them under a specific output.
     """
 
     pattern: None | str | Unset = UNSET

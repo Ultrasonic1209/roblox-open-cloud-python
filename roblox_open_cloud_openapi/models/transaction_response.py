@@ -19,16 +19,18 @@ T = TypeVar("T", bound="TransactionResponse")
 
 @_attrs_define
 class TransactionResponse:
-    """
+    """Response model for a virtual economy transaction.
+
     Attributes:
-        id (int | Unset):
-        id_hash (None | str | Unset):
-        created (datetime.datetime | Unset):
-        is_pending (bool | Unset):
-        agent (AgentResponse | None | Unset):
-        details (None | TransactionDetailsResponse | Unset):
-        currency (GenericCurrencyResponse | None | Unset):
-        purchase_token (None | str | Unset):
+        id (int | Unset): The id
+        id_hash (None | str | Unset): The hashed id
+        created (datetime.datetime | Unset): The timestamp the transaction occurred.
+        is_pending (bool | Unset): Whether or not the transaction is pending.
+        agent (AgentResponse | None | Unset): The other agent in the transaction. Can be a user or a group.
+        details (None | TransactionDetailsResponse | Unset): The transaction details. Includes different information
+            based on transaction type.
+        currency (GenericCurrencyResponse | None | Unset): The transaction's currency amount and type.
+        purchase_token (None | str | Unset): The Purchase Token. Populated only for Virtual Purchasing records.
     """
 
     id: int | Unset = UNSET

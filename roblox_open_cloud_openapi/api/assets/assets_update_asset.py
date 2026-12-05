@@ -23,13 +23,13 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-scopes': [{'name': 'asset:write', 'description': "Required for the asset's creator (user or group)."}], 'x-roblox-cloud-api-operation': True, 'x-roblox-cloud-api-operation-name': 'Update Asset', 'x-roblox-cloud-api-operation-code-samples': [{'language': 'Update Content Only and Create a New Version', 'script': 'curl --location --request PATCH \'https://apis.roblox.com/assets/v1/assets/{assetId}\' \\\n--header \'x-api-key: {apiKey}\' \\\n--form \'request="{\\"assetId\\": {assetId} }"\' \\\n--form \'fileContent="@\\"{file-path}\\""\''}, {'language': 'Update Content and Metadata', 'script': 'curl --location --request PATCH \'https://apis.roblox.com/assets/v1/assets/{assetId}?updateMask=description%2CdisplayName\' \\\n--header \'x-api-key: {apiKey}\' \\\n--form \'request="{\n    \\"assetType\\": \\"{assetType}\\",\n    \\"assetId\\": {assetId},\n    \\"displayName\\": \\"{new display name}\\",\n    \\"description\\": \\"{new description}\\",    \n    \\"creationContext\\": { \n        \\"creator\\": {\n            \\"userId\\": {userId}\n        },\n        \\"expectedPrice\\":{expectedPrice}\n    },\n}"\' \\\n--form \'fileContent=@\\"{file-path}\\"\''}, {'language': 'Update a List of Previews', 'script': 'curl --location --request PATCH \'https://apis.roblox.com/assets/v1/assets/{assetId}?updateMask=previews\' \\\n--header \'x-api-key: {apiKey}\' \\\n--form \'request="{\\"assetId\\": \\"{assetId}\\", \\"previews\\": [{\\"asset\\": \\"assets/123\\", \\"altText\\": \\"Your alt text.\\"}]}"\''}, {'language': 'Update Social Links', 'script': 'curl --location --request PATCH \'https://apis.roblox.com/assets/v1/assets/{assetId}?updateMask=twitchSocialLink%2CgithubSocialLink\' \\\n--header \'x-api-key: {apiKey}\' \\\n--form \'request="{\\"assetId\\": \\"{assetId}\\", \\"twitchSocialLink\\": {\\"title\\": \\"Optional title\\", \\"uri\\": \\"https://twitch.tv/your-channel\\"}, \\"githubSocialLink\\": {\\"title\\": \\"Optional title\\", \\"uri\\": \\"https://github.com/your-repo\\"}}"\''}], 'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 120}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 120}}, 'x-roblox-engine-usability': {'apiKeyWithHttpService': True}}
+{'x-roblox-scopes': [{'name': 'asset:write', 'description': "Required for the asset's creator (user or group)."}, {'name': 'universe-places:write', 'description': 'Required to save a place, for the experience the place belongs to. Accepted instead of asset:write.'}, {'name': 'universe:publish', 'description': 'Required to publish a place, for the experience the place belongs to. Accepted instead of asset:write.'}], 'x-roblox-cloud-api-operation': True, 'x-roblox-cloud-api-operation-name': 'Update Asset', 'x-roblox-cloud-api-operation-code-samples': [{'language': 'Update Content Only and Create a New Version', 'script': 'curl --location --request PATCH \'https://apis.roblox.com/assets/v1/assets/{assetId}\' \\\n--header \'x-api-key: {apiKey}\' \\\n--form \'request="{\\"assetId\\": {assetId} }"\' \\\n--form \'fileContent="@\\"{file-path}\\""\''}, {'language': 'Update Content and Metadata', 'script': 'curl --location --request PATCH \'https://apis.roblox.com/assets/v1/assets/{assetId}?updateMask=description%2CdisplayName\' \\\n--header \'x-api-key: {apiKey}\' \\\n--form \'request="{\n    \\"assetType\\": \\"{assetType}\\",\n    \\"assetId\\": {assetId},\n    \\"displayName\\": \\"{new display name}\\",\n    \\"description\\": \\"{new description}\\",    \n    \\"creationContext\\": { \n        \\"creator\\": {\n            \\"userId\\": {userId}\n        },\n        \\"expectedPrice\\":{expectedPrice}\n    },\n}"\' \\\n--form \'fileContent=@\\"{file-path}\\"\''}, {'language': 'Update a List of Previews', 'script': 'curl --location --request PATCH \'https://apis.roblox.com/assets/v1/assets/{assetId}?updateMask=previews\' \\\n--header \'x-api-key: {apiKey}\' \\\n--form \'request="{\\"assetId\\": \\"{assetId}\\", \\"previews\\": [{\\"asset\\": \\"assets/123\\", \\"altText\\": \\"Your alt text.\\"}]}"\''}, {'language': 'Update Social Links', 'script': 'curl --location --request PATCH \'https://apis.roblox.com/assets/v1/assets/{assetId}?updateMask=twitchSocialLink%2CgithubSocialLink\' \\\n--header \'x-api-key: {apiKey}\' \\\n--form \'request="{\\"assetId\\": \\"{assetId}\\", \\"twitchSocialLink\\": {\\"title\\": \\"Optional title\\", \\"uri\\": \\"https://twitch.tv/your-channel\\"}, \\"githubSocialLink\\": {\\"title\\": \\"Optional title\\", \\"uri\\": \\"https://github.com/your-repo\\"}}"\''}], 'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 120}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 120}}, 'x-roblox-engine-usability': {'apiKeyWithHttpService': True}}
 """
 
 
 from ...models.assets_update_asset_body import AssetsUpdateAssetBody
-from ...models.assets_upload_api_operation import AssetsUploadApiOperation
 from ...models.assets_upload_api_status import AssetsUploadApiStatus
+from ...models.operation import Operation
 from ...types import Unset
 
 
@@ -70,9 +70,9 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> AssetsUploadApiOperation | AssetsUploadApiStatus | None:
+) -> AssetsUploadApiStatus | Operation | None:
     if response.status_code == 200:
-        response_200 = AssetsUploadApiOperation.from_dict(response.json())
+        response_200 = Operation.from_dict(response.json())
 
         return response_200
 
@@ -104,7 +104,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[AssetsUploadApiOperation | AssetsUploadApiStatus]:
+) -> Response[AssetsUploadApiStatus | Operation]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -119,7 +119,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: AssetsUpdateAssetBody | Unset = UNSET,
     update_mask: list[str] | Unset = UNSET,
-) -> Response[AssetsUploadApiOperation | AssetsUploadApiStatus]:
+) -> Response[AssetsUploadApiStatus | Operation]:
     """Updates an asset with provided content and metadata.
 
      Updates an asset's content, metadata, or both. Metadata includes the description, display name,
@@ -140,7 +140,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AssetsUploadApiOperation | AssetsUploadApiStatus]
+        Response[AssetsUploadApiStatus | Operation]
     """
 
     kwargs = _get_kwargs(
@@ -162,7 +162,7 @@ def sync(
     client: AuthenticatedClient,
     body: AssetsUpdateAssetBody | Unset = UNSET,
     update_mask: list[str] | Unset = UNSET,
-) -> AssetsUploadApiOperation | AssetsUploadApiStatus | None:
+) -> AssetsUploadApiStatus | Operation | None:
     """Updates an asset with provided content and metadata.
 
      Updates an asset's content, metadata, or both. Metadata includes the description, display name,
@@ -183,7 +183,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AssetsUploadApiOperation | AssetsUploadApiStatus
+        AssetsUploadApiStatus | Operation
     """
 
     return sync_detailed(
@@ -200,7 +200,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: AssetsUpdateAssetBody | Unset = UNSET,
     update_mask: list[str] | Unset = UNSET,
-) -> Response[AssetsUploadApiOperation | AssetsUploadApiStatus]:
+) -> Response[AssetsUploadApiStatus | Operation]:
     """Updates an asset with provided content and metadata.
 
      Updates an asset's content, metadata, or both. Metadata includes the description, display name,
@@ -221,7 +221,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AssetsUploadApiOperation | AssetsUploadApiStatus]
+        Response[AssetsUploadApiStatus | Operation]
     """
 
     kwargs = _get_kwargs(
@@ -241,7 +241,7 @@ async def asyncio(
     client: AuthenticatedClient,
     body: AssetsUpdateAssetBody | Unset = UNSET,
     update_mask: list[str] | Unset = UNSET,
-) -> AssetsUploadApiOperation | AssetsUploadApiStatus | None:
+) -> AssetsUploadApiStatus | Operation | None:
     """Updates an asset with provided content and metadata.
 
      Updates an asset's content, metadata, or both. Metadata includes the description, display name,
@@ -262,7 +262,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AssetsUploadApiOperation | AssetsUploadApiStatus
+        AssetsUploadApiStatus | Operation
     """
 
     return (

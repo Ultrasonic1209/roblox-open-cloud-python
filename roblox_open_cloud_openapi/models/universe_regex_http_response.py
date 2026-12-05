@@ -15,19 +15,28 @@ T = TypeVar("T", bound="UniverseRegexHttpResponse")
 
 @_attrs_define
 class UniverseRegexHttpResponse:
-    """
-    Attributes:
-        id (int | Unset):
-        universe_id (int | Unset):
-        regex_status (RegexStatus | Unset):
-        pattern (None | str | Unset):
-        output (None | str | Unset):
-        order (int | Unset):
-        regex_operation (RegexOperation | Unset):
-        created_time (datetime.datetime | Unset):
-        updated_time (datetime.datetime | Unset):
-        matched_count (int | None | Unset):
-        sample_message (None | str | Unset):
+    """HTTP projection of a single universe regex row. Mirrors
+    Roblox.UniversePerformanceMetrics.LogAttributeService.V1Beta1.UniverseRegex but with primitives that serialize
+    cleanly via System.Text.Json.
+
+        Attributes:
+            id (int | Unset): Row id.
+            universe_id (int | Unset): Universe this row belongs to.
+            regex_status (RegexStatus | Unset): RegexStatus defines the status of a universe regex, such as whether it is
+                auto-generated, creator-created, or invalid.
+                created ignored are the rules that have been auto-generated but later ignored by creator.
+            pattern (None | str | Unset): Regex pattern.
+            output (None | str | Unset): Replacement / group output.
+            order (int | Unset): 1-based order within the (universe, status) bucket.
+            regex_operation (RegexOperation | Unset): RegexOperation defines the operation type for a regex pattern, such as
+                whether to ignore matching logs or to group them under a specific output.
+            created_time (datetime.datetime | Unset): UTC creation timestamp.
+            updated_time (datetime.datetime | Unset): UTC last-update timestamp, when the row was directly updated or
+                reordered.
+            matched_count (int | None | Unset): Number of log messages matched by this regex. Only populated for auto-
+                generated regexes.
+            sample_message (None | str | Unset): An example log message that matched this regex. Only populated for auto-
+                generated regexes.
     """
 
     id: int | Unset = UNSET

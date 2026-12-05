@@ -95,12 +95,13 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: PrivateServerUpdateRequest | PrivateServerUpdateRequest | PrivateServerUpdateRequest | Unset = UNSET,
 ) -> Response[PrivateServerResponse]:
-    """
+    """Updates private server
+
     Args:
         id (int):
-        body (PrivateServerUpdateRequest | Unset):
-        body (PrivateServerUpdateRequest | Unset):
-        body (PrivateServerUpdateRequest | Unset):
+        body (PrivateServerUpdateRequest | Unset): Request model to update a private server.
+        body (PrivateServerUpdateRequest | Unset): Request model to update a private server.
+        body (PrivateServerUpdateRequest | Unset): Request model to update a private server.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -128,12 +129,13 @@ def sync(
     client: AuthenticatedClient,
     body: PrivateServerUpdateRequest | PrivateServerUpdateRequest | PrivateServerUpdateRequest | Unset = UNSET,
 ) -> PrivateServerResponse | None:
-    """
+    """Updates private server
+
     Args:
         id (int):
-        body (PrivateServerUpdateRequest | Unset):
-        body (PrivateServerUpdateRequest | Unset):
-        body (PrivateServerUpdateRequest | Unset):
+        body (PrivateServerUpdateRequest | Unset): Request model to update a private server.
+        body (PrivateServerUpdateRequest | Unset): Request model to update a private server.
+        body (PrivateServerUpdateRequest | Unset): Request model to update a private server.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -156,12 +158,13 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: PrivateServerUpdateRequest | PrivateServerUpdateRequest | PrivateServerUpdateRequest | Unset = UNSET,
 ) -> Response[PrivateServerResponse]:
-    """
+    """Updates private server
+
     Args:
         id (int):
-        body (PrivateServerUpdateRequest | Unset):
-        body (PrivateServerUpdateRequest | Unset):
-        body (PrivateServerUpdateRequest | Unset):
+        body (PrivateServerUpdateRequest | Unset): Request model to update a private server.
+        body (PrivateServerUpdateRequest | Unset): Request model to update a private server.
+        body (PrivateServerUpdateRequest | Unset): Request model to update a private server.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -187,12 +190,13 @@ async def asyncio(
     client: AuthenticatedClient,
     body: PrivateServerUpdateRequest | PrivateServerUpdateRequest | PrivateServerUpdateRequest | Unset = UNSET,
 ) -> PrivateServerResponse | None:
-    """
+    """Updates private server
+
     Args:
         id (int):
-        body (PrivateServerUpdateRequest | Unset):
-        body (PrivateServerUpdateRequest | Unset):
-        body (PrivateServerUpdateRequest | Unset):
+        body (PrivateServerUpdateRequest | Unset): Request model to update a private server.
+        body (PrivateServerUpdateRequest | Unset): Request model to update a private server.
+        body (PrivateServerUpdateRequest | Unset): Request model to update a private server.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

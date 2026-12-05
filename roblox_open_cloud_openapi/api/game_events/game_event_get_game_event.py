@@ -36,11 +36,14 @@ def _get_kwargs(
     event_id: str,
     *,
     fields: str | Unset = UNSET,
+    view: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
 
     params["fields"] = fields
+
+    params["view"] = view
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -95,6 +98,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     fields: str | Unset = UNSET,
+    view: str | Unset = UNSET,
 ) -> Response[GameEventResponse | VirtualEventsApiProblemDetails]:
     """Get a single game event by ID.
     Use `?fields=` to request a subset of fields; unknown field names return 400.
@@ -102,6 +106,7 @@ def sync_detailed(
     Args:
         event_id (str):
         fields (str | Unset):
+        view (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -114,6 +119,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         event_id=event_id,
         fields=fields,
+        view=view,
     )
 
     response = client.get_httpx_client().request(
@@ -128,6 +134,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     fields: str | Unset = UNSET,
+    view: str | Unset = UNSET,
 ) -> GameEventResponse | VirtualEventsApiProblemDetails | None:
     """Get a single game event by ID.
     Use `?fields=` to request a subset of fields; unknown field names return 400.
@@ -135,6 +142,7 @@ def sync(
     Args:
         event_id (str):
         fields (str | Unset):
+        view (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -148,6 +156,7 @@ def sync(
         event_id=event_id,
         client=client,
         fields=fields,
+        view=view,
     ).parsed
 
 
@@ -156,6 +165,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     fields: str | Unset = UNSET,
+    view: str | Unset = UNSET,
 ) -> Response[GameEventResponse | VirtualEventsApiProblemDetails]:
     """Get a single game event by ID.
     Use `?fields=` to request a subset of fields; unknown field names return 400.
@@ -163,6 +173,7 @@ async def asyncio_detailed(
     Args:
         event_id (str):
         fields (str | Unset):
+        view (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -175,6 +186,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         event_id=event_id,
         fields=fields,
+        view=view,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -187,6 +199,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     fields: str | Unset = UNSET,
+    view: str | Unset = UNSET,
 ) -> GameEventResponse | VirtualEventsApiProblemDetails | None:
     """Get a single game event by ID.
     Use `?fields=` to request a subset of fields; unknown field names return 400.
@@ -194,6 +207,7 @@ async def asyncio(
     Args:
         event_id (str):
         fields (str | Unset):
+        view (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -208,5 +222,6 @@ async def asyncio(
             event_id=event_id,
             client=client,
             fields=fields,
+            view=view,
         )
     ).parsed

@@ -16,11 +16,12 @@ T = TypeVar("T", bound="GameResponse")
 
 @_attrs_define
 class GameResponse:
-    """
+    """Response model for a private server game.
+
     Attributes:
-        id (int | Unset):
-        name (None | str | Unset):
-        root_place (None | PlaceResponse | Unset):
+        id (int | Unset): Game id
+        name (None | str | Unset): Game name
+        root_place (None | PlaceResponse | Unset): Place response model
     """
 
     id: int | Unset = UNSET

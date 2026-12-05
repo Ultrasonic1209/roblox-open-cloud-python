@@ -22,7 +22,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
+{'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
 """
 
 
@@ -77,7 +77,8 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: Roblox2AssetdeliveryV3V3PrewarmRequest | Roblox2AssetdeliveryV3V3PrewarmRequest | Unset = UNSET,
 ) -> Response[Any]:
-    """
+    """Streams the download locations for a place's preload asset bundle as server-sent events.
+
     Args:
         body (Roblox2AssetdeliveryV3V3PrewarmRequest):
         body (Roblox2AssetdeliveryV3V3PrewarmRequest):
@@ -106,7 +107,8 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: Roblox2AssetdeliveryV3V3PrewarmRequest | Roblox2AssetdeliveryV3V3PrewarmRequest | Unset = UNSET,
 ) -> Response[Any]:
-    """
+    """Streams the download locations for a place's preload asset bundle as server-sent events.
+
     Args:
         body (Roblox2AssetdeliveryV3V3PrewarmRequest):
         body (Roblox2AssetdeliveryV3V3PrewarmRequest):

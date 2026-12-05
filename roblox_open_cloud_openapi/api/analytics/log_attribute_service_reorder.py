@@ -103,12 +103,16 @@ def sync_detailed(
     | ReorderUniverseRegexHttpRequest
     | Unset = UNSET,
 ) -> Response[UniverseRegexMutationHttpResponse]:
-    """
+    """Moves a universe regex to a new position among the regexes with the same status.
+
     Args:
         id (int):
-        body (ReorderUniverseRegexHttpRequest | Unset):
-        body (ReorderUniverseRegexHttpRequest | Unset):
-        body (ReorderUniverseRegexHttpRequest | Unset):
+        body (ReorderUniverseRegexHttpRequest | Unset): HTTP body for reordering an existing
+            universe regex row.
+        body (ReorderUniverseRegexHttpRequest | Unset): HTTP body for reordering an existing
+            universe regex row.
+        body (ReorderUniverseRegexHttpRequest | Unset): HTTP body for reordering an existing
+            universe regex row.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -139,12 +143,16 @@ def sync(
     | ReorderUniverseRegexHttpRequest
     | Unset = UNSET,
 ) -> UniverseRegexMutationHttpResponse | None:
-    """
+    """Moves a universe regex to a new position among the regexes with the same status.
+
     Args:
         id (int):
-        body (ReorderUniverseRegexHttpRequest | Unset):
-        body (ReorderUniverseRegexHttpRequest | Unset):
-        body (ReorderUniverseRegexHttpRequest | Unset):
+        body (ReorderUniverseRegexHttpRequest | Unset): HTTP body for reordering an existing
+            universe regex row.
+        body (ReorderUniverseRegexHttpRequest | Unset): HTTP body for reordering an existing
+            universe regex row.
+        body (ReorderUniverseRegexHttpRequest | Unset): HTTP body for reordering an existing
+            universe regex row.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -170,12 +178,16 @@ async def asyncio_detailed(
     | ReorderUniverseRegexHttpRequest
     | Unset = UNSET,
 ) -> Response[UniverseRegexMutationHttpResponse]:
-    """
+    """Moves a universe regex to a new position among the regexes with the same status.
+
     Args:
         id (int):
-        body (ReorderUniverseRegexHttpRequest | Unset):
-        body (ReorderUniverseRegexHttpRequest | Unset):
-        body (ReorderUniverseRegexHttpRequest | Unset):
+        body (ReorderUniverseRegexHttpRequest | Unset): HTTP body for reordering an existing
+            universe regex row.
+        body (ReorderUniverseRegexHttpRequest | Unset): HTTP body for reordering an existing
+            universe regex row.
+        body (ReorderUniverseRegexHttpRequest | Unset): HTTP body for reordering an existing
+            universe regex row.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -204,12 +216,16 @@ async def asyncio(
     | ReorderUniverseRegexHttpRequest
     | Unset = UNSET,
 ) -> UniverseRegexMutationHttpResponse | None:
-    """
+    """Moves a universe regex to a new position among the regexes with the same status.
+
     Args:
         id (int):
-        body (ReorderUniverseRegexHttpRequest | Unset):
-        body (ReorderUniverseRegexHttpRequest | Unset):
-        body (ReorderUniverseRegexHttpRequest | Unset):
+        body (ReorderUniverseRegexHttpRequest | Unset): HTTP body for reordering an existing
+            universe regex row.
+        body (ReorderUniverseRegexHttpRequest | Unset): HTTP body for reordering an existing
+            universe regex row.
+        body (ReorderUniverseRegexHttpRequest | Unset): HTTP body for reordering an existing
+            universe regex row.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

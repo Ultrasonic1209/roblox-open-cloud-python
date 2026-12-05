@@ -27,8 +27,8 @@ from ...types import UNSET, Response
 
 
 from ...models.assets_create_asset_body import AssetsCreateAssetBody
-from ...models.assets_upload_api_operation import AssetsUploadApiOperation
 from ...models.assets_upload_api_status import AssetsUploadApiStatus
+from ...models.operation import Operation
 from ...types import Unset
 
 
@@ -54,9 +54,9 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> AssetsUploadApiOperation | AssetsUploadApiStatus | None:
+) -> AssetsUploadApiStatus | Operation | None:
     if response.status_code == 200:
-        response_200 = AssetsUploadApiOperation.from_dict(response.json())
+        response_200 = Operation.from_dict(response.json())
 
         return response_200
 
@@ -88,7 +88,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[AssetsUploadApiOperation | AssetsUploadApiStatus]:
+) -> Response[AssetsUploadApiStatus | Operation]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -101,10 +101,16 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: AssetsCreateAssetBody | Unset = UNSET,
-) -> Response[AssetsUploadApiOperation | AssetsUploadApiStatus]:
+) -> Response[AssetsUploadApiStatus | Operation]:
     """Creates an asset with provided content and metadata.
 
      Creates an asset with provided content and metadata.
+
+    Set `creationContext.creator` to the user or group that will own the asset: the caller, or a group
+    the caller can upload for.
+
+    To use an image in a texture property such as `Decal.Texture`, set `assetType` to `Image`. A `Decal`
+    upload returns a decal ID, which doesn't load when a script sets it on a texture property.
 
     You can't add `SocialLink` objects when you create an asset. Instead, use [Update
     Asset](#Assets_UpdateAsset).
@@ -120,7 +126,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AssetsUploadApiOperation | AssetsUploadApiStatus]
+        Response[AssetsUploadApiStatus | Operation]
     """
 
     kwargs = _get_kwargs(
@@ -138,10 +144,16 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: AssetsCreateAssetBody | Unset = UNSET,
-) -> AssetsUploadApiOperation | AssetsUploadApiStatus | None:
+) -> AssetsUploadApiStatus | Operation | None:
     """Creates an asset with provided content and metadata.
 
      Creates an asset with provided content and metadata.
+
+    Set `creationContext.creator` to the user or group that will own the asset: the caller, or a group
+    the caller can upload for.
+
+    To use an image in a texture property such as `Decal.Texture`, set `assetType` to `Image`. A `Decal`
+    upload returns a decal ID, which doesn't load when a script sets it on a texture property.
 
     You can't add `SocialLink` objects when you create an asset. Instead, use [Update
     Asset](#Assets_UpdateAsset).
@@ -157,7 +169,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AssetsUploadApiOperation | AssetsUploadApiStatus
+        AssetsUploadApiStatus | Operation
     """
 
     return sync_detailed(
@@ -170,10 +182,16 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: AssetsCreateAssetBody | Unset = UNSET,
-) -> Response[AssetsUploadApiOperation | AssetsUploadApiStatus]:
+) -> Response[AssetsUploadApiStatus | Operation]:
     """Creates an asset with provided content and metadata.
 
      Creates an asset with provided content and metadata.
+
+    Set `creationContext.creator` to the user or group that will own the asset: the caller, or a group
+    the caller can upload for.
+
+    To use an image in a texture property such as `Decal.Texture`, set `assetType` to `Image`. A `Decal`
+    upload returns a decal ID, which doesn't load when a script sets it on a texture property.
 
     You can't add `SocialLink` objects when you create an asset. Instead, use [Update
     Asset](#Assets_UpdateAsset).
@@ -189,7 +207,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AssetsUploadApiOperation | AssetsUploadApiStatus]
+        Response[AssetsUploadApiStatus | Operation]
     """
 
     kwargs = _get_kwargs(
@@ -205,10 +223,16 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: AssetsCreateAssetBody | Unset = UNSET,
-) -> AssetsUploadApiOperation | AssetsUploadApiStatus | None:
+) -> AssetsUploadApiStatus | Operation | None:
     """Creates an asset with provided content and metadata.
 
      Creates an asset with provided content and metadata.
+
+    Set `creationContext.creator` to the user or group that will own the asset: the caller, or a group
+    the caller can upload for.
+
+    To use an image in a texture property such as `Decal.Texture`, set `assetType` to `Image`. A `Decal`
+    upload returns a decal ID, which doesn't load when a script sets it on a texture property.
 
     You can't add `SocialLink` objects when you create an asset. Instead, use [Update
     Asset](#Assets_UpdateAsset).
@@ -224,7 +248,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AssetsUploadApiOperation | AssetsUploadApiStatus
+        AssetsUploadApiStatus | Operation
     """
 
     return (

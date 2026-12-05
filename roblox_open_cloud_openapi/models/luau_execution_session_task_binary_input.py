@@ -1,10 +1,9 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
-from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
@@ -32,13 +31,13 @@ class LuauExecutionSessionTaskBinaryInput:
     ```
 
     Each `LuauExecutionSessionTaskBinaryInput` is valid for 15 minutes from the
-    time of creation. Within that time, in desired, you can use it to create
+    time of creation. Within that time, if desired, you can use it to create
     multiple tasks for the same universe.
 
     The uploaded binary object must be no larger than 100 MiB.
 
         Attributes:
-            path (str | Unset): The resource path of the luau execution session task binary input.
+            path (None | str | Unset): The resource path of the luau execution session task binary input.
 
                 Format:
                 `universes/{universe_id}/luau-execution-session-task-binary-
@@ -47,23 +46,30 @@ class LuauExecutionSessionTaskBinaryInput:
             size (int | Unset): The size of the binary input object to be uploaded.
 
                 The maximum allowed size is 100 MiB.
-            upload_uri (str | Unset): Upload the binary input object using this URI.
+            upload_uri (None | str | Unset): Upload the binary input object using this URI.
     """
 
-    path: str | Unset = UNSET
+    path: None | str | Unset = UNSET
     size: int | Unset = UNSET
-    upload_uri: str | Unset = UNSET
-    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+    upload_uri: None | str | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
-        path = self.path
+        path: None | str | Unset
+        if isinstance(self.path, Unset):
+            path = UNSET
+        else:
+            path = self.path
 
         size = self.size
 
-        upload_uri = self.upload_uri
+        upload_uri: None | str | Unset
+        if isinstance(self.upload_uri, Unset):
+            upload_uri = UNSET
+        else:
+            upload_uri = self.upload_uri
 
         field_dict: dict[str, Any] = {}
-        field_dict.update(self.additional_properties)
+
         field_dict.update({})
         if path is not UNSET:
             field_dict["path"] = path
@@ -77,11 +83,26 @@ class LuauExecutionSessionTaskBinaryInput:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        path = d.pop("path", UNSET)
+
+        def _parse_path(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        path = _parse_path(d.pop("path", UNSET))
 
         size = d.pop("size", UNSET)
 
-        upload_uri = d.pop("uploadUri", UNSET)
+        def _parse_upload_uri(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        upload_uri = _parse_upload_uri(d.pop("uploadUri", UNSET))
 
         luau_execution_session_task_binary_input = cls(
             path=path,
@@ -89,21 +110,4 @@ class LuauExecutionSessionTaskBinaryInput:
             upload_uri=upload_uri,
         )
 
-        luau_execution_session_task_binary_input.additional_properties = d
         return luau_execution_session_task_binary_input
-
-    @property
-    def additional_keys(self) -> list[str]:
-        return list(self.additional_properties.keys())
-
-    def __getitem__(self, key: str) -> Any:
-        return self.additional_properties[key]
-
-    def __setitem__(self, key: str, value: Any) -> None:
-        self.additional_properties[key] = value
-
-    def __delitem__(self, key: str) -> None:
-        del self.additional_properties[key]
-
-    def __contains__(self, key: str) -> bool:
-        return key in self.additional_properties

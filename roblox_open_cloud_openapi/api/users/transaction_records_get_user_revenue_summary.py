@@ -112,12 +112,14 @@ def sync_detailed(
     transaction_type: TransactionType | Unset = UNSET,
     exclusive_start_cursor: Int64ExclusiveStartKeyCursor | Unset = UNSET,
 ) -> Response[TransactionTotalsResponse]:
-    """
+    """Gets recent transaction totals for the authenticated user.
+
     Args:
         user_id (int):
         used_types (int | Unset):
-        time_frame (RevenueSummaryTimeFrame | Unset):
-        transaction_type (TransactionType | Unset):
+        time_frame (RevenueSummaryTimeFrame | Unset): Valid time frames to get Robux revenue
+            summary by.
+        transaction_type (TransactionType | Unset): Transaction types.
         exclusive_start_cursor (Int64ExclusiveStartKeyCursor | Unset):
 
     Raises:
@@ -152,12 +154,14 @@ def sync(
     transaction_type: TransactionType | Unset = UNSET,
     exclusive_start_cursor: Int64ExclusiveStartKeyCursor | Unset = UNSET,
 ) -> TransactionTotalsResponse | None:
-    """
+    """Gets recent transaction totals for the authenticated user.
+
     Args:
         user_id (int):
         used_types (int | Unset):
-        time_frame (RevenueSummaryTimeFrame | Unset):
-        transaction_type (TransactionType | Unset):
+        time_frame (RevenueSummaryTimeFrame | Unset): Valid time frames to get Robux revenue
+            summary by.
+        transaction_type (TransactionType | Unset): Transaction types.
         exclusive_start_cursor (Int64ExclusiveStartKeyCursor | Unset):
 
     Raises:
@@ -187,12 +191,14 @@ async def asyncio_detailed(
     transaction_type: TransactionType | Unset = UNSET,
     exclusive_start_cursor: Int64ExclusiveStartKeyCursor | Unset = UNSET,
 ) -> Response[TransactionTotalsResponse]:
-    """
+    """Gets recent transaction totals for the authenticated user.
+
     Args:
         user_id (int):
         used_types (int | Unset):
-        time_frame (RevenueSummaryTimeFrame | Unset):
-        transaction_type (TransactionType | Unset):
+        time_frame (RevenueSummaryTimeFrame | Unset): Valid time frames to get Robux revenue
+            summary by.
+        transaction_type (TransactionType | Unset): Transaction types.
         exclusive_start_cursor (Int64ExclusiveStartKeyCursor | Unset):
 
     Raises:
@@ -225,12 +231,14 @@ async def asyncio(
     transaction_type: TransactionType | Unset = UNSET,
     exclusive_start_cursor: Int64ExclusiveStartKeyCursor | Unset = UNSET,
 ) -> TransactionTotalsResponse | None:
-    """
+    """Gets recent transaction totals for the authenticated user.
+
     Args:
         user_id (int):
         used_types (int | Unset):
-        time_frame (RevenueSummaryTimeFrame | Unset):
-        transaction_type (TransactionType | Unset):
+        time_frame (RevenueSummaryTimeFrame | Unset): Valid time frames to get Robux revenue
+            summary by.
+        transaction_type (TransactionType | Unset): Transaction types.
         exclusive_start_cursor (Int64ExclusiveStartKeyCursor | Unset):
 
     Raises:

@@ -12,12 +12,13 @@ T = TypeVar("T", bound="PrivateServerPlayerResponse")
 
 @_attrs_define
 class PrivateServerPlayerResponse:
-    """
+    """A response model representing a game server player.
+
     Attributes:
         id (int | Unset):
         name (None | str | Unset):
         display_name (None | str | Unset):
-        player_token (None | str | Unset):
+        player_token (None | str | Unset): The thumbnail token for the player.
     """
 
     id: int | Unset = UNSET

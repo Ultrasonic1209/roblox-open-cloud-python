@@ -68,6 +68,9 @@ class RobloxItemConfigurationApiCollectiblesMetadataResponse:
             enabled. The frontend shows/hides the
             licensing UI (e.g. the agreement picker) off this value, which mirrors the same server-side
             gate used to enable the licensing behavior.
+        is_license_approval_enabled (bool | Unset): Whether IP holder license approval is enabled for the authenticated
+            user. Only true when
+            Roblox.ItemConfiguration.Api.CollectiblesMetadataResponse.IsAvatarItemLicensingEnabled is also true.
         is_marketplace_affiliate_link_ui_enabled (bool | Unset): Whether the marketplace affiliate link UI is enabled
             for the authenticated user.
     """
@@ -102,6 +105,7 @@ class RobloxItemConfigurationApiCollectiblesMetadataResponse:
     is_restocking_enabled: bool | Unset = UNSET
     restock_resale_lock_duration_seconds: int | Unset = UNSET
     is_avatar_item_licensing_enabled: bool | Unset = UNSET
+    is_license_approval_enabled: bool | Unset = UNSET
     is_marketplace_affiliate_link_ui_enabled: bool | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
@@ -175,6 +179,8 @@ class RobloxItemConfigurationApiCollectiblesMetadataResponse:
 
         is_avatar_item_licensing_enabled = self.is_avatar_item_licensing_enabled
 
+        is_license_approval_enabled = self.is_license_approval_enabled
+
         is_marketplace_affiliate_link_ui_enabled = self.is_marketplace_affiliate_link_ui_enabled
 
         field_dict: dict[str, Any] = {}
@@ -238,6 +244,8 @@ class RobloxItemConfigurationApiCollectiblesMetadataResponse:
             field_dict["restockResaleLockDurationSeconds"] = restock_resale_lock_duration_seconds
         if is_avatar_item_licensing_enabled is not UNSET:
             field_dict["isAvatarItemLicensingEnabled"] = is_avatar_item_licensing_enabled
+        if is_license_approval_enabled is not UNSET:
+            field_dict["isLicenseApprovalEnabled"] = is_license_approval_enabled
         if is_marketplace_affiliate_link_ui_enabled is not UNSET:
             field_dict["isMarketplaceAffiliateLinkUiEnabled"] = is_marketplace_affiliate_link_ui_enabled
 
@@ -336,6 +344,8 @@ class RobloxItemConfigurationApiCollectiblesMetadataResponse:
 
         is_avatar_item_licensing_enabled = d.pop("isAvatarItemLicensingEnabled", UNSET)
 
+        is_license_approval_enabled = d.pop("isLicenseApprovalEnabled", UNSET)
+
         is_marketplace_affiliate_link_ui_enabled = d.pop("isMarketplaceAffiliateLinkUiEnabled", UNSET)
 
         roblox_item_configuration_api_collectibles_metadata_response = cls(
@@ -367,6 +377,7 @@ class RobloxItemConfigurationApiCollectiblesMetadataResponse:
             is_restocking_enabled=is_restocking_enabled,
             restock_resale_lock_duration_seconds=restock_resale_lock_duration_seconds,
             is_avatar_item_licensing_enabled=is_avatar_item_licensing_enabled,
+            is_license_approval_enabled=is_license_approval_enabled,
             is_marketplace_affiliate_link_ui_enabled=is_marketplace_affiliate_link_ui_enabled,
         )
 

@@ -2,10 +2,9 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
-from attrs import field as _attrs_field
 
 from ..models.luau_execution_session_task_state import LuauExecutionSessionTaskState
 from ..types import UNSET, Unset
@@ -59,7 +58,7 @@ class LuauExecutionSessionTask:
     tasks while the first ten are incomplete results in a HTTP 429 response.
 
         Attributes:
-            path (str | Unset): The resource path of the luau execution session task.
+            path (None | str | Unset): The resource path of the luau execution session task.
 
                 Formats:
                 * `universes/{universe_id}/places/{place_id}/luau-execution-session-tasks/{luau_execution_session_task_id}`
@@ -70,25 +69,22 @@ class LuauExecutionSessionTask:
                 * `universes/{universe_id}/places/{place_id}/versions/{place_version_id}/luau-execution-
                 sessions/{luau_execution_session_id}/tasks/{luau_execution_session_task_id}` Example:
                 universes/123/places/123/luau-execution-session-tasks/123e4567-e89b-12d3-a456-426655440000.
-            create_time (datetime.datetime | Unset): Time when this task was created. Example: 2023-07-05T12:34:56Z.
-            update_time (datetime.datetime | Unset): Time when this task's state last changed. Example:
+            create_time (datetime.datetime | None | Unset): Time when this task was created. Example: 2023-07-05T12:34:56Z.
+            update_time (datetime.datetime | None | Unset): Time when this task's state last changed. Example:
                 2023-07-05T12:34:56Z.
-            user (str | Unset): The user that created the API key that was used to create this task.
-            state (LuauExecutionSessionTaskState | Unset): The task's state. See the State enum for information about each
-                possible
-                value.
+            user (None | str | Unset): The user that created the API key that was used to create this task.
+            state (LuauExecutionSessionTaskState | Unset): A task's state.
 
-                Possible values:
+                QUEUED
 
-                  | Value | Description |
-                  | --- | --- |
-                  | STATE_UNSPECIFIED | UNSPECIFIED |
-                  | QUEUED | The Task is waiting to be processed. |
-                  | PROCESSING | The Task has been picked up for processing. |
-                  | CANCELLED | The Task has been stopped by the user. |
-                  | COMPLETE | The Task has finished processing. The output field contains the output. |
-                  | FAILED | The Task failed. The error field contains details about the error. | Example: STATE_UNSPECIFIED.
-            script (str | Unset): The script to be run as part of this task.
+                PROCESSING
+
+                CANCELLED
+
+                COMPLETE
+
+                FAILED
+            script (None | str | Unset): The script to be run as part of this task.
 
                 For example:
 
@@ -97,15 +93,21 @@ class LuauExecutionSessionTask:
                 local y = 4
                 return x + y
                 ```
-            timeout (str | Unset): Limit for how long the script can run.
+
+                The `BASIC` view excludes the `script` field.
+            timeout (None | str | Unset): Limit for how long the script can run.
 
                 The task fails if the script does not complete within the
                 specified duration.
 
                 Defaults to 5 minutes. Example: 3s.
-            error (LuauExecutionSessionTaskError | Unset): Contains error details in case of failed execution.
-            output (LuauExecutionSessionTaskOutput | Unset): Contains the output of a task's execution.
-            binary_input (str | Unset): Resource path of the binary input to this task. See the documentation for
+            error (LuauExecutionSessionTaskError | None | Unset): Present when the task execution fails. Contains details
+                about the error
+                that caused the failure.
+            output (LuauExecutionSessionTaskOutput | None | Unset): Present when the task execution succeeds. Contains the
+                output of the
+                execution.
+            binary_input (None | str | Unset): Resource path of the binary input to this task. See the documentation for
                 the
                 `LuauExecutionSessionTaskBinaryInput` resource for usage details.
             enable_binary_output (bool | Unset): If set to true, allows the task to output a large binary object in addition
@@ -134,61 +136,104 @@ class LuauExecutionSessionTask:
                 The binary output can be fetched from the URI in the `binaryOutputUri`
                 field after the task completes. The `binaryOutputUri` is valid for 15
                 minutes after task completion. Example: True.
-            binary_output_uri (str | Unset): URI for the binary output of this task. See the `enableBinaryOutput` field
+            binary_output_uri (None | str | Unset): URI for the binary output of this task. See the `enableBinaryOutput`
+                field
                 for usage details.
     """
 
-    path: str | Unset = UNSET
-    create_time: datetime.datetime | Unset = UNSET
-    update_time: datetime.datetime | Unset = UNSET
-    user: str | Unset = UNSET
+    path: None | str | Unset = UNSET
+    create_time: datetime.datetime | None | Unset = UNSET
+    update_time: datetime.datetime | None | Unset = UNSET
+    user: None | str | Unset = UNSET
     state: LuauExecutionSessionTaskState | Unset = UNSET
-    script: str | Unset = UNSET
-    timeout: str | Unset = UNSET
-    error: LuauExecutionSessionTaskError | Unset = UNSET
-    output: LuauExecutionSessionTaskOutput | Unset = UNSET
-    binary_input: str | Unset = UNSET
+    script: None | str | Unset = UNSET
+    timeout: None | str | Unset = UNSET
+    error: LuauExecutionSessionTaskError | None | Unset = UNSET
+    output: LuauExecutionSessionTaskOutput | None | Unset = UNSET
+    binary_input: None | str | Unset = UNSET
     enable_binary_output: bool | Unset = UNSET
-    binary_output_uri: str | Unset = UNSET
-    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+    binary_output_uri: None | str | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
-        path = self.path
+        from ..models.luau_execution_session_task_error import LuauExecutionSessionTaskError  # noqa: PLC0415
+        from ..models.luau_execution_session_task_output import LuauExecutionSessionTaskOutput  # noqa: PLC0415
 
-        create_time: str | Unset = UNSET
-        if not isinstance(self.create_time, Unset):
+        path: None | str | Unset
+        if isinstance(self.path, Unset):
+            path = UNSET
+        else:
+            path = self.path
+
+        create_time: None | str | Unset
+        if isinstance(self.create_time, Unset):
+            create_time = UNSET
+        elif isinstance(self.create_time, datetime.datetime):
             create_time = self.create_time.isoformat()
+        else:
+            create_time = self.create_time
 
-        update_time: str | Unset = UNSET
-        if not isinstance(self.update_time, Unset):
+        update_time: None | str | Unset
+        if isinstance(self.update_time, Unset):
+            update_time = UNSET
+        elif isinstance(self.update_time, datetime.datetime):
             update_time = self.update_time.isoformat()
+        else:
+            update_time = self.update_time
 
-        user = self.user
+        user: None | str | Unset
+        if isinstance(self.user, Unset):
+            user = UNSET
+        else:
+            user = self.user
 
         state: str | Unset = UNSET
         if not isinstance(self.state, Unset):
             state = self.state.value
 
-        script = self.script
+        script: None | str | Unset
+        if isinstance(self.script, Unset):
+            script = UNSET
+        else:
+            script = self.script
 
-        timeout = self.timeout
+        timeout: None | str | Unset
+        if isinstance(self.timeout, Unset):
+            timeout = UNSET
+        else:
+            timeout = self.timeout
 
-        error: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.error, Unset):
+        error: dict[str, Any] | None | Unset
+        if isinstance(self.error, Unset):
+            error = UNSET
+        elif isinstance(self.error, LuauExecutionSessionTaskError):
             error = self.error.to_dict()
+        else:
+            error = self.error
 
-        output: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.output, Unset):
+        output: dict[str, Any] | None | Unset
+        if isinstance(self.output, Unset):
+            output = UNSET
+        elif isinstance(self.output, LuauExecutionSessionTaskOutput):
             output = self.output.to_dict()
+        else:
+            output = self.output
 
-        binary_input = self.binary_input
+        binary_input: None | str | Unset
+        if isinstance(self.binary_input, Unset):
+            binary_input = UNSET
+        else:
+            binary_input = self.binary_input
 
         enable_binary_output = self.enable_binary_output
 
-        binary_output_uri = self.binary_output_uri
+        binary_output_uri: None | str | Unset
+        if isinstance(self.binary_output_uri, Unset):
+            binary_output_uri = UNSET
+        else:
+            binary_output_uri = self.binary_output_uri
 
         field_dict: dict[str, Any] = {}
-        field_dict.update(self.additional_properties)
+
         field_dict.update({})
         if path is not UNSET:
             field_dict["path"] = path
@@ -223,23 +268,58 @@ class LuauExecutionSessionTask:
         from ..models.luau_execution_session_task_output import LuauExecutionSessionTaskOutput  # noqa: PLC0415
 
         d = dict(src_dict)
-        path = d.pop("path", UNSET)
 
-        _create_time = d.pop("createTime", UNSET)
-        create_time: datetime.datetime | Unset
-        if isinstance(_create_time, Unset):
-            create_time = UNSET
-        else:
-            create_time = datetime.datetime.fromisoformat(_create_time)
+        def _parse_path(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        _update_time = d.pop("updateTime", UNSET)
-        update_time: datetime.datetime | Unset
-        if isinstance(_update_time, Unset):
-            update_time = UNSET
-        else:
-            update_time = datetime.datetime.fromisoformat(_update_time)
+        path = _parse_path(d.pop("path", UNSET))
 
-        user = d.pop("user", UNSET)
+        def _parse_create_time(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                create_time_type_0 = datetime.datetime.fromisoformat(data)
+
+                return create_time_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        create_time = _parse_create_time(d.pop("createTime", UNSET))
+
+        def _parse_update_time(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                update_time_type_0 = datetime.datetime.fromisoformat(data)
+
+                return update_time_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        update_time = _parse_update_time(d.pop("updateTime", UNSET))
+
+        def _parse_user(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        user = _parse_user(d.pop("user", UNSET))
 
         _state = d.pop("state", UNSET)
         state: LuauExecutionSessionTaskState | Unset
@@ -248,29 +328,77 @@ class LuauExecutionSessionTask:
         else:
             state = LuauExecutionSessionTaskState(_state)
 
-        script = d.pop("script", UNSET)
+        def _parse_script(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        timeout = d.pop("timeout", UNSET)
+        script = _parse_script(d.pop("script", UNSET))
 
-        _error = d.pop("error", UNSET)
-        error: LuauExecutionSessionTaskError | Unset
-        if isinstance(_error, Unset):
-            error = UNSET
-        else:
-            error = LuauExecutionSessionTaskError.from_dict(_error)
+        def _parse_timeout(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        _output = d.pop("output", UNSET)
-        output: LuauExecutionSessionTaskOutput | Unset
-        if isinstance(_output, Unset):
-            output = UNSET
-        else:
-            output = LuauExecutionSessionTaskOutput.from_dict(_output)
+        timeout = _parse_timeout(d.pop("timeout", UNSET))
 
-        binary_input = d.pop("binaryInput", UNSET)
+        def _parse_error(data: object) -> LuauExecutionSessionTaskError | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                error_type_1 = LuauExecutionSessionTaskError.from_dict(data)
+
+                return error_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(LuauExecutionSessionTaskError | None | Unset, data)
+
+        error = _parse_error(d.pop("error", UNSET))
+
+        def _parse_output(data: object) -> LuauExecutionSessionTaskOutput | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                output_type_1 = LuauExecutionSessionTaskOutput.from_dict(data)
+
+                return output_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(LuauExecutionSessionTaskOutput | None | Unset, data)
+
+        output = _parse_output(d.pop("output", UNSET))
+
+        def _parse_binary_input(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        binary_input = _parse_binary_input(d.pop("binaryInput", UNSET))
 
         enable_binary_output = d.pop("enableBinaryOutput", UNSET)
 
-        binary_output_uri = d.pop("binaryOutputUri", UNSET)
+        def _parse_binary_output_uri(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        binary_output_uri = _parse_binary_output_uri(d.pop("binaryOutputUri", UNSET))
 
         luau_execution_session_task = cls(
             path=path,
@@ -287,21 +415,4 @@ class LuauExecutionSessionTask:
             binary_output_uri=binary_output_uri,
         )
 
-        luau_execution_session_task.additional_properties = d
         return luau_execution_session_task
-
-    @property
-    def additional_keys(self) -> list[str]:
-        return list(self.additional_properties.keys())
-
-    def __getitem__(self, key: str) -> Any:
-        return self.additional_properties[key]
-
-    def __setitem__(self, key: str, value: Any) -> None:
-        self.additional_properties[key] = value
-
-    def __delitem__(self, key: str) -> None:
-        del self.additional_properties[key]
-
-    def __contains__(self, key: str) -> bool:
-        return key in self.additional_properties

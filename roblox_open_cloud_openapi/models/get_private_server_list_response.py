@@ -16,12 +16,13 @@ T = TypeVar("T", bound="GetPrivateServerListResponse")
 
 @_attrs_define
 class GetPrivateServerListResponse:
-    """
+    """Response model for getting a list of private servers for a place.
+
     Attributes:
         data (list[GameServerResponse] | None | Unset):
         previous_page_cursor (None | str | Unset):
         next_page_cursor (None | str | Unset):
-        game_join_restricted (bool | Unset):
+        game_join_restricted (bool | Unset): Indicates whether joining games from this response is restricted.
     """
 
     data: list[GameServerResponse] | None | Unset = UNSET

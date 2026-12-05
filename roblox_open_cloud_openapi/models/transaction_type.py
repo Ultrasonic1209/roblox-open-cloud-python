@@ -3,6 +3,7 @@ from enum import StrEnum
 
 class TransactionType(StrEnum):
     ADIMPRESSIONPAYOUT = "AdImpressionPayout"
+    ADREWARDS = "AdRewards"
     ADSPEND = "AdSpend"
     ADSREVSHAREPAYOUT = "AdsRevsharePayout"
     AFFILIATEPAYOUT = "AffiliatePayout"

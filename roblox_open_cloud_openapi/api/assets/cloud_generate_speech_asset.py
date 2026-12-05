@@ -23,7 +23,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response
 
 """
-{'x-long-running-operation-parameters': {'metadata': {'$ref': '#/components/schemas/GenerateSpeechAssetMetadata'}, 'response': {'$ref': '#/components/schemas/GenerateSpeechAssetResponse'}}, 'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'SECOND', 'maxInPeriod': 4}, 'perOauth2Authorization': {'period': 'SECOND', 'maxInPeriod': 4}}, 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
+{'x-roblox-scopes': [{'name': 'universe:write', 'description': 'Required for the universe in the path.'}, {'name': 'asset:read', 'description': 'Required.'}, {'name': 'asset:write', 'description': 'Required.'}], 'x-long-running-operation-parameters': {'metadata': {'$ref': '#/components/schemas/GenerateSpeechAssetMetadata'}, 'response': {'$ref': '#/components/schemas/GenerateSpeechAssetResponse'}}, 'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'SECOND', 'maxInPeriod': 4}, 'perOauth2Authorization': {'period': 'SECOND', 'maxInPeriod': 4}}, 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
 """
 
 
@@ -88,9 +88,6 @@ def sync_detailed(
 
      Generates an English speech audio asset from the specified text.
 
-    This endpoint requires the `asset:read` and `asset:write` scopes in
-    addition to the `universe:write` scope.
-
     The response returns an `Operation` object that must be prefixed with
     `/assets/v1`. For example, the URL to discover the result of the operation
     could be
@@ -131,9 +128,6 @@ def sync(
 
      Generates an English speech audio asset from the specified text.
 
-    This endpoint requires the `asset:read` and `asset:write` scopes in
-    addition to the `universe:write` scope.
-
     The response returns an `Operation` object that must be prefixed with
     `/assets/v1`. For example, the URL to discover the result of the operation
     could be
@@ -168,9 +162,6 @@ async def asyncio_detailed(
     """Generate Speech Asset
 
      Generates an English speech audio asset from the specified text.
-
-    This endpoint requires the `asset:read` and `asset:write` scopes in
-    addition to the `universe:write` scope.
 
     The response returns an `Operation` object that must be prefixed with
     `/assets/v1`. For example, the URL to discover the result of the operation
@@ -209,9 +200,6 @@ async def asyncio(
     """Generate Speech Asset
 
      Generates an English speech audio asset from the specified text.
-
-    This endpoint requires the `asset:read` and `asset:write` scopes in
-    addition to the `universe:write` scope.
 
     The response returns an `Operation` object that must be prefixed with
     `/assets/v1`. For example, the URL to discover the result of the operation

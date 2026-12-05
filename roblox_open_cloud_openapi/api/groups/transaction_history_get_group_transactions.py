@@ -99,11 +99,12 @@ def sync_detailed(
     exclusive_start_request: Int64ExclusiveStartKeyCursor | Unset = UNSET,
     transaction_type: TransactionType | Unset = UNSET,
 ) -> Response[TransactionResponseApiPageResponse]:
-    """
+    """Fetches the transaction history for a group.
+
     Args:
         group_id (int):
         exclusive_start_request (Int64ExclusiveStartKeyCursor | Unset):
-        transaction_type (TransactionType | Unset):
+        transaction_type (TransactionType | Unset): Transaction types.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -133,11 +134,12 @@ def sync(
     exclusive_start_request: Int64ExclusiveStartKeyCursor | Unset = UNSET,
     transaction_type: TransactionType | Unset = UNSET,
 ) -> TransactionResponseApiPageResponse | None:
-    """
+    """Fetches the transaction history for a group.
+
     Args:
         group_id (int):
         exclusive_start_request (Int64ExclusiveStartKeyCursor | Unset):
-        transaction_type (TransactionType | Unset):
+        transaction_type (TransactionType | Unset): Transaction types.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -162,11 +164,12 @@ async def asyncio_detailed(
     exclusive_start_request: Int64ExclusiveStartKeyCursor | Unset = UNSET,
     transaction_type: TransactionType | Unset = UNSET,
 ) -> Response[TransactionResponseApiPageResponse]:
-    """
+    """Fetches the transaction history for a group.
+
     Args:
         group_id (int):
         exclusive_start_request (Int64ExclusiveStartKeyCursor | Unset):
-        transaction_type (TransactionType | Unset):
+        transaction_type (TransactionType | Unset): Transaction types.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -194,11 +197,12 @@ async def asyncio(
     exclusive_start_request: Int64ExclusiveStartKeyCursor | Unset = UNSET,
     transaction_type: TransactionType | Unset = UNSET,
 ) -> TransactionResponseApiPageResponse | None:
-    """
+    """Fetches the transaction history for a group.
+
     Args:
         group_id (int):
         exclusive_start_request (Int64ExclusiveStartKeyCursor | Unset):
-        transaction_type (TransactionType | Unset):
+        transaction_type (TransactionType | Unset): Transaction types.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

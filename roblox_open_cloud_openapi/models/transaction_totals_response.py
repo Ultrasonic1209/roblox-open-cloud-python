@@ -12,7 +12,8 @@ T = TypeVar("T", bound="TransactionTotalsResponse")
 
 @_attrs_define
 class TransactionTotalsResponse:
-    """
+    """Response model for a virtual economy transaction totals.
+
     Attributes:
         sales_total (int | Unset):
         purchases_total (int | Unset):
@@ -47,6 +48,7 @@ class TransactionTotalsResponse:
         roblox_select_outgoing_total (int | Unset):
         private_server_engagement_payouts_total (int | Unset):
         creator_rewards_payouts_total (int | Unset):
+        ad_rewards_total (int | Unset):
         subscription_referral_payouts_total (int | Unset):
     """
 
@@ -83,6 +85,7 @@ class TransactionTotalsResponse:
     roblox_select_outgoing_total: int | Unset = UNSET
     private_server_engagement_payouts_total: int | Unset = UNSET
     creator_rewards_payouts_total: int | Unset = UNSET
+    ad_rewards_total: int | Unset = UNSET
     subscription_referral_payouts_total: int | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
@@ -151,6 +154,8 @@ class TransactionTotalsResponse:
         private_server_engagement_payouts_total = self.private_server_engagement_payouts_total
 
         creator_rewards_payouts_total = self.creator_rewards_payouts_total
+
+        ad_rewards_total = self.ad_rewards_total
 
         subscription_referral_payouts_total = self.subscription_referral_payouts_total
 
@@ -223,6 +228,8 @@ class TransactionTotalsResponse:
             field_dict["privateServerEngagementPayoutsTotal"] = private_server_engagement_payouts_total
         if creator_rewards_payouts_total is not UNSET:
             field_dict["creatorRewardsPayoutsTotal"] = creator_rewards_payouts_total
+        if ad_rewards_total is not UNSET:
+            field_dict["adRewardsTotal"] = ad_rewards_total
         if subscription_referral_payouts_total is not UNSET:
             field_dict["subscriptionReferralPayoutsTotal"] = subscription_referral_payouts_total
 
@@ -297,6 +304,8 @@ class TransactionTotalsResponse:
 
         creator_rewards_payouts_total = d.pop("creatorRewardsPayoutsTotal", UNSET)
 
+        ad_rewards_total = d.pop("adRewardsTotal", UNSET)
+
         subscription_referral_payouts_total = d.pop("subscriptionReferralPayoutsTotal", UNSET)
 
         transaction_totals_response = cls(
@@ -333,6 +342,7 @@ class TransactionTotalsResponse:
             roblox_select_outgoing_total=roblox_select_outgoing_total,
             private_server_engagement_payouts_total=private_server_engagement_payouts_total,
             creator_rewards_payouts_total=creator_rewards_payouts_total,
+            ad_rewards_total=ad_rewards_total,
             subscription_referral_payouts_total=subscription_referral_payouts_total,
         )
 

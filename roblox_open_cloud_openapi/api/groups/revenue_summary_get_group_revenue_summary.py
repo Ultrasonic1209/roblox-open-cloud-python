@@ -76,10 +76,11 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[RevenueSummaryResponse]:
-    """
+    """Gets recent Robux revenue summary for a group.
+
     Args:
         group_id (int):
-        time_frame (RevenueSummaryTimeFrame):
+        time_frame (RevenueSummaryTimeFrame): Valid time frames to get Robux revenue summary by.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -107,10 +108,11 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> RevenueSummaryResponse | None:
-    """
+    """Gets recent Robux revenue summary for a group.
+
     Args:
         group_id (int):
-        time_frame (RevenueSummaryTimeFrame):
+        time_frame (RevenueSummaryTimeFrame): Valid time frames to get Robux revenue summary by.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -133,10 +135,11 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[RevenueSummaryResponse]:
-    """
+    """Gets recent Robux revenue summary for a group.
+
     Args:
         group_id (int):
-        time_frame (RevenueSummaryTimeFrame):
+        time_frame (RevenueSummaryTimeFrame): Valid time frames to get Robux revenue summary by.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -162,10 +165,11 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> RevenueSummaryResponse | None:
-    """
+    """Gets recent Robux revenue summary for a group.
+
     Args:
         group_id (int):
-        time_frame (RevenueSummaryTimeFrame):
+        time_frame (RevenueSummaryTimeFrame): Valid time frames to get Robux revenue summary by.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

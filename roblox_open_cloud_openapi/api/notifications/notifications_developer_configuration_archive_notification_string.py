@@ -98,7 +98,8 @@ def sync_detailed(
     | ArchiveNotificationStringRequest
     | Unset = UNSET,
 ) -> Response[Any]:
-    """
+    """Archives a notification string.
+
     Args:
         body (ArchiveNotificationStringRequest | Unset):
         body (ArchiveNotificationStringRequest | Unset):
@@ -133,7 +134,8 @@ async def asyncio_detailed(
     | ArchiveNotificationStringRequest
     | Unset = UNSET,
 ) -> Response[Any]:
-    """
+    """Archives a notification string.
+
     Args:
         body (ArchiveNotificationStringRequest | Unset):
         body (ArchiveNotificationStringRequest | Unset):

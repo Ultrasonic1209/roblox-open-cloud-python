@@ -1,10 +1,9 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
-from attrs import field as _attrs_field
 
 from ..models.luau_execution_session_task_error_code import LuauExecutionSessionTaskErrorCode
 from ..types import UNSET, Unset
@@ -17,33 +16,36 @@ class LuauExecutionSessionTaskError:
     """Contains error details in case of failed execution.
 
     Attributes:
-        code (LuauExecutionSessionTaskErrorCode | Unset): An error code indicating the category of the error.
+        code (LuauExecutionSessionTaskErrorCode | Unset): Indicates the category of a task execution error.
 
-            Possible values:
+            ERROR_CODE_UNSPECIFIED
 
-              | Value | Description |
-              | --- | --- |
-              | ERROR_CODE_UNSPECIFIED | UNSPECIFIED |
-              | SCRIPT_ERROR | The task's script raised an unhandled error. |
-              | DEADLINE_EXCEEDED | The task exceeded the maximum allowed execution duration. |
-              | OUTPUT_SIZE_LIMIT_EXCEEDED | The task's outputs were too large. |
-              | INTERNAL_ERROR | The Task failed due to an internal system error. | Example: ERROR_CODE_UNSPECIFIED.
-        message (str | Unset): An error message containing more details about the error.
+            SCRIPT_ERROR
+
+            DEADLINE_EXCEEDED
+
+            OUTPUT_SIZE_LIMIT_EXCEEDED
+
+            INTERNAL_ERROR
+        message (None | str | Unset): An error message containing more details about the error.
     """
 
     code: LuauExecutionSessionTaskErrorCode | Unset = UNSET
-    message: str | Unset = UNSET
-    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+    message: None | str | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         code: str | Unset = UNSET
         if not isinstance(self.code, Unset):
             code = self.code.value
 
-        message = self.message
+        message: None | str | Unset
+        if isinstance(self.message, Unset):
+            message = UNSET
+        else:
+            message = self.message
 
         field_dict: dict[str, Any] = {}
-        field_dict.update(self.additional_properties)
+
         field_dict.update({})
         if code is not UNSET:
             field_dict["code"] = code
@@ -62,28 +64,18 @@ class LuauExecutionSessionTaskError:
         else:
             code = LuauExecutionSessionTaskErrorCode(_code)
 
-        message = d.pop("message", UNSET)
+        def _parse_message(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        message = _parse_message(d.pop("message", UNSET))
 
         luau_execution_session_task_error = cls(
             code=code,
             message=message,
         )
 
-        luau_execution_session_task_error.additional_properties = d
         return luau_execution_session_task_error
-
-    @property
-    def additional_keys(self) -> list[str]:
-        return list(self.additional_properties.keys())
-
-    def __getitem__(self, key: str) -> Any:
-        return self.additional_properties[key]
-
-    def __setitem__(self, key: str, value: Any) -> None:
-        self.additional_properties[key] = value
-
-    def __delitem__(self, key: str) -> None:
-        del self.additional_properties[key]
-
-    def __contains__(self, key: str) -> bool:
-        return key in self.additional_properties

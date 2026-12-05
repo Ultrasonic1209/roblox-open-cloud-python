@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 from urllib.parse import quote
 
 if TYPE_CHECKING:
@@ -23,23 +23,23 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-engine-usability': {'apiKeyWithHttpService': True}, 'x-roblox-scopes': [{'name': 'universe.place.luau-execution-session:read', 'targetResourceSpecifier': 'universes', 'firstPartyOAuthOnly': True}, {'name': 'universe.place.luau-execution-session:write', 'targetResourceSpecifier': 'universes', 'firstPartyOAuthOnly': True}, {'name': 'universe.place.luau-execution-session:read', 'firstPartyOAuthOnly': True}, {'name': 'universe.place.luau-execution-session:write', 'firstPartyOAuthOnly': True}], 'x-roblox-docs': {'category': 'Luau execution', 'methodProperties': {'scopes': ['universe.place.luau-execution-session:read', 'universe.place.luau-execution-session:write']}, 'resource': {'$ref': '#/components/schemas/LuauExecutionSessionTask', 'name': 'LuauExecutionSessionTask'}}, 'x-roblox-stability': 'STABLE', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 200}}}
+{'x-roblox-stability': 'STABLE', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 200}}, 'x-roblox-scopes': [{'name': 'universe.place.luau-execution-session:read', 'targetResourceSpecifier': 'universes', 'firstPartyOAuthOnly': True}, {'name': 'universe.place.luau-execution-session:write', 'targetResourceSpecifier': 'universes', 'firstPartyOAuthOnly': True}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': True}}
 """
 
 
-from ...models.cloud_get_luau_execution_session_task_view import CloudGetLuauExecutionSessionTaskView
 from ...models.luau_execution_session_task import LuauExecutionSessionTask
+from ...models.luau_execution_session_task_view import LuauExecutionSessionTaskView
 from ...types import Unset
 
 
 def _get_kwargs(
-    universe_id: str,
-    place_id: str,
-    version_id: str,
+    universe_id: int,
+    place_id: int,
+    version_id: int,
     luau_execution_session_id: str,
     task_id: str,
     *,
-    view: CloudGetLuauExecutionSessionTaskView | Unset = UNSET,
+    view: LuauExecutionSessionTaskView | Unset = LuauExecutionSessionTaskView.BASIC,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -69,11 +69,27 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> LuauExecutionSessionTask | None:
+) -> Any | LuauExecutionSessionTask | None:
     if response.status_code == 200:
         response_200 = LuauExecutionSessionTask.from_dict(response.json())
 
         return response_200
+
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
+
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
 
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
@@ -83,7 +99,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[LuauExecutionSessionTask]:
+) -> Response[Any | LuauExecutionSessionTask]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -93,33 +109,37 @@ def _build_response(
 
 
 def sync_detailed(
-    universe_id: str,
-    place_id: str,
-    version_id: str,
+    universe_id: int,
+    place_id: int,
+    version_id: int,
     luau_execution_session_id: str,
     task_id: str,
     *,
     client: AuthenticatedClient,
-    view: CloudGetLuauExecutionSessionTaskView | Unset = UNSET,
-) -> Response[LuauExecutionSessionTask]:
+    view: LuauExecutionSessionTaskView | Unset = LuauExecutionSessionTaskView.BASIC,
+) -> Response[Any | LuauExecutionSessionTask]:
     """Get Luau Execution Session Task
 
      Gets information about a task.
 
     Args:
-        universe_id (str):
-        place_id (str):
-        version_id (str):
+        universe_id (int):
+        place_id (int):
+        version_id (int):
         luau_execution_session_id (str):
         task_id (str):
-        view (CloudGetLuauExecutionSessionTaskView | Unset):  Example: VIEW_UNSPECIFIED.
+        view (LuauExecutionSessionTaskView | Unset): View of a luau execution session task.
+
+            BASIC
+
+            FULL Default: LuauExecutionSessionTaskView.BASIC.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[LuauExecutionSessionTask]
+        Response[Any | LuauExecutionSessionTask]
     """
 
     kwargs = _get_kwargs(
@@ -139,33 +159,37 @@ def sync_detailed(
 
 
 def sync(
-    universe_id: str,
-    place_id: str,
-    version_id: str,
+    universe_id: int,
+    place_id: int,
+    version_id: int,
     luau_execution_session_id: str,
     task_id: str,
     *,
     client: AuthenticatedClient,
-    view: CloudGetLuauExecutionSessionTaskView | Unset = UNSET,
-) -> LuauExecutionSessionTask | None:
+    view: LuauExecutionSessionTaskView | Unset = LuauExecutionSessionTaskView.BASIC,
+) -> Any | LuauExecutionSessionTask | None:
     """Get Luau Execution Session Task
 
      Gets information about a task.
 
     Args:
-        universe_id (str):
-        place_id (str):
-        version_id (str):
+        universe_id (int):
+        place_id (int):
+        version_id (int):
         luau_execution_session_id (str):
         task_id (str):
-        view (CloudGetLuauExecutionSessionTaskView | Unset):  Example: VIEW_UNSPECIFIED.
+        view (LuauExecutionSessionTaskView | Unset): View of a luau execution session task.
+
+            BASIC
+
+            FULL Default: LuauExecutionSessionTaskView.BASIC.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        LuauExecutionSessionTask
+        Any | LuauExecutionSessionTask
     """
 
     return sync_detailed(
@@ -180,33 +204,37 @@ def sync(
 
 
 async def asyncio_detailed(
-    universe_id: str,
-    place_id: str,
-    version_id: str,
+    universe_id: int,
+    place_id: int,
+    version_id: int,
     luau_execution_session_id: str,
     task_id: str,
     *,
     client: AuthenticatedClient,
-    view: CloudGetLuauExecutionSessionTaskView | Unset = UNSET,
-) -> Response[LuauExecutionSessionTask]:
+    view: LuauExecutionSessionTaskView | Unset = LuauExecutionSessionTaskView.BASIC,
+) -> Response[Any | LuauExecutionSessionTask]:
     """Get Luau Execution Session Task
 
      Gets information about a task.
 
     Args:
-        universe_id (str):
-        place_id (str):
-        version_id (str):
+        universe_id (int):
+        place_id (int):
+        version_id (int):
         luau_execution_session_id (str):
         task_id (str):
-        view (CloudGetLuauExecutionSessionTaskView | Unset):  Example: VIEW_UNSPECIFIED.
+        view (LuauExecutionSessionTaskView | Unset): View of a luau execution session task.
+
+            BASIC
+
+            FULL Default: LuauExecutionSessionTaskView.BASIC.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[LuauExecutionSessionTask]
+        Response[Any | LuauExecutionSessionTask]
     """
 
     kwargs = _get_kwargs(
@@ -224,33 +252,37 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    universe_id: str,
-    place_id: str,
-    version_id: str,
+    universe_id: int,
+    place_id: int,
+    version_id: int,
     luau_execution_session_id: str,
     task_id: str,
     *,
     client: AuthenticatedClient,
-    view: CloudGetLuauExecutionSessionTaskView | Unset = UNSET,
-) -> LuauExecutionSessionTask | None:
+    view: LuauExecutionSessionTaskView | Unset = LuauExecutionSessionTaskView.BASIC,
+) -> Any | LuauExecutionSessionTask | None:
     """Get Luau Execution Session Task
 
      Gets information about a task.
 
     Args:
-        universe_id (str):
-        place_id (str):
-        version_id (str):
+        universe_id (int):
+        place_id (int):
+        version_id (int):
         luau_execution_session_id (str):
         task_id (str):
-        view (CloudGetLuauExecutionSessionTaskView | Unset):  Example: VIEW_UNSPECIFIED.
+        view (LuauExecutionSessionTaskView | Unset): View of a luau execution session task.
+
+            BASIC
+
+            FULL Default: LuauExecutionSessionTaskView.BASIC.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        LuauExecutionSessionTask
+        Any | LuauExecutionSessionTask
     """
 
     return (

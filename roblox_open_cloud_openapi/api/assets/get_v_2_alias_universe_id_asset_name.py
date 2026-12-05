@@ -131,7 +131,8 @@ def sync_detailed(
     roblox_asset_format: str,
     roblox_usage_context: str | Unset = UNSET,
 ) -> Response[Any]:
-    """
+    """Retrieves the download locations for an asset by its alias (universe ID and asset name).
+
     Args:
         universe_id (str):
         asset_name (str):
@@ -201,7 +202,8 @@ async def asyncio_detailed(
     roblox_asset_format: str,
     roblox_usage_context: str | Unset = UNSET,
 ) -> Response[Any]:
-    """
+    """Retrieves the download locations for an asset by its alias (universe ID and asset name).
+
     Args:
         universe_id (str):
         asset_name (str):

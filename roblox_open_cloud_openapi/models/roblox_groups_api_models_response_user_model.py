@@ -15,12 +15,12 @@ T = TypeVar("T", bound="RobloxGroupsApiModelsResponseUserModel")
 
 @_attrs_define
 class RobloxGroupsApiModelsResponseUserModel:
-    """A model representing data about an Roblox.Platform.Membership.IUser
+    """A Roblox user.
 
     Attributes:
-        builders_club_membership_type (RobloxGroupsApiModelsResponseUserModelBuildersClubMembershipType | Unset): The
-            user's builders club membership type
-        has_verified_badge (bool | Unset): The user's verified badge status.
+        builders_club_membership_type (RobloxGroupsApiModelsResponseUserModelBuildersClubMembershipType | Unset):
+            Deprecated. Builders Club is retired.
+        has_verified_badge (bool | Unset): Whether the user has a verified badge.
         user_id (int | Unset):
         username (str | Unset):
         display_name (str | Unset):

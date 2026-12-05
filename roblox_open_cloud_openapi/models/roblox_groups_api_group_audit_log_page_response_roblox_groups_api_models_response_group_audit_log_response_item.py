@@ -18,7 +18,7 @@ T = TypeVar("T", bound="RobloxGroupsApiGroupAuditLogPageResponseRobloxGroupsApiM
 
 @_attrs_define
 class RobloxGroupsApiGroupAuditLogPageResponseRobloxGroupsApiModelsResponseGroupAuditLogResponseItem:
-    """ApiPageResponse for group audit log
+    """A page of the audit log of a group.
 
     Attributes:
         previous_page_cursor (str | Unset):

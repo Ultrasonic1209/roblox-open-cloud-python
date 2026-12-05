@@ -21,15 +21,19 @@ class RobloxApiAvatarModelsV4ResponseCreateOutfitDefinitionResponseV4:
     """Response model for create outfit (V4).
 
     Attributes:
+        id (str | Unset): The id of the outfit that was created.
         success (bool | Unset): Whether all requested changes were successfully applied.
         validation (RobloxApiAvatarModelsV4ResponseOutfitValidationResultV4 | Unset): Validation details for outfit
             mutation responses when one or more inputs could not be applied.
     """
 
+    id: str | Unset = UNSET
     success: bool | Unset = UNSET
     validation: RobloxApiAvatarModelsV4ResponseOutfitValidationResultV4 | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
+        id = self.id
+
         success = self.success
 
         validation: dict[str, Any] | Unset = UNSET
@@ -39,6 +43,8 @@ class RobloxApiAvatarModelsV4ResponseCreateOutfitDefinitionResponseV4:
         field_dict: dict[str, Any] = {}
 
         field_dict.update({})
+        if id is not UNSET:
+            field_dict["id"] = id
         if success is not UNSET:
             field_dict["success"] = success
         if validation is not UNSET:
@@ -53,6 +59,8 @@ class RobloxApiAvatarModelsV4ResponseCreateOutfitDefinitionResponseV4:
         )
 
         d = dict(src_dict)
+        id = d.pop("id", UNSET)
+
         success = d.pop("success", UNSET)
 
         _validation = d.pop("validation", UNSET)
@@ -63,6 +71,7 @@ class RobloxApiAvatarModelsV4ResponseCreateOutfitDefinitionResponseV4:
             validation = RobloxApiAvatarModelsV4ResponseOutfitValidationResultV4.from_dict(_validation)
 
         roblox_api_avatar_models_v4_response_create_outfit_definition_response_v4 = cls(
+            id=id,
             success=success,
             validation=validation,
         )

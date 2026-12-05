@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 from urllib.parse import quote
 
 if TYPE_CHECKING:
@@ -23,38 +23,38 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-engine-usability': {'apiKeyWithHttpService': True}, 'x-roblox-scopes': [{'name': 'universe.place.luau-execution-session:read', 'targetResourceSpecifier': 'universes', 'firstPartyOAuthOnly': True}, {'name': 'universe.place.luau-execution-session:write', 'targetResourceSpecifier': 'universes', 'firstPartyOAuthOnly': True}, {'name': 'universe.place.luau-execution-session:read', 'firstPartyOAuthOnly': True}, {'name': 'universe.place.luau-execution-session:write', 'firstPartyOAuthOnly': True}], 'x-roblox-docs': {'category': 'Luau execution', 'methodProperties': {'scopes': ['universe.place.luau-execution-session:read', 'universe.place.luau-execution-session:write']}, 'resource': {'$ref': '#/components/schemas/LuauExecutionSessionTaskLog', 'name': 'LuauExecutionSessionTaskLog'}}, 'x-roblox-stability': 'STABLE', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 45}}}
+{'x-roblox-stability': 'STABLE', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 45}}, 'x-roblox-scopes': [{'name': 'universe.place.luau-execution-session:read', 'targetResourceSpecifier': 'universes', 'firstPartyOAuthOnly': True}, {'name': 'universe.place.luau-execution-session:write', 'targetResourceSpecifier': 'universes', 'firstPartyOAuthOnly': True}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': True}}
 """
 
 
-from ...models.cloud_list_luau_execution_session_task_logs_view import CloudListLuauExecutionSessionTaskLogsView
 from ...models.list_luau_execution_session_task_logs_response import ListLuauExecutionSessionTaskLogsResponse
+from ...models.luau_execution_session_task_log_view import LuauExecutionSessionTaskLogView
 from ...types import Unset
 
 
 def _get_kwargs(
-    universe_id: str,
-    place_id: str,
-    version_id: str,
+    universe_id: int,
+    place_id: int,
+    version_id: int,
     luau_execution_session_id: str,
     task_id: str,
     *,
+    view: LuauExecutionSessionTaskLogView | Unset = LuauExecutionSessionTaskLogView.FLAT,
     max_page_size: int | Unset = UNSET,
     page_token: str | Unset = UNSET,
-    view: CloudListLuauExecutionSessionTaskLogsView | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
-
-    params["maxPageSize"] = max_page_size
-
-    params["pageToken"] = page_token
 
     json_view: str | Unset = UNSET
     if not isinstance(view, Unset):
         json_view = view.value
 
     params["view"] = json_view
+
+    params["maxPageSize"] = max_page_size
+
+    params["pageToken"] = page_token
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -75,11 +75,27 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> ListLuauExecutionSessionTaskLogsResponse | None:
+) -> Any | ListLuauExecutionSessionTaskLogsResponse | None:
     if response.status_code == 200:
         response_200 = ListLuauExecutionSessionTaskLogsResponse.from_dict(response.json())
 
         return response_200
+
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
+
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
 
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
@@ -89,7 +105,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[ListLuauExecutionSessionTaskLogsResponse]:
+) -> Response[Any | ListLuauExecutionSessionTaskLogsResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -99,37 +115,41 @@ def _build_response(
 
 
 def sync_detailed(
-    universe_id: str,
-    place_id: str,
-    version_id: str,
+    universe_id: int,
+    place_id: int,
+    version_id: int,
     luau_execution_session_id: str,
     task_id: str,
     *,
     client: AuthenticatedClient,
+    view: LuauExecutionSessionTaskLogView | Unset = LuauExecutionSessionTaskLogView.FLAT,
     max_page_size: int | Unset = UNSET,
     page_token: str | Unset = UNSET,
-    view: CloudListLuauExecutionSessionTaskLogsView | Unset = UNSET,
-) -> Response[ListLuauExecutionSessionTaskLogsResponse]:
+) -> Response[Any | ListLuauExecutionSessionTaskLogsResponse]:
     """List Luau Execution Session Task Logs
 
      Lists log chunks generated by a `LuauExecutionSessionTask`.
 
     Args:
-        universe_id (str):
-        place_id (str):
-        version_id (str):
+        universe_id (int):
+        place_id (int):
+        version_id (int):
         luau_execution_session_id (str):
         task_id (str):
+        view (LuauExecutionSessionTaskLogView | Unset): View of a luau execution session task log.
+
+            FLAT
+
+            STRUCTURED Default: LuauExecutionSessionTaskLogView.FLAT.
         max_page_size (int | Unset):
         page_token (str | Unset):
-        view (CloudListLuauExecutionSessionTaskLogsView | Unset):  Example: VIEW_UNSPECIFIED.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ListLuauExecutionSessionTaskLogsResponse]
+        Response[Any | ListLuauExecutionSessionTaskLogsResponse]
     """
 
     kwargs = _get_kwargs(
@@ -138,9 +158,9 @@ def sync_detailed(
         version_id=version_id,
         luau_execution_session_id=luau_execution_session_id,
         task_id=task_id,
+        view=view,
         max_page_size=max_page_size,
         page_token=page_token,
-        view=view,
     )
 
     response = client.get_httpx_client().request(
@@ -151,37 +171,41 @@ def sync_detailed(
 
 
 def sync(
-    universe_id: str,
-    place_id: str,
-    version_id: str,
+    universe_id: int,
+    place_id: int,
+    version_id: int,
     luau_execution_session_id: str,
     task_id: str,
     *,
     client: AuthenticatedClient,
+    view: LuauExecutionSessionTaskLogView | Unset = LuauExecutionSessionTaskLogView.FLAT,
     max_page_size: int | Unset = UNSET,
     page_token: str | Unset = UNSET,
-    view: CloudListLuauExecutionSessionTaskLogsView | Unset = UNSET,
-) -> ListLuauExecutionSessionTaskLogsResponse | None:
+) -> Any | ListLuauExecutionSessionTaskLogsResponse | None:
     """List Luau Execution Session Task Logs
 
      Lists log chunks generated by a `LuauExecutionSessionTask`.
 
     Args:
-        universe_id (str):
-        place_id (str):
-        version_id (str):
+        universe_id (int):
+        place_id (int):
+        version_id (int):
         luau_execution_session_id (str):
         task_id (str):
+        view (LuauExecutionSessionTaskLogView | Unset): View of a luau execution session task log.
+
+            FLAT
+
+            STRUCTURED Default: LuauExecutionSessionTaskLogView.FLAT.
         max_page_size (int | Unset):
         page_token (str | Unset):
-        view (CloudListLuauExecutionSessionTaskLogsView | Unset):  Example: VIEW_UNSPECIFIED.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ListLuauExecutionSessionTaskLogsResponse
+        Any | ListLuauExecutionSessionTaskLogsResponse
     """
 
     return sync_detailed(
@@ -191,44 +215,48 @@ def sync(
         luau_execution_session_id=luau_execution_session_id,
         task_id=task_id,
         client=client,
+        view=view,
         max_page_size=max_page_size,
         page_token=page_token,
-        view=view,
     ).parsed
 
 
 async def asyncio_detailed(
-    universe_id: str,
-    place_id: str,
-    version_id: str,
+    universe_id: int,
+    place_id: int,
+    version_id: int,
     luau_execution_session_id: str,
     task_id: str,
     *,
     client: AuthenticatedClient,
+    view: LuauExecutionSessionTaskLogView | Unset = LuauExecutionSessionTaskLogView.FLAT,
     max_page_size: int | Unset = UNSET,
     page_token: str | Unset = UNSET,
-    view: CloudListLuauExecutionSessionTaskLogsView | Unset = UNSET,
-) -> Response[ListLuauExecutionSessionTaskLogsResponse]:
+) -> Response[Any | ListLuauExecutionSessionTaskLogsResponse]:
     """List Luau Execution Session Task Logs
 
      Lists log chunks generated by a `LuauExecutionSessionTask`.
 
     Args:
-        universe_id (str):
-        place_id (str):
-        version_id (str):
+        universe_id (int):
+        place_id (int):
+        version_id (int):
         luau_execution_session_id (str):
         task_id (str):
+        view (LuauExecutionSessionTaskLogView | Unset): View of a luau execution session task log.
+
+            FLAT
+
+            STRUCTURED Default: LuauExecutionSessionTaskLogView.FLAT.
         max_page_size (int | Unset):
         page_token (str | Unset):
-        view (CloudListLuauExecutionSessionTaskLogsView | Unset):  Example: VIEW_UNSPECIFIED.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ListLuauExecutionSessionTaskLogsResponse]
+        Response[Any | ListLuauExecutionSessionTaskLogsResponse]
     """
 
     kwargs = _get_kwargs(
@@ -237,9 +265,9 @@ async def asyncio_detailed(
         version_id=version_id,
         luau_execution_session_id=luau_execution_session_id,
         task_id=task_id,
+        view=view,
         max_page_size=max_page_size,
         page_token=page_token,
-        view=view,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -248,37 +276,41 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    universe_id: str,
-    place_id: str,
-    version_id: str,
+    universe_id: int,
+    place_id: int,
+    version_id: int,
     luau_execution_session_id: str,
     task_id: str,
     *,
     client: AuthenticatedClient,
+    view: LuauExecutionSessionTaskLogView | Unset = LuauExecutionSessionTaskLogView.FLAT,
     max_page_size: int | Unset = UNSET,
     page_token: str | Unset = UNSET,
-    view: CloudListLuauExecutionSessionTaskLogsView | Unset = UNSET,
-) -> ListLuauExecutionSessionTaskLogsResponse | None:
+) -> Any | ListLuauExecutionSessionTaskLogsResponse | None:
     """List Luau Execution Session Task Logs
 
      Lists log chunks generated by a `LuauExecutionSessionTask`.
 
     Args:
-        universe_id (str):
-        place_id (str):
-        version_id (str):
+        universe_id (int):
+        place_id (int):
+        version_id (int):
         luau_execution_session_id (str):
         task_id (str):
+        view (LuauExecutionSessionTaskLogView | Unset): View of a luau execution session task log.
+
+            FLAT
+
+            STRUCTURED Default: LuauExecutionSessionTaskLogView.FLAT.
         max_page_size (int | Unset):
         page_token (str | Unset):
-        view (CloudListLuauExecutionSessionTaskLogsView | Unset):  Example: VIEW_UNSPECIFIED.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ListLuauExecutionSessionTaskLogsResponse
+        Any | ListLuauExecutionSessionTaskLogsResponse
     """
 
     return (
@@ -289,8 +321,8 @@ async def asyncio(
             luau_execution_session_id=luau_execution_session_id,
             task_id=task_id,
             client=client,
+            view=view,
             max_page_size=max_page_size,
             page_token=page_token,
-            view=view,
         )
     ).parsed

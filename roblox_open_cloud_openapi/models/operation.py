@@ -1,16 +1,15 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
-from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.google_protobuf_any import GoogleProtobufAny
-    from ..models.status import Status
+    from ..models.assets_upload_api_asset import AssetsUploadApiAsset
+    from ..models.assets_upload_api_status import AssetsUploadApiStatus
 
 
 T = TypeVar("T", bound="Operation")
@@ -18,40 +17,31 @@ T = TypeVar("T", bound="Operation")
 
 @_attrs_define
 class Operation:
-    """This resource represents a long-running operation that is the result of a
-    network API call.
+    """This resource represents a long-running operation that is the result of a network API call.
 
-        Attributes:
-            path (str | Unset): The server-assigned path, which is only unique within the same service that
-                originally returns it. If you use the default HTTP mapping, the
-                `path` should be a resource path ending with `operations/{unique_id}`.
-            metadata (GoogleProtobufAny | Unset): Contains an arbitrary serialized message along with a @type that describes
-                the type of the serialized message.
-            done (bool | Unset): If the value is `false`, it means the operation is still in progress.
-                If `true`, the operation is completed, and either `error` or `response` is
-                available. Example: True.
-            error (Status | Unset): The `Status` type defines a logical error model that is suitable for different
-                programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each
-                `Status` message contains three pieces of data: error code, error message, and error details. You can find out
-                more about this error model and how to work with it in the [API Design
-                Guide](https://cloud.google.com/apis/design/errors).
-            response (GoogleProtobufAny | Unset): Contains an arbitrary serialized message along with a @type that describes
-                the type of the serialized message.
+    Attributes:
+        operation_id (str):
+        path (None | str | Unset): The server-assigned resource path. The default format is `operations/{operation_id}`.
+            Example: operations/some-operation.
+        done (bool | Unset): If `false`, the operation is still in progress. If `true`, the operation is completed.
+        error (AssetsUploadApiStatus | Unset): The logical error model explaining the error status.
+        response (AssetsUploadApiAsset | Unset): Represents an asset.
     """
 
-    path: str | Unset = UNSET
-    metadata: GoogleProtobufAny | Unset = UNSET
+    operation_id: str
+    path: None | str | Unset = UNSET
     done: bool | Unset = UNSET
-    error: Status | Unset = UNSET
-    response: GoogleProtobufAny | Unset = UNSET
-    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+    error: AssetsUploadApiStatus | Unset = UNSET
+    response: AssetsUploadApiAsset | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
-        path = self.path
+        operation_id = self.operation_id
 
-        metadata: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.metadata, Unset):
-            metadata = self.metadata.to_dict()
+        path: None | str | Unset
+        if isinstance(self.path, Unset):
+            path = UNSET
+        else:
+            path = self.path
 
         done = self.done
 
@@ -64,12 +54,14 @@ class Operation:
             response = self.response.to_dict()
 
         field_dict: dict[str, Any] = {}
-        field_dict.update(self.additional_properties)
-        field_dict.update({})
+
+        field_dict.update(
+            {
+                "operationId": operation_id,
+            }
+        )
         if path is not UNSET:
             field_dict["path"] = path
-        if metadata is not UNSET:
-            field_dict["metadata"] = metadata
         if done is not UNSET:
             field_dict["done"] = done
         if error is not UNSET:
@@ -81,58 +73,43 @@ class Operation:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.google_protobuf_any import GoogleProtobufAny  # noqa: PLC0415
-        from ..models.status import Status  # noqa: PLC0415
+        from ..models.assets_upload_api_asset import AssetsUploadApiAsset  # noqa: PLC0415
+        from ..models.assets_upload_api_status import AssetsUploadApiStatus  # noqa: PLC0415
 
         d = dict(src_dict)
-        path = d.pop("path", UNSET)
+        operation_id = d.pop("operationId")
 
-        _metadata = d.pop("metadata", UNSET)
-        metadata: GoogleProtobufAny | Unset
-        if isinstance(_metadata, Unset):
-            metadata = UNSET
-        else:
-            metadata = GoogleProtobufAny.from_dict(_metadata)
+        def _parse_path(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        path = _parse_path(d.pop("path", UNSET))
 
         done = d.pop("done", UNSET)
 
         _error = d.pop("error", UNSET)
-        error: Status | Unset
+        error: AssetsUploadApiStatus | Unset
         if isinstance(_error, Unset):
             error = UNSET
         else:
-            error = Status.from_dict(_error)
+            error = AssetsUploadApiStatus.from_dict(_error)
 
         _response = d.pop("response", UNSET)
-        response: GoogleProtobufAny | Unset
+        response: AssetsUploadApiAsset | Unset
         if isinstance(_response, Unset):
             response = UNSET
         else:
-            response = GoogleProtobufAny.from_dict(_response)
+            response = AssetsUploadApiAsset.from_dict(_response)
 
         operation = cls(
+            operation_id=operation_id,
             path=path,
-            metadata=metadata,
             done=done,
             error=error,
             response=response,
         )
 
-        operation.additional_properties = d
         return operation
-
-    @property
-    def additional_keys(self) -> list[str]:
-        return list(self.additional_properties.keys())
-
-    def __getitem__(self, key: str) -> Any:
-        return self.additional_properties[key]
-
-    def __setitem__(self, key: str, value: Any) -> None:
-        self.additional_properties[key] = value
-
-    def __delitem__(self, key: str) -> None:
-        del self.additional_properties[key]
-
-    def __contains__(self, key: str) -> bool:
-        return key in self.additional_properties

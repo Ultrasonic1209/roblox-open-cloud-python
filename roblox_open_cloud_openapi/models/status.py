@@ -4,7 +4,6 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
-from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
@@ -17,24 +16,16 @@ T = TypeVar("T", bound="Status")
 
 @_attrs_define
 class Status:
-    """The `Status` type defines a logical error model that is suitable for different programming environments, including
-    REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces
-    of data: error code, error message, and error details. You can find out more about this error model and how to work
-    with it in the [API Design Guide](https://cloud.google.com/apis/design/errors).
-
-        Attributes:
-            code (int | Unset): The status code, which should be an enum value of [google.rpc.Code][google.rpc.Code].
-            message (str | Unset): A developer-facing error message, which should be in English. Any user-facing error
-                message should be localized and sent in the [google.rpc.Status.details][google.rpc.Status.details] field, or
-                localized by the client.
-            details (list[GoogleProtobufAny] | Unset): A list of messages that carry the error details.  There is a common
-                set of message types for APIs to use.
+    """
+    Attributes:
+        code (int | Unset):
+        message (str | Unset):
+        details (list[GoogleProtobufAny] | Unset):
     """
 
     code: int | Unset = UNSET
     message: str | Unset = UNSET
     details: list[GoogleProtobufAny] | Unset = UNSET
-    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         code = self.code
@@ -49,7 +40,7 @@ class Status:
                 details.append(details_item)
 
         field_dict: dict[str, Any] = {}
-        field_dict.update(self.additional_properties)
+
         field_dict.update({})
         if code is not UNSET:
             field_dict["code"] = code
@@ -84,21 +75,4 @@ class Status:
             details=details,
         )
 
-        status.additional_properties = d
         return status
-
-    @property
-    def additional_keys(self) -> list[str]:
-        return list(self.additional_properties.keys())
-
-    def __getitem__(self, key: str) -> Any:
-        return self.additional_properties[key]
-
-    def __setitem__(self, key: str, value: Any) -> None:
-        self.additional_properties[key] = value
-
-    def __delitem__(self, key: str) -> None:
-        del self.additional_properties[key]
-
-    def __contains__(self, key: str) -> bool:
-        return key in self.additional_properties

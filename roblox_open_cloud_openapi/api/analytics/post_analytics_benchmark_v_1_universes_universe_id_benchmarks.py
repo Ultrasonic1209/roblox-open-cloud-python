@@ -26,9 +26,9 @@ from ...types import UNSET, Response
 """
 
 
-from ...models.analytics_benchmark_api_status import AnalyticsBenchmarkApiStatus
 from ...models.benchmark_query import BenchmarkQuery
 from ...models.query_universe_benchmark_response import QueryUniverseBenchmarkResponse
+from ...models.status import Status
 from ...types import Unset
 
 
@@ -57,20 +57,20 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> AnalyticsBenchmarkApiStatus | QueryUniverseBenchmarkResponse:
+) -> QueryUniverseBenchmarkResponse | Status:
     if response.status_code == 200:
         response_200 = QueryUniverseBenchmarkResponse.from_dict(response.json())
 
         return response_200
 
-    response_default = AnalyticsBenchmarkApiStatus.from_dict(response.json())
+    response_default = Status.from_dict(response.json())
 
     return response_default
 
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[AnalyticsBenchmarkApiStatus | QueryUniverseBenchmarkResponse]:
+) -> Response[QueryUniverseBenchmarkResponse | Status]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -84,7 +84,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: BenchmarkQuery | Unset = UNSET,
-) -> Response[AnalyticsBenchmarkApiStatus | QueryUniverseBenchmarkResponse]:
+) -> Response[QueryUniverseBenchmarkResponse | Status]:
     """Returns daily benchmark percentiles for a metric, comparing a universe against other experiences on
     Roblox.
 
@@ -100,7 +100,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AnalyticsBenchmarkApiStatus | QueryUniverseBenchmarkResponse]
+        Response[QueryUniverseBenchmarkResponse | Status]
     """
 
     kwargs = _get_kwargs(
@@ -120,7 +120,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: BenchmarkQuery | Unset = UNSET,
-) -> AnalyticsBenchmarkApiStatus | QueryUniverseBenchmarkResponse | None:
+) -> QueryUniverseBenchmarkResponse | Status | None:
     """Returns daily benchmark percentiles for a metric, comparing a universe against other experiences on
     Roblox.
 
@@ -136,7 +136,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AnalyticsBenchmarkApiStatus | QueryUniverseBenchmarkResponse
+        QueryUniverseBenchmarkResponse | Status
     """
 
     return sync_detailed(
@@ -151,7 +151,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: BenchmarkQuery | Unset = UNSET,
-) -> Response[AnalyticsBenchmarkApiStatus | QueryUniverseBenchmarkResponse]:
+) -> Response[QueryUniverseBenchmarkResponse | Status]:
     """Returns daily benchmark percentiles for a metric, comparing a universe against other experiences on
     Roblox.
 
@@ -167,7 +167,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AnalyticsBenchmarkApiStatus | QueryUniverseBenchmarkResponse]
+        Response[QueryUniverseBenchmarkResponse | Status]
     """
 
     kwargs = _get_kwargs(
@@ -185,7 +185,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: BenchmarkQuery | Unset = UNSET,
-) -> AnalyticsBenchmarkApiStatus | QueryUniverseBenchmarkResponse | None:
+) -> QueryUniverseBenchmarkResponse | Status | None:
     """Returns daily benchmark percentiles for a metric, comparing a universe against other experiences on
     Roblox.
 
@@ -201,7 +201,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AnalyticsBenchmarkApiStatus | QueryUniverseBenchmarkResponse
+        QueryUniverseBenchmarkResponse | Status
     """
 
     return (

@@ -12,9 +12,10 @@ T = TypeVar("T", bound="RobloxGroupsApiGroupDescriptionResponse")
 
 @_attrs_define
 class RobloxGroupsApiGroupDescriptionResponse:
-    """
+    """The result of a change to the description of a group.
+
     Attributes:
-        new_description (str | Unset): The new description returned
+        new_description (str | Unset): The new description of the group, after text filtering.
     """
 
     new_description: str | Unset = UNSET

@@ -103,12 +103,16 @@ def sync_detailed(
     | PrivateServerUpdatePermissionsRequest
     | Unset = UNSET,
 ) -> Response[PrivateServerPermissionsResponse]:
-    """
+    """Update friend/clan access and allowed friends list for a private server
+
     Args:
         id (int):
-        body (PrivateServerUpdatePermissionsRequest | Unset):
-        body (PrivateServerUpdatePermissionsRequest | Unset):
-        body (PrivateServerUpdatePermissionsRequest | Unset):
+        body (PrivateServerUpdatePermissionsRequest | Unset): Request model for updating
+            permissions for a private server.
+        body (PrivateServerUpdatePermissionsRequest | Unset): Request model for updating
+            permissions for a private server.
+        body (PrivateServerUpdatePermissionsRequest | Unset): Request model for updating
+            permissions for a private server.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -139,12 +143,16 @@ def sync(
     | PrivateServerUpdatePermissionsRequest
     | Unset = UNSET,
 ) -> PrivateServerPermissionsResponse | None:
-    """
+    """Update friend/clan access and allowed friends list for a private server
+
     Args:
         id (int):
-        body (PrivateServerUpdatePermissionsRequest | Unset):
-        body (PrivateServerUpdatePermissionsRequest | Unset):
-        body (PrivateServerUpdatePermissionsRequest | Unset):
+        body (PrivateServerUpdatePermissionsRequest | Unset): Request model for updating
+            permissions for a private server.
+        body (PrivateServerUpdatePermissionsRequest | Unset): Request model for updating
+            permissions for a private server.
+        body (PrivateServerUpdatePermissionsRequest | Unset): Request model for updating
+            permissions for a private server.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -170,12 +178,16 @@ async def asyncio_detailed(
     | PrivateServerUpdatePermissionsRequest
     | Unset = UNSET,
 ) -> Response[PrivateServerPermissionsResponse]:
-    """
+    """Update friend/clan access and allowed friends list for a private server
+
     Args:
         id (int):
-        body (PrivateServerUpdatePermissionsRequest | Unset):
-        body (PrivateServerUpdatePermissionsRequest | Unset):
-        body (PrivateServerUpdatePermissionsRequest | Unset):
+        body (PrivateServerUpdatePermissionsRequest | Unset): Request model for updating
+            permissions for a private server.
+        body (PrivateServerUpdatePermissionsRequest | Unset): Request model for updating
+            permissions for a private server.
+        body (PrivateServerUpdatePermissionsRequest | Unset): Request model for updating
+            permissions for a private server.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -204,12 +216,16 @@ async def asyncio(
     | PrivateServerUpdatePermissionsRequest
     | Unset = UNSET,
 ) -> PrivateServerPermissionsResponse | None:
-    """
+    """Update friend/clan access and allowed friends list for a private server
+
     Args:
         id (int):
-        body (PrivateServerUpdatePermissionsRequest | Unset):
-        body (PrivateServerUpdatePermissionsRequest | Unset):
-        body (PrivateServerUpdatePermissionsRequest | Unset):
+        body (PrivateServerUpdatePermissionsRequest | Unset): Request model for updating
+            permissions for a private server.
+        body (PrivateServerUpdatePermissionsRequest | Unset): Request model for updating
+            permissions for a private server.
+        body (PrivateServerUpdatePermissionsRequest | Unset): Request model for updating
+            permissions for a private server.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

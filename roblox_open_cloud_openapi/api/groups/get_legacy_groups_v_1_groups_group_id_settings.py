@@ -23,7 +23,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response
 
 """
-{'x-roblox-recommended-alternatives': [{'url': 'https://apis.roblox.com/legacy-groups/v1/groups/{groupId}/settings', 'httpMethod': 'GET', 'documentationUrl': 'https://create.roblox.com/docs/cloud/reference/features/groups#get_legacy_groups_v1_groups__groupId__settings'}], 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 100}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 100}}, 'x-roblox-scopes': [{'name': 'legacy-group:manage', 'targetResourceSpecifier': ''}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
+{'x-roblox-recommended-alternatives': [{'url': 'https://apis.roblox.com/legacy-groups/v1/groups/{groupId}/settings', 'httpMethod': 'GET', 'documentationUrl': 'https://create.roblox.com/docs/cloud/reference/features/groups#get_legacy_groups_v1_groups__groupId__settings'}], 'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 100}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 100}}, 'x-roblox-scopes': [{'name': 'legacy-group:manage', 'targetResourceSpecifier': ''}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
 """
 
 import sys
@@ -95,7 +95,8 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | RobloxGroupsApiGroupSettingsResponse]:
-    """Gets the Group's settings
+    """Gets the settings of a group. Only members of the group can call it. Callers get an error when the
+    group is locked.
 
     Args:
         group_id (int):
@@ -127,7 +128,8 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | RobloxGroupsApiGroupSettingsResponse | None:
-    """Gets the Group's settings
+    """Gets the settings of a group. Only members of the group can call it. Callers get an error when the
+    group is locked.
 
     Args:
         group_id (int):
@@ -154,7 +156,8 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | RobloxGroupsApiGroupSettingsResponse]:
-    """Gets the Group's settings
+    """Gets the settings of a group. Only members of the group can call it. Callers get an error when the
+    group is locked.
 
     Args:
         group_id (int):
@@ -184,7 +187,8 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | RobloxGroupsApiGroupSettingsResponse | None:
-    """Gets the Group's settings
+    """Gets the settings of a group. Only members of the group can call it. Callers get an error when the
+    group is locked.
 
     Args:
         group_id (int):

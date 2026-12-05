@@ -17,12 +17,11 @@ T = TypeVar("T", bound="RobloxGroupsApiUserGroupRoleResponse")
 
 @_attrs_define
 class RobloxGroupsApiUserGroupRoleResponse:
-    """A user group role response model
+    """A user and the role of the user in a group.
 
     Attributes:
-        user (RobloxGroupsApiModelsResponseUserModel | Unset): A model representing data about an
-            Roblox.Platform.Membership.IUser
-        role (RobloxGroupsApiGroupRoleResponse | Unset): A group role response model
+        user (RobloxGroupsApiModelsResponseUserModel | Unset): A Roblox user.
+        role (RobloxGroupsApiGroupRoleResponse | Unset): A role in a group.
     """
 
     user: RobloxGroupsApiModelsResponseUserModel | Unset = UNSET

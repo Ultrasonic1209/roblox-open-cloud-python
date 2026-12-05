@@ -18,16 +18,17 @@ T = TypeVar("T", bound="PrivateServerResponse")
 
 @_attrs_define
 class PrivateServerResponse:
-    """
+    """Response model for a private server.
+
     Attributes:
-        id (int | Unset):
-        name (None | str | Unset):
-        game (GameResponse | None | Unset):
-        join_code (None | str | Unset):
-        active (bool | Unset):
-        subscription (None | PrivateServerSubscriptionResponse | Unset):
-        permissions (None | PrivateServerPermissionsResponse | Unset):
-        link (None | str | Unset):
+        id (int | Unset): Server Id
+        name (None | str | Unset): Server name
+        game (GameResponse | None | Unset): Game response model
+        join_code (None | str | Unset): Server join code
+        active (bool | Unset): Server status
+        subscription (None | PrivateServerSubscriptionResponse | Unset): Server subscription
+        permissions (None | PrivateServerPermissionsResponse | Unset): Server permissions
+        link (None | str | Unset): Private server link
     """
 
     id: int | Unset = UNSET

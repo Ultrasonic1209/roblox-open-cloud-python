@@ -113,6 +113,10 @@ def sync_detailed(
     This method is guaranteed to return all updated fields.
     This method may additionally return the full resource.
 
+    Note: `displayName` and `description` can't be changed here. Update the root place's `displayName`
+    and
+    `description` instead (`PATCH /cloud/v2/universes/{universeId}/places/{placeId}`).
+
     Args:
         universe_id (str):
         update_mask (str | Unset):
@@ -156,6 +160,10 @@ def sync(
     This method is guaranteed to return all updated fields.
     This method may additionally return the full resource.
 
+    Note: `displayName` and `description` can't be changed here. Update the root place's `displayName`
+    and
+    `description` instead (`PATCH /cloud/v2/universes/{universeId}/places/{placeId}`).
+
     Args:
         universe_id (str):
         update_mask (str | Unset):
@@ -193,6 +201,10 @@ async def asyncio_detailed(
 
     This method is guaranteed to return all updated fields.
     This method may additionally return the full resource.
+
+    Note: `displayName` and `description` can't be changed here. Update the root place's `displayName`
+    and
+    `description` instead (`PATCH /cloud/v2/universes/{universeId}/places/{placeId}`).
 
     Args:
         universe_id (str):
@@ -234,6 +246,10 @@ async def asyncio(
 
     This method is guaranteed to return all updated fields.
     This method may additionally return the full resource.
+
+    Note: `displayName` and `description` can't be changed here. Update the root place's `displayName`
+    and
+    `description` instead (`PATCH /cloud/v2/universes/{universeId}/places/{placeId}`).
 
     Args:
         universe_id (str):

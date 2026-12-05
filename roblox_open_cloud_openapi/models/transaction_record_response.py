@@ -20,19 +20,29 @@ T = TypeVar("T", bound="TransactionRecordResponse")
 
 @_attrs_define
 class TransactionRecordResponse:
-    """
+    """Response model for a virtual economy transaction record.
+
     Attributes:
-        id (int | Unset):
-        id_hash (None | str | Unset):
-        transaction_type (None | str | Unset):
-        created (datetime.datetime | Unset):
-        is_pending (bool | Unset):
-        agent (AgentResponse | None | Unset):
-        recipient (AgentResponse | None | Unset):
-        details (None | TransactionDetailsResponse | Unset):
-        currency (GenericCurrencyResponse | None | Unset):
-        purchase_token (None | str | Unset):
-        transaction_subtype (None | str | Unset):
+        id (int | Unset): The ID of the transaction.
+        id_hash (None | str | Unset): The hashed database id of the transaction.
+        transaction_type (None | str | Unset): The type of the transaction
+        created (datetime.datetime | Unset): The timestamp the transaction occurred.
+        is_pending (bool | Unset): Whether or not the transaction is pending.
+        agent (AgentResponse | None | Unset): The other agent in the transaction. Can be a user or a group.
+        recipient (AgentResponse | None | Unset): Who received the gift, on a gifted purchase only. On a purchase, agent
+            is the seller, so this field names
+            the recipient. It's null on every other transaction, including the seller's Sale transaction for the same
+            gift, and can be null on a gifted purchase too. When it's null, show the transaction without a recipient
+            name instead of hiding it.
+        details (None | TransactionDetailsResponse | Unset): The transaction details. Includes different information
+            based on transaction type.
+        currency (GenericCurrencyResponse | None | Unset): The transaction's currency amount and type.
+        purchase_token (None | str | Unset): The Purchase Token. Populated only for Virtual Purchasing records.
+        transaction_subtype (None | str | Unset): A more specific subtype within the transaction type, or null if there
+            isn't one. The current values are
+            TransferCommission and Gift. Gift appears on both the buyer's Purchase transaction and the seller's Sale
+            transaction, so use transactionType to tell whether the user gained or spent Robux. Treat an unrecognized
+            value as null.
         robux_rate_breakdown (None | RobuxRateBreakdown | Unset):
     """
 

@@ -20,8 +20,7 @@ class RobloxGroupsApiShoutResponse:
     """
     Attributes:
         body (str | Unset): The shout's message
-        poster (RobloxGroupsApiModelsResponseUserModel | Unset): A model representing data about an
-            Roblox.Platform.Membership.IUser
+        poster (RobloxGroupsApiModelsResponseUserModel | Unset): A Roblox user.
         created (datetime.datetime | Unset): The shout's created time
         updated (datetime.datetime | Unset): The shout's last updated time
     """

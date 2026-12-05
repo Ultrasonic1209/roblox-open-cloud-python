@@ -98,7 +98,8 @@ def sync_detailed(
     | ReportNotificationRequest
     | Unset = UNSET,
 ) -> Response[Any]:
-    """
+    """Reports a notification and removes it from the authenticated user's notification stream.
+
     Args:
         body (ReportNotificationRequest | Unset):
         body (ReportNotificationRequest | Unset):
@@ -133,7 +134,8 @@ async def asyncio_detailed(
     | ReportNotificationRequest
     | Unset = UNSET,
 ) -> Response[Any]:
-    """
+    """Reports a notification and removes it from the authenticated user's notification stream.
+
     Args:
         body (ReportNotificationRequest | Unset):
         body (ReportNotificationRequest | Unset):

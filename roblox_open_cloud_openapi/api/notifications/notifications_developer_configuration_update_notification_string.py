@@ -98,7 +98,8 @@ def sync_detailed(
     | UpdateNotificationStringRequest
     | Unset = UNSET,
 ) -> Response[Any]:
-    """
+    """Updates the name or content of a notification string.
+
     Args:
         body (UpdateNotificationStringRequest | Unset):
         body (UpdateNotificationStringRequest | Unset):
@@ -133,7 +134,8 @@ async def asyncio_detailed(
     | UpdateNotificationStringRequest
     | Unset = UNSET,
 ) -> Response[Any]:
-    """
+    """Updates the name or content of a notification string.
+
     Args:
         body (UpdateNotificationStringRequest | Unset):
         body (UpdateNotificationStringRequest | Unset):

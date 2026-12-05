@@ -70,7 +70,8 @@ class RobloxItemConfigurationApiCheckItemPublishAccessResponse:
             143, 'FailedToGetAgreement' = 144, 'FailedToGetLicense' = 145, 'AgreementNotPublishable' = 146,
             'ResaleNotAllowedByLicense' = 147, 'ImmediateOnSaleNotAllowedForPendingAgreement' = 148,
             'OnSaleTimeOutsideAgreementWindow' = 149, 'OffSaleTimeOutsideAgreementWindow' = 150,
-            'OffSaleTimeRequiredForAgreement' = 151]
+            'OffSaleTimeRequiredForAgreement' = 151, 'FailedToGetApproval' = 152, 'LicenseApprovalRequired' = 153,
+            'LicenseApprovalPending' = 154, 'LicenseApprovalRejected' = 155, 'LicenseApprovalMetadataMismatch' = 156]
     """
 
     is_allowed: bool | Unset = UNSET

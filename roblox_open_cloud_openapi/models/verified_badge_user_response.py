@@ -12,12 +12,13 @@ T = TypeVar("T", bound="VerifiedBadgeUserResponse")
 
 @_attrs_define
 class VerifiedBadgeUserResponse:
-    """
+    """A response model specific to multi-get user.
+
     Attributes:
         id (int | Unset):
         name (None | str | Unset):
         display_name (None | str | Unset):
-        has_verified_badge (bool | Unset):
+        has_verified_badge (bool | Unset): The user's verified badge status.
     """
 
     id: int | Unset = UNSET

@@ -94,7 +94,8 @@ def sync_detailed(
     exclusive_start_key_cursor: StringExclusiveStartKeyCursor | Unset = UNSET,
     exclude_friend_servers: bool | Unset = False,
 ) -> Response[GetPrivateServerListResponse]:
-    """
+    """Gets the private servers for a place's experience that the authenticated user owns or has access to.
+
     Args:
         place_id (int):
         exclusive_start_key_cursor (StringExclusiveStartKeyCursor | Unset):
@@ -128,7 +129,8 @@ def sync(
     exclusive_start_key_cursor: StringExclusiveStartKeyCursor | Unset = UNSET,
     exclude_friend_servers: bool | Unset = False,
 ) -> GetPrivateServerListResponse | None:
-    """
+    """Gets the private servers for a place's experience that the authenticated user owns or has access to.
+
     Args:
         place_id (int):
         exclusive_start_key_cursor (StringExclusiveStartKeyCursor | Unset):
@@ -157,7 +159,8 @@ async def asyncio_detailed(
     exclusive_start_key_cursor: StringExclusiveStartKeyCursor | Unset = UNSET,
     exclude_friend_servers: bool | Unset = False,
 ) -> Response[GetPrivateServerListResponse]:
-    """
+    """Gets the private servers for a place's experience that the authenticated user owns or has access to.
+
     Args:
         place_id (int):
         exclusive_start_key_cursor (StringExclusiveStartKeyCursor | Unset):
@@ -189,7 +192,8 @@ async def asyncio(
     exclusive_start_key_cursor: StringExclusiveStartKeyCursor | Unset = UNSET,
     exclude_friend_servers: bool | Unset = False,
 ) -> GetPrivateServerListResponse | None:
-    """
+    """Gets the private servers for a place's experience that the authenticated user owns or has access to.
+
     Args:
         place_id (int):
         exclusive_start_key_cursor (StringExclusiveStartKeyCursor | Unset):

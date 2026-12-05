@@ -12,11 +12,12 @@ T = TypeVar("T", bound="PrivateServerUpdateRequest")
 
 @_attrs_define
 class PrivateServerUpdateRequest:
-    """
+    """Request model to update a private server.
+
     Attributes:
-        name (None | str | Unset):
-        new_join_code (bool | None | Unset):
-        active (bool | None | Unset):
+        name (None | str | Unset): Server name
+        new_join_code (bool | None | Unset): Server join code
+        active (bool | None | Unset): Server status
     """
 
     name: None | str | Unset = UNSET

@@ -25,7 +25,9 @@ class MarketplaceFiatServiceCreatorStoreProduct:
         Attributes:
             path (None | str | Unset): The resource path of the creator store product.
 
-                Format: `creator-store-products/{creator_store_product_id}` Example: creator-store-products/123.
+                Format: `creator-store-products/{creator_store_product_id}`, where
+                `creator_store_product_id` is the numeric asset ID of the Creator Store
+                asset. For example, `creator-store-products/1234567890`. Example: creator-store-products/1234567890.
             base_price (MarketplaceFiatServiceMoney | Unset): Represents an amount of money with its currency type.
 
                 Examples:

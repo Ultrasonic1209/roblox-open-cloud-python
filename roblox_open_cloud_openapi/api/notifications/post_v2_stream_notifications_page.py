@@ -80,7 +80,8 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: RobloxAppPagePlatformNotificationsV1Beta1StreamPageRequest,
 ) -> Response[Any]:
-    """
+    """Gets a page of entries from the authenticated user's notification stream
+
     Args:
         body (RobloxAppPagePlatformNotificationsV1Beta1StreamPageRequest):
 
@@ -108,7 +109,8 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: RobloxAppPagePlatformNotificationsV1Beta1StreamPageRequest,
 ) -> Response[Any]:
-    """
+    """Gets a page of entries from the authenticated user's notification stream
+
     Args:
         body (RobloxAppPagePlatformNotificationsV1Beta1StreamPageRequest):
 

@@ -12,13 +12,14 @@ T = TypeVar("T", bound="PrivateServerUpdatePermissionsRequest")
 
 @_attrs_define
 class PrivateServerUpdatePermissionsRequest:
-    """
+    """Request model for updating permissions for a private server.
+
     Attributes:
-        clan_allowed (bool | None | Unset):
-        enemy_clan_id (int | None | Unset):
-        friends_allowed (bool | None | Unset):
-        users_to_add (list[int] | None | Unset):
-        users_to_remove (list[int] | None | Unset):
+        clan_allowed (bool | None | Unset): Clan access (not used in this service, accepted for compatibility)
+        enemy_clan_id (int | None | Unset): Enemy clan id (not used in this service, accepted for compatibility)
+        friends_allowed (bool | None | Unset): Friend access
+        users_to_add (list[int] | None | Unset): Users to add
+        users_to_remove (list[int] | None | Unset): Users to remove
     """
 
     clan_allowed: bool | None | Unset = UNSET

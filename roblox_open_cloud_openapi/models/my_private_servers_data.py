@@ -17,22 +17,28 @@ T = TypeVar("T", bound="MyPrivateServersData")
 
 @_attrs_define
 class MyPrivateServersData:
-    """
+    """Data model for private server
+
     Attributes:
-        active (bool | Unset):
-        universe_id (int | Unset):
-        place_id (int | None | Unset):
-        name (None | str | Unset):
-        owner_id (int | Unset):
-        owner_name (None | str | Unset):
-        price_in_robux (int | None | Unset):
-        private_server_id (int | Unset):
-        expiration_date (datetime.datetime | Unset):
-        will_renew (bool | Unset):
-        universe_name (None | str | Unset):
-        purchase_schedule_id (int | None | Unset):
-        total_discount_amount_in_robux (int | None | Unset):
-        metadata (None | PrivateServerSubscriptionMetadata | Unset):
+        active (bool | Unset): Active
+        universe_id (int | Unset): The universe id of the private server.
+        place_id (int | None | Unset): The place id of the private server.
+        name (None | str | Unset): The name of the private server.
+        owner_id (int | Unset): The id of the owner of the private server
+        owner_name (None | str | Unset): The name of the owner of the private server
+        price_in_robux (int | None | Unset): The price of the private server product in robux
+        private_server_id (int | Unset): Private Server Id.
+        expiration_date (datetime.datetime | Unset): Expiration date
+        will_renew (bool | Unset): Boolean. If true, the date is the renewal date, otherwise it’s the expiration date.
+        universe_name (None | str | Unset): universe name
+        purchase_schedule_id (int | None | Unset): The ID of the purchase schedule for this private server subscription.
+            Null when the private server does not have a purchase schedule.
+        total_discount_amount_in_robux (int | None | Unset): The total discount amount in Robux applied to the price
+            (e.g. from a Roblox subscription).
+            Null when no discount is present; 0 when a discount source exists but the amount is zero.
+        metadata (None | PrivateServerSubscriptionMetadata | Unset): Metadata associated with the private server
+            subscription purchase (e.g. whether the server was purchased with a roblox subscription).
+            Null when the metadata entity does not exist.
     """
 
     active: bool | Unset = UNSET

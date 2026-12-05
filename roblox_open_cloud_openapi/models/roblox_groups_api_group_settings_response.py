@@ -23,30 +23,31 @@ T = TypeVar("T", bound="RobloxGroupsApiGroupSettingsResponse")
 
 @_attrs_define
 class RobloxGroupsApiGroupSettingsResponse:
-    """Response model for Group Settings
+    """The settings of a group.
 
     Attributes:
-        is_approval_required (bool | Unset): Whether public entry is allowed.
-        is_builders_club_required (bool | Unset): Whether Builder's Club is required.
-        are_enemies_allowed (bool | Unset): Whether enemy club declarations are allowed.
-        are_group_funds_visible (bool | Unset): Whether funds are publicly visible.
-        are_group_games_visible (bool | Unset): Whether games are publicly visible.
-        is_group_name_change_enabled (bool | Unset): If the group name change feature is enabled for this group.
-        verification_level (RobloxGroupsApiGroupSettingsResponseVerificationLevel | Unset): The verification level for
-            the group. Null if the verification level could not be determined due to an error.
-        account_tenure_requirement (RobloxGroupsApiGroupSettingsResponseAccountTenureRequirement | Unset): The account
-            tenure requirement for the group. Null if the account tenure requirement could not be determined due to an
-            error.
-        slowmode (RobloxGroupsApiGroupSettingsResponseSlowmode | Unset): The slowmode level for the group (0-4).
-            0 = No slowmode, 1-4 = Slowmode levels with increasing restrictions.
-        is_member_list_visible_to_public (bool | Unset): Whether the group member list is visible to public.
-        is_auto_assign_role_disabled (bool | Unset): Whether automatic assignment of the lowest non-guest role is
-            disabled for this group.
-            For non-legacy groups (created after the multi-role cutoff), this is always true.
-            For legacy groups, reflects the persisted GroupFeatureSettings value.
-            Null when the value could not be determined.
-        has_legacy_auto_assign_role (bool | Unset): Whether this group still auto-assigns its lowest non-guest role to
-            new members.
+        is_approval_required (bool | Unset): Whether users need approval to join the group.
+        is_builders_club_required (bool | Unset): Deprecated. Builders Club is retired. The value is always false.
+        are_enemies_allowed (bool | Unset): Whether the group allows enemy declarations.
+        are_group_funds_visible (bool | Unset): Whether the funds of the group are visible to the public.
+        are_group_games_visible (bool | Unset): Whether the experiences of the group are visible to the public.
+        is_group_name_change_enabled (bool | Unset): Whether the group name can change. The value is always true.
+        verification_level (RobloxGroupsApiGroupSettingsResponseVerificationLevel | Unset): The verification level of
+            the group: None, Low, Medium, or High. It is null when the value is not available.
+        account_tenure_requirement (RobloxGroupsApiGroupSettingsResponseAccountTenureRequirement | Unset): The minimum
+            account age that the group requires: None, OneDay, ThreeDays, OneWeek, OneMonth, or ThreeMonths. When the value
+            is not available, the field is absent.
+        slowmode (RobloxGroupsApiGroupSettingsResponseSlowmode | Unset): The slowmode level of the group, from 0 to 3.
+            Slowmode limits how often members can post.
+            0 is no slowmode. Levels 1 to 3 are slow, slower, and slowest.
+        is_member_list_visible_to_public (bool | Unset): Whether the member list of the group is visible to the public.
+        is_auto_assign_role_disabled (bool | Unset): Whether the group does not give its lowest non-guest role to new
+            members automatically.
+            For newer groups, the value is always true.
+            For older groups, the value is the setting of the group.
+            When the value is not available, the field is absent.
+        has_legacy_auto_assign_role (bool | Unset): Whether the group gives its lowest non-guest role to new members
+            automatically.
         community_tier (RobloxGroupsClientCommunityTierInfoResponse | Unset):
     """
 

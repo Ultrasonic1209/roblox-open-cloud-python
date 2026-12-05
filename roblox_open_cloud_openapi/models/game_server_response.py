@@ -18,19 +18,20 @@ T = TypeVar("T", bound="GameServerResponse")
 
 @_attrs_define
 class GameServerResponse:
-    """
+    """Game server list response model.
+
     Attributes:
-        id (None | Unset | UUID):
-        max_players (int | Unset):
-        playing (int | Unset):
-        player_tokens (list[str] | None | Unset):
-        players (list[PrivateServerPlayerResponse] | None | Unset):
-        fps (float | Unset):
-        ping (int | Unset):
-        name (None | str | Unset):
-        vip_server_id (int | None | Unset):
-        access_code (None | Unset | UUID):
-        owner (None | Unset | VerifiedBadgeUserResponse):
+        id (None | Unset | UUID): The game server ID.
+        max_players (int | Unset): The max number of players allowed to enter the server at the same time.
+        playing (int | Unset): The number of players actively in the server.
+        player_tokens (list[str] | None | Unset): The thumbnail tokens for all the players in the server.
+        players (list[PrivateServerPlayerResponse] | None | Unset): The players in the server.
+        fps (float | Unset): The current frames per second the server is running at.
+        ping (int | Unset): The game server ping time (measured in milliseconds).
+        name (None | str | Unset): The name of the private server.
+        vip_server_id (int | None | Unset): The private server ID.
+        access_code (None | Unset | UUID): The private server access code.
+        owner (None | Unset | VerifiedBadgeUserResponse): The private server owner.
     """
 
     id: None | Unset | UUID = UNSET

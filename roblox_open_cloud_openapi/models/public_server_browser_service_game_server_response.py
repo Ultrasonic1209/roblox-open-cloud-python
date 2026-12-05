@@ -11,7 +11,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.game_server_player_response import GameServerPlayerResponse
-    from ..models.verified_badge_user_response import VerifiedBadgeUserResponse
+    from ..models.public_server_browser_service_verified_badge_user_response import (
+        PublicServerBrowserServiceVerifiedBadgeUserResponse,
+    )
 
 
 T = TypeVar("T", bound="PublicServerBrowserServiceGameServerResponse")
@@ -34,7 +36,7 @@ class PublicServerBrowserServiceGameServerResponse:
         name (None | str | Unset):
         vip_server_id (int | None | Unset):
         access_code (None | Unset | UUID):
-        owner (None | Unset | VerifiedBadgeUserResponse):
+        owner (None | PublicServerBrowserServiceVerifiedBadgeUserResponse | Unset):
     """
 
     id: None | Unset | UUID = UNSET
@@ -50,10 +52,12 @@ class PublicServerBrowserServiceGameServerResponse:
     name: None | str | Unset = UNSET
     vip_server_id: int | None | Unset = UNSET
     access_code: None | Unset | UUID = UNSET
-    owner: None | Unset | VerifiedBadgeUserResponse = UNSET
+    owner: None | PublicServerBrowserServiceVerifiedBadgeUserResponse | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.verified_badge_user_response import VerifiedBadgeUserResponse  # noqa: PLC0415
+        from ..models.public_server_browser_service_verified_badge_user_response import (
+            PublicServerBrowserServiceVerifiedBadgeUserResponse,  # noqa: PLC0415
+        )
 
         id: None | str | Unset
         if isinstance(self.id, Unset):
@@ -143,7 +147,7 @@ class PublicServerBrowserServiceGameServerResponse:
         owner: dict[str, Any] | None | Unset
         if isinstance(self.owner, Unset):
             owner = UNSET
-        elif isinstance(self.owner, VerifiedBadgeUserResponse):
+        elif isinstance(self.owner, PublicServerBrowserServiceVerifiedBadgeUserResponse):
             owner = self.owner.to_dict()
         else:
             owner = self.owner
@@ -185,7 +189,9 @@ class PublicServerBrowserServiceGameServerResponse:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.game_server_player_response import GameServerPlayerResponse  # noqa: PLC0415
-        from ..models.verified_badge_user_response import VerifiedBadgeUserResponse  # noqa: PLC0415
+        from ..models.public_server_browser_service_verified_badge_user_response import (
+            PublicServerBrowserServiceVerifiedBadgeUserResponse,  # noqa: PLC0415
+        )
 
         d = dict(src_dict)
 
@@ -337,7 +343,7 @@ class PublicServerBrowserServiceGameServerResponse:
 
         access_code = _parse_access_code(d.pop("accessCode", UNSET))
 
-        def _parse_owner(data: object) -> None | Unset | VerifiedBadgeUserResponse:
+        def _parse_owner(data: object) -> None | PublicServerBrowserServiceVerifiedBadgeUserResponse | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -345,12 +351,12 @@ class PublicServerBrowserServiceGameServerResponse:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                owner_type_1 = VerifiedBadgeUserResponse.from_dict(data)
+                owner_type_1 = PublicServerBrowserServiceVerifiedBadgeUserResponse.from_dict(data)
 
                 return owner_type_1
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(None | Unset | VerifiedBadgeUserResponse, data)
+            return cast(None | PublicServerBrowserServiceVerifiedBadgeUserResponse | Unset, data)
 
         owner = _parse_owner(d.pop("owner", UNSET))
 

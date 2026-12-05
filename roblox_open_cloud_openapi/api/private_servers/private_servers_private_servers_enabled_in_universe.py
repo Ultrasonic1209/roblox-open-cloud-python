@@ -74,7 +74,8 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[PrivateServersEnabledInUniverseResponse]:
-    """
+    """Checks if the private servers are enabled in the specified universe.
+
     Args:
         universe_id (int):
 
@@ -102,7 +103,8 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> PrivateServersEnabledInUniverseResponse | None:
-    """
+    """Checks if the private servers are enabled in the specified universe.
+
     Args:
         universe_id (int):
 
@@ -125,7 +127,8 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[PrivateServersEnabledInUniverseResponse]:
-    """
+    """Checks if the private servers are enabled in the specified universe.
+
     Args:
         universe_id (int):
 
@@ -151,7 +154,8 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> PrivateServersEnabledInUniverseResponse | None:
-    """
+    """Checks if the private servers are enabled in the specified universe.
+
     Args:
         universe_id (int):
 

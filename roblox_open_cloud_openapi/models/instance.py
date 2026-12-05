@@ -4,7 +4,6 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
-from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
@@ -24,7 +23,7 @@ class Instance:
 
             Format: `universes/{universe_id}/places/{place_id}/instances/{instance_id}` Example:
             universes/123/places/123/instances/0123456789abcdef0123456789abcdef.
-        has_children (bool | Unset): whether the instance has any children instance Example: True.
+        has_children (bool | Unset): whether the instance has any children instance
         engine_instance (RobloxEngineInstance | Unset): Instance is the base class for all classes in the Roblox class
             hierarchy.
     """
@@ -32,7 +31,6 @@ class Instance:
     path: str | Unset = UNSET
     has_children: bool | Unset = UNSET
     engine_instance: RobloxEngineInstance | Unset = UNSET
-    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         path = self.path
@@ -44,7 +42,7 @@ class Instance:
             engine_instance = self.engine_instance.to_dict()
 
         field_dict: dict[str, Any] = {}
-        field_dict.update(self.additional_properties)
+
         field_dict.update({})
         if path is not UNSET:
             field_dict["path"] = path
@@ -77,21 +75,4 @@ class Instance:
             engine_instance=engine_instance,
         )
 
-        instance.additional_properties = d
         return instance
-
-    @property
-    def additional_keys(self) -> list[str]:
-        return list(self.additional_properties.keys())
-
-    def __getitem__(self, key: str) -> Any:
-        return self.additional_properties[key]
-
-    def __setitem__(self, key: str, value: Any) -> None:
-        self.additional_properties[key] = value
-
-    def __delitem__(self, key: str) -> None:
-        del self.additional_properties[key]
-
-    def __contains__(self, key: str) -> bool:
-        return key in self.additional_properties

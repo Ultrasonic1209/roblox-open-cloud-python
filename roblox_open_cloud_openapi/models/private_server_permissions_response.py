@@ -16,12 +16,14 @@ T = TypeVar("T", bound="PrivateServerPermissionsResponse")
 
 @_attrs_define
 class PrivateServerPermissionsResponse:
-    """
+    """Response model for private server permissions.
+
     Attributes:
         clan_allowed (bool | Unset):
         enemy_clan_id (int | None | Unset):
         friends_allowed (bool | Unset):
-        users (list[SkinnyUserResponse] | None | Unset):
+        users (list[SkinnyUserResponse] | None | Unset): Minimal user representation to return in this service.
+            Using a simple shape to avoid pulling large dependencies.
     """
 
     clan_allowed: bool | Unset = UNSET
