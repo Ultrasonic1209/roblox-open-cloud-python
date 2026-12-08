@@ -23,6 +23,7 @@ class RobloxPrivateMessagesApiModelsMessageDetailsResponse:
 
     Attributes:
         id (int | Unset): The message's ID.
+        id_string (str | Unset): The message's ID as a decimal string.
         sender (RobloxPrivateMessagesApiModelsVerifiedSkinnyUserResponse | Unset): A response model representing user
             basic information and the user's verified badge status.
         recipient (RobloxPrivateMessagesApiModelsVerifiedSkinnyUserResponse | Unset): A response model representing user
@@ -37,6 +38,7 @@ class RobloxPrivateMessagesApiModelsMessageDetailsResponse:
     """
 
     id: int | Unset = UNSET
+    id_string: str | Unset = UNSET
     sender: RobloxPrivateMessagesApiModelsVerifiedSkinnyUserResponse | Unset = UNSET
     recipient: RobloxPrivateMessagesApiModelsVerifiedSkinnyUserResponse | Unset = UNSET
     subject: str | Unset = UNSET
@@ -49,6 +51,8 @@ class RobloxPrivateMessagesApiModelsMessageDetailsResponse:
 
     def to_dict(self) -> dict[str, Any]:
         id = self.id
+
+        id_string = self.id_string
 
         sender: dict[str, Any] | Unset = UNSET
         if not isinstance(self.sender, Unset):
@@ -81,6 +85,8 @@ class RobloxPrivateMessagesApiModelsMessageDetailsResponse:
         field_dict.update({})
         if id is not UNSET:
             field_dict["id"] = id
+        if id_string is not UNSET:
+            field_dict["idString"] = id_string
         if sender is not UNSET:
             field_dict["sender"] = sender
         if recipient is not UNSET:
@@ -110,6 +116,8 @@ class RobloxPrivateMessagesApiModelsMessageDetailsResponse:
 
         d = dict(src_dict)
         id = d.pop("id", UNSET)
+
+        id_string = d.pop("idString", UNSET)
 
         _sender = d.pop("sender", UNSET)
         sender: RobloxPrivateMessagesApiModelsVerifiedSkinnyUserResponse | Unset
@@ -151,6 +159,7 @@ class RobloxPrivateMessagesApiModelsMessageDetailsResponse:
 
         roblox_private_messages_api_models_message_details_response = cls(
             id=id,
+            id_string=id_string,
             sender=sender,
             recipient=recipient,
             subject=subject,

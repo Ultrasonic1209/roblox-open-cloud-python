@@ -27,9 +27,7 @@ from ...types import UNSET, Response
 """
 
 
-from ...models.ums_ums_service_models_open_cloud_open_cloud_hash_map_item import (
-    UmsUmsServiceModelsOpenCloudOpenCloudHashMapItem,
-)
+from ...models.memory_store_hash_map_item import MemoryStoreHashMapItem
 from ...types import Unset
 
 
@@ -37,7 +35,7 @@ def _get_kwargs(
     universe: int,
     hash_map: str,
     *,
-    body: UmsUmsServiceModelsOpenCloudOpenCloudHashMapItem | Unset = UNSET,
+    body: MemoryStoreHashMapItem | Unset = UNSET,
     id: str,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
@@ -66,11 +64,9 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> UmsUmsServiceModelsOpenCloudOpenCloudHashMapItem | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MemoryStoreHashMapItem | None:
     if response.status_code == 200:
-        response_200 = UmsUmsServiceModelsOpenCloudOpenCloudHashMapItem.from_dict(response.json())
+        response_200 = MemoryStoreHashMapItem.from_dict(response.json())
 
         return response_200
 
@@ -82,7 +78,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[UmsUmsServiceModelsOpenCloudOpenCloudHashMapItem]:
+) -> Response[MemoryStoreHashMapItem]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -96,26 +92,30 @@ def sync_detailed(
     hash_map: str,
     *,
     client: AuthenticatedClient,
-    body: UmsUmsServiceModelsOpenCloudOpenCloudHashMapItem | Unset = UNSET,
+    body: MemoryStoreHashMapItem | Unset = UNSET,
     id: str,
-) -> Response[UmsUmsServiceModelsOpenCloudOpenCloudHashMapItem]:
+) -> Response[MemoryStoreHashMapItem]:
     """Create Memory Store Hash Map Item
 
-     Creates the specified map item if it doesn't exist.
+     Creates the specified map item if it doesn't exist. Fails if an item with the same ID already
+    exists;
+    use Update with `allowMissing` to create or overwrite.
+
+    See the [Open Cloud hash maps guide](https://create.roblox.com/docs/cloud/guides/memory-stores/hash-
+    map) for examples.
 
     Args:
         universe (int):
         hash_map (str):
         id (str):
-        body (UmsUmsServiceModelsOpenCloudOpenCloudHashMapItem | Unset): Represents a sorted map
-            item name.
+        body (MemoryStoreHashMapItem | Unset): Represents an item within a hash map structure.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[UmsUmsServiceModelsOpenCloudOpenCloudHashMapItem]
+        Response[MemoryStoreHashMapItem]
     """
 
     kwargs = _get_kwargs(
@@ -137,26 +137,30 @@ def sync(
     hash_map: str,
     *,
     client: AuthenticatedClient,
-    body: UmsUmsServiceModelsOpenCloudOpenCloudHashMapItem | Unset = UNSET,
+    body: MemoryStoreHashMapItem | Unset = UNSET,
     id: str,
-) -> UmsUmsServiceModelsOpenCloudOpenCloudHashMapItem | None:
+) -> MemoryStoreHashMapItem | None:
     """Create Memory Store Hash Map Item
 
-     Creates the specified map item if it doesn't exist.
+     Creates the specified map item if it doesn't exist. Fails if an item with the same ID already
+    exists;
+    use Update with `allowMissing` to create or overwrite.
+
+    See the [Open Cloud hash maps guide](https://create.roblox.com/docs/cloud/guides/memory-stores/hash-
+    map) for examples.
 
     Args:
         universe (int):
         hash_map (str):
         id (str):
-        body (UmsUmsServiceModelsOpenCloudOpenCloudHashMapItem | Unset): Represents a sorted map
-            item name.
+        body (MemoryStoreHashMapItem | Unset): Represents an item within a hash map structure.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        UmsUmsServiceModelsOpenCloudOpenCloudHashMapItem
+        MemoryStoreHashMapItem
     """
 
     return sync_detailed(
@@ -173,26 +177,30 @@ async def asyncio_detailed(
     hash_map: str,
     *,
     client: AuthenticatedClient,
-    body: UmsUmsServiceModelsOpenCloudOpenCloudHashMapItem | Unset = UNSET,
+    body: MemoryStoreHashMapItem | Unset = UNSET,
     id: str,
-) -> Response[UmsUmsServiceModelsOpenCloudOpenCloudHashMapItem]:
+) -> Response[MemoryStoreHashMapItem]:
     """Create Memory Store Hash Map Item
 
-     Creates the specified map item if it doesn't exist.
+     Creates the specified map item if it doesn't exist. Fails if an item with the same ID already
+    exists;
+    use Update with `allowMissing` to create or overwrite.
+
+    See the [Open Cloud hash maps guide](https://create.roblox.com/docs/cloud/guides/memory-stores/hash-
+    map) for examples.
 
     Args:
         universe (int):
         hash_map (str):
         id (str):
-        body (UmsUmsServiceModelsOpenCloudOpenCloudHashMapItem | Unset): Represents a sorted map
-            item name.
+        body (MemoryStoreHashMapItem | Unset): Represents an item within a hash map structure.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[UmsUmsServiceModelsOpenCloudOpenCloudHashMapItem]
+        Response[MemoryStoreHashMapItem]
     """
 
     kwargs = _get_kwargs(
@@ -212,26 +220,30 @@ async def asyncio(
     hash_map: str,
     *,
     client: AuthenticatedClient,
-    body: UmsUmsServiceModelsOpenCloudOpenCloudHashMapItem | Unset = UNSET,
+    body: MemoryStoreHashMapItem | Unset = UNSET,
     id: str,
-) -> UmsUmsServiceModelsOpenCloudOpenCloudHashMapItem | None:
+) -> MemoryStoreHashMapItem | None:
     """Create Memory Store Hash Map Item
 
-     Creates the specified map item if it doesn't exist.
+     Creates the specified map item if it doesn't exist. Fails if an item with the same ID already
+    exists;
+    use Update with `allowMissing` to create or overwrite.
+
+    See the [Open Cloud hash maps guide](https://create.roblox.com/docs/cloud/guides/memory-stores/hash-
+    map) for examples.
 
     Args:
         universe (int):
         hash_map (str):
         id (str):
-        body (UmsUmsServiceModelsOpenCloudOpenCloudHashMapItem | Unset): Represents a sorted map
-            item name.
+        body (MemoryStoreHashMapItem | Unset): Represents an item within a hash map structure.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        UmsUmsServiceModelsOpenCloudOpenCloudHashMapItem
+        MemoryStoreHashMapItem
     """
 
     return (

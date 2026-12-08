@@ -27,12 +27,8 @@ from ...types import UNSET, Response
 """
 
 
-from ...models.ums_ums_service_models_open_cloud_open_cloud_batch_get_hash_map_items_request import (
-    UmsUmsServiceModelsOpenCloudOpenCloudBatchGetHashMapItemsRequest,
-)
-from ...models.ums_ums_service_models_open_cloud_open_cloud_batch_get_hash_map_items_response import (
-    UmsUmsServiceModelsOpenCloudOpenCloudBatchGetHashMapItemsResponse,
-)
+from ...models.batch_get_memory_store_hash_map_items_request import BatchGetMemoryStoreHashMapItemsRequest
+from ...models.batch_get_memory_store_hash_map_items_response import BatchGetMemoryStoreHashMapItemsResponse
 from ...types import Unset
 
 
@@ -40,7 +36,7 @@ def _get_kwargs(
     universe: int,
     hash_map: str,
     *,
-    body: UmsUmsServiceModelsOpenCloudOpenCloudBatchGetHashMapItemsRequest | Unset = UNSET,
+    body: BatchGetMemoryStoreHashMapItemsRequest | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -63,9 +59,9 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> UmsUmsServiceModelsOpenCloudOpenCloudBatchGetHashMapItemsResponse | None:
+) -> BatchGetMemoryStoreHashMapItemsResponse | None:
     if response.status_code == 200:
-        response_200 = UmsUmsServiceModelsOpenCloudOpenCloudBatchGetHashMapItemsResponse.from_dict(response.json())
+        response_200 = BatchGetMemoryStoreHashMapItemsResponse.from_dict(response.json())
 
         return response_200
 
@@ -77,7 +73,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[UmsUmsServiceModelsOpenCloudOpenCloudBatchGetHashMapItemsResponse]:
+) -> Response[BatchGetMemoryStoreHashMapItemsResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -91,24 +87,30 @@ def sync_detailed(
     hash_map: str,
     *,
     client: AuthenticatedClient,
-    body: UmsUmsServiceModelsOpenCloudOpenCloudBatchGetHashMapItemsRequest | Unset = UNSET,
-) -> Response[UmsUmsServiceModelsOpenCloudOpenCloudBatchGetHashMapItemsResponse]:
+    body: BatchGetMemoryStoreHashMapItemsRequest | Unset = UNSET,
+) -> Response[BatchGetMemoryStoreHashMapItemsResponse]:
     """Batch Get Memory Store Hash Map Items
 
-     Retrieves the items for the provided keys. Keys that are not found are omitted from the response.
+     Retrieves the items for 1-200 keys. Keys that are not found or have expired are omitted from the
+    response.
+
+    Costs one request unit per requested key, including keys that aren't found and duplicate keys.
+
+    See the [Open Cloud hash maps guide](https://create.roblox.com/docs/cloud/guides/memory-stores/hash-
+    map#read-an-entire-hash-map) for an example that reads every item.
 
     Args:
         universe (int):
         hash_map (str):
-        body (UmsUmsServiceModelsOpenCloudOpenCloudBatchGetHashMapItemsRequest | Unset): Request
-            to retrieve multiple hash map items by key.
+        body (BatchGetMemoryStoreHashMapItemsRequest | Unset): Request to retrieve multiple hash
+            map items by key.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[UmsUmsServiceModelsOpenCloudOpenCloudBatchGetHashMapItemsResponse]
+        Response[BatchGetMemoryStoreHashMapItemsResponse]
     """
 
     kwargs = _get_kwargs(
@@ -129,24 +131,30 @@ def sync(
     hash_map: str,
     *,
     client: AuthenticatedClient,
-    body: UmsUmsServiceModelsOpenCloudOpenCloudBatchGetHashMapItemsRequest | Unset = UNSET,
-) -> UmsUmsServiceModelsOpenCloudOpenCloudBatchGetHashMapItemsResponse | None:
+    body: BatchGetMemoryStoreHashMapItemsRequest | Unset = UNSET,
+) -> BatchGetMemoryStoreHashMapItemsResponse | None:
     """Batch Get Memory Store Hash Map Items
 
-     Retrieves the items for the provided keys. Keys that are not found are omitted from the response.
+     Retrieves the items for 1-200 keys. Keys that are not found or have expired are omitted from the
+    response.
+
+    Costs one request unit per requested key, including keys that aren't found and duplicate keys.
+
+    See the [Open Cloud hash maps guide](https://create.roblox.com/docs/cloud/guides/memory-stores/hash-
+    map#read-an-entire-hash-map) for an example that reads every item.
 
     Args:
         universe (int):
         hash_map (str):
-        body (UmsUmsServiceModelsOpenCloudOpenCloudBatchGetHashMapItemsRequest | Unset): Request
-            to retrieve multiple hash map items by key.
+        body (BatchGetMemoryStoreHashMapItemsRequest | Unset): Request to retrieve multiple hash
+            map items by key.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        UmsUmsServiceModelsOpenCloudOpenCloudBatchGetHashMapItemsResponse
+        BatchGetMemoryStoreHashMapItemsResponse
     """
 
     return sync_detailed(
@@ -162,24 +170,30 @@ async def asyncio_detailed(
     hash_map: str,
     *,
     client: AuthenticatedClient,
-    body: UmsUmsServiceModelsOpenCloudOpenCloudBatchGetHashMapItemsRequest | Unset = UNSET,
-) -> Response[UmsUmsServiceModelsOpenCloudOpenCloudBatchGetHashMapItemsResponse]:
+    body: BatchGetMemoryStoreHashMapItemsRequest | Unset = UNSET,
+) -> Response[BatchGetMemoryStoreHashMapItemsResponse]:
     """Batch Get Memory Store Hash Map Items
 
-     Retrieves the items for the provided keys. Keys that are not found are omitted from the response.
+     Retrieves the items for 1-200 keys. Keys that are not found or have expired are omitted from the
+    response.
+
+    Costs one request unit per requested key, including keys that aren't found and duplicate keys.
+
+    See the [Open Cloud hash maps guide](https://create.roblox.com/docs/cloud/guides/memory-stores/hash-
+    map#read-an-entire-hash-map) for an example that reads every item.
 
     Args:
         universe (int):
         hash_map (str):
-        body (UmsUmsServiceModelsOpenCloudOpenCloudBatchGetHashMapItemsRequest | Unset): Request
-            to retrieve multiple hash map items by key.
+        body (BatchGetMemoryStoreHashMapItemsRequest | Unset): Request to retrieve multiple hash
+            map items by key.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[UmsUmsServiceModelsOpenCloudOpenCloudBatchGetHashMapItemsResponse]
+        Response[BatchGetMemoryStoreHashMapItemsResponse]
     """
 
     kwargs = _get_kwargs(
@@ -198,24 +212,30 @@ async def asyncio(
     hash_map: str,
     *,
     client: AuthenticatedClient,
-    body: UmsUmsServiceModelsOpenCloudOpenCloudBatchGetHashMapItemsRequest | Unset = UNSET,
-) -> UmsUmsServiceModelsOpenCloudOpenCloudBatchGetHashMapItemsResponse | None:
+    body: BatchGetMemoryStoreHashMapItemsRequest | Unset = UNSET,
+) -> BatchGetMemoryStoreHashMapItemsResponse | None:
     """Batch Get Memory Store Hash Map Items
 
-     Retrieves the items for the provided keys. Keys that are not found are omitted from the response.
+     Retrieves the items for 1-200 keys. Keys that are not found or have expired are omitted from the
+    response.
+
+    Costs one request unit per requested key, including keys that aren't found and duplicate keys.
+
+    See the [Open Cloud hash maps guide](https://create.roblox.com/docs/cloud/guides/memory-stores/hash-
+    map#read-an-entire-hash-map) for an example that reads every item.
 
     Args:
         universe (int):
         hash_map (str):
-        body (UmsUmsServiceModelsOpenCloudOpenCloudBatchGetHashMapItemsRequest | Unset): Request
-            to retrieve multiple hash map items by key.
+        body (BatchGetMemoryStoreHashMapItemsRequest | Unset): Request to retrieve multiple hash
+            map items by key.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        UmsUmsServiceModelsOpenCloudOpenCloudBatchGetHashMapItemsResponse
+        BatchGetMemoryStoreHashMapItemsResponse
     """
 
     return (

@@ -30,7 +30,6 @@ class RobloxItemConfigurationApiModelsRequestUpdateCollectibleItemRequest:
     Attributes:
         sale_location_configuration (RobloxItemConfigurationApiModelsRequestCollectiblesSaleLocationConfigurationModel |
             Unset): Model for Sale Location of Collectible Items.
-        is_rental_opt_in (bool | Unset): Whether the item is opted into rental.
         sale_status (RobloxItemConfigurationApiModelsRequestUpdateCollectibleItemRequestSaleStatus | Unset): The new
             sale status for the associated CollectibleItem.
             OnSale and OffSale are the only valid values. ['OnSale' = 0, 'OffSale' = 1, 'Free' = 2]
@@ -49,7 +48,6 @@ class RobloxItemConfigurationApiModelsRequestUpdateCollectibleItemRequest:
     sale_location_configuration: (
         RobloxItemConfigurationApiModelsRequestCollectiblesSaleLocationConfigurationModel | Unset
     ) = UNSET
-    is_rental_opt_in: bool | Unset = UNSET
     sale_status: RobloxItemConfigurationApiModelsRequestUpdateCollectibleItemRequestSaleStatus | Unset = UNSET
     quantity_limit_per_user: int | Unset = UNSET
     resale_restriction: RobloxItemConfigurationApiModelsRequestUpdateCollectibleItemRequestResaleRestriction | Unset = (
@@ -66,8 +64,6 @@ class RobloxItemConfigurationApiModelsRequestUpdateCollectibleItemRequest:
         sale_location_configuration: dict[str, Any] | Unset = UNSET
         if not isinstance(self.sale_location_configuration, Unset):
             sale_location_configuration = self.sale_location_configuration.to_dict()
-
-        is_rental_opt_in = self.is_rental_opt_in
 
         sale_status: int | Unset = UNSET
         if not isinstance(self.sale_status, Unset):
@@ -100,8 +96,6 @@ class RobloxItemConfigurationApiModelsRequestUpdateCollectibleItemRequest:
         field_dict.update({})
         if sale_location_configuration is not UNSET:
             field_dict["saleLocationConfiguration"] = sale_location_configuration
-        if is_rental_opt_in is not UNSET:
-            field_dict["isRentalOptIn"] = is_rental_opt_in
         if sale_status is not UNSET:
             field_dict["saleStatus"] = sale_status
         if quantity_limit_per_user is not UNSET:
@@ -142,8 +136,6 @@ class RobloxItemConfigurationApiModelsRequestUpdateCollectibleItemRequest:
                     _sale_location_configuration
                 )
             )
-
-        is_rental_opt_in = d.pop("isRentalOptIn", UNSET)
 
         _sale_status = d.pop("saleStatus", UNSET)
         sale_status: RobloxItemConfigurationApiModelsRequestUpdateCollectibleItemRequestSaleStatus | Unset
@@ -187,7 +179,6 @@ class RobloxItemConfigurationApiModelsRequestUpdateCollectibleItemRequest:
 
         roblox_item_configuration_api_models_request_update_collectible_item_request = cls(
             sale_location_configuration=sale_location_configuration,
-            is_rental_opt_in=is_rental_opt_in,
             sale_status=sale_status,
             quantity_limit_per_user=quantity_limit_per_user,
             resale_restriction=resale_restriction,

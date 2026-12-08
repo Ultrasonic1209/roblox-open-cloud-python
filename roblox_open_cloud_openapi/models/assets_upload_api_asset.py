@@ -38,8 +38,8 @@ class AssetsUploadApiAsset:
         creation_context (CreationContext | Unset): The context of creation that is not part of the asset content, such
             as metadata and creator information. Required for [Create Asset](#Assets_CreateAsset).
         moderation_result (ModerationResult | Unset): The moderation result of the asset.
-        published (bool | Unset): Whether to publish the asset version created by the request. To check whether the
-            current revision is published, see `isPublished`.
+        published (bool | None | Unset): Whether to publish the asset version created by the request. To check whether
+            the current revision is published, see `isPublished`.
         icon (None | str | Unset): The resource path for the icon. The icon must be an image set to [Open
             Use](https://create.roblox.com/docs/projects/assets/privacy). To create an Open Use image, set
             `creationContext.assetPrivacy` to `OpenUse` in [Create Asset](#Assets_CreateAsset).
@@ -111,7 +111,7 @@ class AssetsUploadApiAsset:
     asset_type: AssetsUploadApiAssetType | Unset = UNSET
     creation_context: CreationContext | Unset = UNSET
     moderation_result: ModerationResult | Unset = UNSET
-    published: bool | Unset = UNSET
+    published: bool | None | Unset = UNSET
     icon: None | str | Unset = UNSET
     previews: list[Preview] | None | Unset = UNSET
     state: State | Unset = UNSET
@@ -174,7 +174,11 @@ class AssetsUploadApiAsset:
         if not isinstance(self.moderation_result, Unset):
             moderation_result = self.moderation_result.to_dict()
 
-        published = self.published
+        published: bool | None | Unset
+        if isinstance(self.published, Unset):
+            published = UNSET
+        else:
+            published = self.published
 
         icon: None | str | Unset
         if isinstance(self.icon, Unset):
@@ -379,7 +383,14 @@ class AssetsUploadApiAsset:
         else:
             moderation_result = ModerationResult.from_dict(_moderation_result)
 
-        published = d.pop("published", UNSET)
+        def _parse_published(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        published = _parse_published(d.pop("published", UNSET))
 
         def _parse_icon(data: object) -> None | str | Unset:
             if data is None:

@@ -75,6 +75,9 @@ def sync_detailed(
 
      Deletes the specified item from the map.
 
+    See the [Open Cloud hash maps guide](https://create.roblox.com/docs/cloud/guides/memory-stores/hash-
+    map) for examples.
+
     Args:
         universe (int):
         hash_map (str):
@@ -111,6 +114,9 @@ async def asyncio_detailed(
     """Delete Memory Store Hash Map Item
 
      Deletes the specified item from the map.
+
+    See the [Open Cloud hash maps guide](https://create.roblox.com/docs/cloud/guides/memory-stores/hash-
+    map) for examples.
 
     Args:
         universe (int):

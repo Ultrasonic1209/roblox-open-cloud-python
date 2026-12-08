@@ -46,7 +46,6 @@ if TYPE_CHECKING:
     from ..models.roblox_item_configuration_api_models_marketplace_item_taxonomy_details import (
         RobloxItemConfigurationApiModelsMarketplaceItemTaxonomyDetails,
     )
-    from ..models.roblox_item_configuration_api_rental_option import RobloxItemConfigurationApiRentalOption
 
 
 T = TypeVar("T", bound="RobloxItemConfigurationApiMarketplaceItem")
@@ -88,9 +87,6 @@ class RobloxItemConfigurationApiMarketplaceItem:
             'Delisted' = 4, 'RealWorldCommerce' = 5, 'AiGenerated' = 6]
         dynamic_price_configuration
             (RobloxAvatarMarketplacePublishingAvatarMarketplacePublishingGatewayV1Beta1DynamicPriceConfiguration | Unset):
-        is_rental_opt_in (bool | Unset): Whether the item is opted into rental.
-        rental_options (list[RobloxItemConfigurationApiRentalOption] | Unset): All rental options for the collectible
-            item. Empty if the item is not opted in for rental.
         taxonomy_details (RobloxItemConfigurationApiModelsMarketplaceItemTaxonomyDetails | Unset): The taxonomy-related
             details of an item.
         is_hd (bool | Unset): Whether the item is HD.
@@ -125,8 +121,6 @@ class RobloxItemConfigurationApiMarketplaceItem:
     dynamic_price_configuration: (
         RobloxAvatarMarketplacePublishingAvatarMarketplacePublishingGatewayV1Beta1DynamicPriceConfiguration | Unset
     ) = UNSET
-    is_rental_opt_in: bool | Unset = UNSET
-    rental_options: list[RobloxItemConfigurationApiRentalOption] | Unset = UNSET
     taxonomy_details: RobloxItemConfigurationApiModelsMarketplaceItemTaxonomyDetails | Unset = UNSET
     is_hd: bool | Unset = UNSET
     discoverability_details: RobloxItemConfigurationApiModelsMarketplaceItemDiscoverabilityDetails | Unset = UNSET
@@ -188,15 +182,6 @@ class RobloxItemConfigurationApiMarketplaceItem:
         if not isinstance(self.dynamic_price_configuration, Unset):
             dynamic_price_configuration = self.dynamic_price_configuration.to_dict()
 
-        is_rental_opt_in = self.is_rental_opt_in
-
-        rental_options: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.rental_options, Unset):
-            rental_options = []
-            for rental_options_item_data in self.rental_options:
-                rental_options_item = rental_options_item_data.to_dict()
-                rental_options.append(rental_options_item)
-
         taxonomy_details: dict[str, Any] | Unset = UNSET
         if not isinstance(self.taxonomy_details, Unset):
             taxonomy_details = self.taxonomy_details.to_dict()
@@ -254,10 +239,6 @@ class RobloxItemConfigurationApiMarketplaceItem:
             field_dict["cannotBePublishedReason"] = cannot_be_published_reason
         if dynamic_price_configuration is not UNSET:
             field_dict["dynamicPriceConfiguration"] = dynamic_price_configuration
-        if is_rental_opt_in is not UNSET:
-            field_dict["isRentalOptIn"] = is_rental_opt_in
-        if rental_options is not UNSET:
-            field_dict["rentalOptions"] = rental_options
         if taxonomy_details is not UNSET:
             field_dict["taxonomyDetails"] = taxonomy_details
         if is_hd is not UNSET:
@@ -302,7 +283,6 @@ class RobloxItemConfigurationApiMarketplaceItem:
         from ..models.roblox_item_configuration_api_models_marketplace_item_taxonomy_details import (
             RobloxItemConfigurationApiModelsMarketplaceItemTaxonomyDetails,  # noqa: PLC0415
         )
-        from ..models.roblox_item_configuration_api_rental_option import RobloxItemConfigurationApiRentalOption  # noqa: PLC0415
 
         d = dict(src_dict)
         id = d.pop("id", UNSET)
@@ -401,17 +381,6 @@ class RobloxItemConfigurationApiMarketplaceItem:
                 _dynamic_price_configuration
             )
 
-        is_rental_opt_in = d.pop("isRentalOptIn", UNSET)
-
-        _rental_options = d.pop("rentalOptions", UNSET)
-        rental_options: list[RobloxItemConfigurationApiRentalOption] | Unset = UNSET
-        if _rental_options is not UNSET:
-            rental_options = []
-            for rental_options_item_data in _rental_options:
-                rental_options_item = RobloxItemConfigurationApiRentalOption.from_dict(rental_options_item_data)
-
-                rental_options.append(rental_options_item)
-
         _taxonomy_details = d.pop("taxonomyDetails", UNSET)
         taxonomy_details: RobloxItemConfigurationApiModelsMarketplaceItemTaxonomyDetails | Unset
         if isinstance(_taxonomy_details, Unset):
@@ -469,8 +438,6 @@ class RobloxItemConfigurationApiMarketplaceItem:
             scheduled_release=scheduled_release,
             cannot_be_published_reason=cannot_be_published_reason,
             dynamic_price_configuration=dynamic_price_configuration,
-            is_rental_opt_in=is_rental_opt_in,
-            rental_options=rental_options,
             taxonomy_details=taxonomy_details,
             is_hd=is_hd,
             discoverability_details=discoverability_details,

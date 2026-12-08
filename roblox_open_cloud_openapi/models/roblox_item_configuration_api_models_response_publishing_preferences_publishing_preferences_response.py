@@ -38,7 +38,6 @@ class RobloxItemConfigurationApiModelsResponsePublishingPreferencesPublishingPre
         price_offset (int | Unset):
         is_free (bool | Unset):
         enable_regional_pricing (bool | Unset):
-        is_rental_opt_in (bool | Unset):
         auto_publish_enabled (bool | Unset):
         created (datetime.datetime | Unset):
         updated (datetime.datetime | Unset):
@@ -59,7 +58,6 @@ class RobloxItemConfigurationApiModelsResponsePublishingPreferencesPublishingPre
     price_offset: int | Unset = UNSET
     is_free: bool | Unset = UNSET
     enable_regional_pricing: bool | Unset = UNSET
-    is_rental_opt_in: bool | Unset = UNSET
     auto_publish_enabled: bool | Unset = UNSET
     created: datetime.datetime | Unset = UNSET
     updated: datetime.datetime | Unset = UNSET
@@ -90,8 +88,6 @@ class RobloxItemConfigurationApiModelsResponsePublishingPreferencesPublishingPre
         is_free = self.is_free
 
         enable_regional_pricing = self.enable_regional_pricing
-
-        is_rental_opt_in = self.is_rental_opt_in
 
         auto_publish_enabled = self.auto_publish_enabled
 
@@ -126,8 +122,6 @@ class RobloxItemConfigurationApiModelsResponsePublishingPreferencesPublishingPre
             field_dict["isFree"] = is_free
         if enable_regional_pricing is not UNSET:
             field_dict["enableRegionalPricing"] = enable_regional_pricing
-        if is_rental_opt_in is not UNSET:
-            field_dict["isRentalOptIn"] = is_rental_opt_in
         if auto_publish_enabled is not UNSET:
             field_dict["autoPublishEnabled"] = auto_publish_enabled
         if created is not UNSET:
@@ -180,8 +174,6 @@ class RobloxItemConfigurationApiModelsResponsePublishingPreferencesPublishingPre
 
         enable_regional_pricing = d.pop("enableRegionalPricing", UNSET)
 
-        is_rental_opt_in = d.pop("isRentalOptIn", UNSET)
-
         auto_publish_enabled = d.pop("autoPublishEnabled", UNSET)
 
         _created = d.pop("created", UNSET)
@@ -209,7 +201,6 @@ class RobloxItemConfigurationApiModelsResponsePublishingPreferencesPublishingPre
             price_offset=price_offset,
             is_free=is_free,
             enable_regional_pricing=enable_regional_pricing,
-            is_rental_opt_in=is_rental_opt_in,
             auto_publish_enabled=auto_publish_enabled,
             created=created,
             updated=updated,

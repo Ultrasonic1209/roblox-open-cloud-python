@@ -27,9 +27,7 @@ from ...types import UNSET, Response
 """
 
 
-from ...models.ums_ums_service_models_open_cloud_open_cloud_list_keys_hash_map_items_response import (
-    UmsUmsServiceModelsOpenCloudOpenCloudListKeysHashMapItemsResponse,
-)
+from ...models.list_memory_store_hash_map_items_response import ListMemoryStoreHashMapItemsResponse
 from ...types import Unset
 
 
@@ -63,9 +61,9 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> UmsUmsServiceModelsOpenCloudOpenCloudListKeysHashMapItemsResponse | None:
+) -> ListMemoryStoreHashMapItemsResponse | None:
     if response.status_code == 200:
-        response_200 = UmsUmsServiceModelsOpenCloudOpenCloudListKeysHashMapItemsResponse.from_dict(response.json())
+        response_200 = ListMemoryStoreHashMapItemsResponse.from_dict(response.json())
 
         return response_200
 
@@ -77,7 +75,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[UmsUmsServiceModelsOpenCloudOpenCloudListKeysHashMapItemsResponse]:
+) -> Response[ListMemoryStoreHashMapItemsResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -93,11 +91,20 @@ def sync_detailed(
     client: AuthenticatedClient,
     max_page_size: int | Unset = 1,
     page_token: str | Unset = UNSET,
-) -> Response[UmsUmsServiceModelsOpenCloudOpenCloudListKeysHashMapItemsResponse]:
+) -> Response[ListMemoryStoreHashMapItemsResponse]:
     """List Keys
 
-     Lists the keys in the map with pagination. Values are not returned; use the batch get endpoint to
-    fetch values for the returned keys.
+     Lists the keys in the map with pagination. Each returned item has only `path` and `id`; use
+    Batch Get Memory Store Hash Map Items to fetch values.
+
+    A page can be empty while `nextPageToken` is still set, so keep paging until `nextPageToken` is
+    omitted. Listing isn't a point-in-time snapshot and can return the same key more than once, so
+    de-duplicate keys on the client.
+
+    Each page scans up to 5 partitions of the map and costs one request unit per partition scanned.
+
+    See the [Open Cloud hash maps guide](https://create.roblox.com/docs/cloud/guides/memory-stores/hash-
+    map#read-an-entire-hash-map) for an example that reads every item.
 
     Args:
         universe (int):
@@ -110,7 +117,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[UmsUmsServiceModelsOpenCloudOpenCloudListKeysHashMapItemsResponse]
+        Response[ListMemoryStoreHashMapItemsResponse]
     """
 
     kwargs = _get_kwargs(
@@ -134,11 +141,20 @@ def sync(
     client: AuthenticatedClient,
     max_page_size: int | Unset = 1,
     page_token: str | Unset = UNSET,
-) -> UmsUmsServiceModelsOpenCloudOpenCloudListKeysHashMapItemsResponse | None:
+) -> ListMemoryStoreHashMapItemsResponse | None:
     """List Keys
 
-     Lists the keys in the map with pagination. Values are not returned; use the batch get endpoint to
-    fetch values for the returned keys.
+     Lists the keys in the map with pagination. Each returned item has only `path` and `id`; use
+    Batch Get Memory Store Hash Map Items to fetch values.
+
+    A page can be empty while `nextPageToken` is still set, so keep paging until `nextPageToken` is
+    omitted. Listing isn't a point-in-time snapshot and can return the same key more than once, so
+    de-duplicate keys on the client.
+
+    Each page scans up to 5 partitions of the map and costs one request unit per partition scanned.
+
+    See the [Open Cloud hash maps guide](https://create.roblox.com/docs/cloud/guides/memory-stores/hash-
+    map#read-an-entire-hash-map) for an example that reads every item.
 
     Args:
         universe (int):
@@ -151,7 +167,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        UmsUmsServiceModelsOpenCloudOpenCloudListKeysHashMapItemsResponse
+        ListMemoryStoreHashMapItemsResponse
     """
 
     return sync_detailed(
@@ -170,11 +186,20 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     max_page_size: int | Unset = 1,
     page_token: str | Unset = UNSET,
-) -> Response[UmsUmsServiceModelsOpenCloudOpenCloudListKeysHashMapItemsResponse]:
+) -> Response[ListMemoryStoreHashMapItemsResponse]:
     """List Keys
 
-     Lists the keys in the map with pagination. Values are not returned; use the batch get endpoint to
-    fetch values for the returned keys.
+     Lists the keys in the map with pagination. Each returned item has only `path` and `id`; use
+    Batch Get Memory Store Hash Map Items to fetch values.
+
+    A page can be empty while `nextPageToken` is still set, so keep paging until `nextPageToken` is
+    omitted. Listing isn't a point-in-time snapshot and can return the same key more than once, so
+    de-duplicate keys on the client.
+
+    Each page scans up to 5 partitions of the map and costs one request unit per partition scanned.
+
+    See the [Open Cloud hash maps guide](https://create.roblox.com/docs/cloud/guides/memory-stores/hash-
+    map#read-an-entire-hash-map) for an example that reads every item.
 
     Args:
         universe (int):
@@ -187,7 +212,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[UmsUmsServiceModelsOpenCloudOpenCloudListKeysHashMapItemsResponse]
+        Response[ListMemoryStoreHashMapItemsResponse]
     """
 
     kwargs = _get_kwargs(
@@ -209,11 +234,20 @@ async def asyncio(
     client: AuthenticatedClient,
     max_page_size: int | Unset = 1,
     page_token: str | Unset = UNSET,
-) -> UmsUmsServiceModelsOpenCloudOpenCloudListKeysHashMapItemsResponse | None:
+) -> ListMemoryStoreHashMapItemsResponse | None:
     """List Keys
 
-     Lists the keys in the map with pagination. Values are not returned; use the batch get endpoint to
-    fetch values for the returned keys.
+     Lists the keys in the map with pagination. Each returned item has only `path` and `id`; use
+    Batch Get Memory Store Hash Map Items to fetch values.
+
+    A page can be empty while `nextPageToken` is still set, so keep paging until `nextPageToken` is
+    omitted. Listing isn't a point-in-time snapshot and can return the same key more than once, so
+    de-duplicate keys on the client.
+
+    Each page scans up to 5 partitions of the map and costs one request unit per partition scanned.
+
+    See the [Open Cloud hash maps guide](https://create.roblox.com/docs/cloud/guides/memory-stores/hash-
+    map#read-an-entire-hash-map) for an example that reads every item.
 
     Args:
         universe (int):
@@ -226,7 +260,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        UmsUmsServiceModelsOpenCloudOpenCloudListKeysHashMapItemsResponse
+        ListMemoryStoreHashMapItemsResponse
     """
 
     return (

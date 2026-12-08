@@ -31,7 +31,6 @@ class RobloxItemConfigurationApiModelsRequestPublishCollectibleItemRequest:
     """Request model to publish a new CollectibleItem.
 
     Attributes:
-        is_rental_opt_in (bool | Unset): Whether the item is opted into rental.
         idempotency_token (str | Unset): Idempotency token for publishing purposes.
         target_id (int | Unset): Target item's Id.
         target_type (RobloxItemConfigurationApiModelsRequestPublishCollectibleItemRequestTargetType | Unset): Target
@@ -63,7 +62,6 @@ class RobloxItemConfigurationApiModelsRequestPublishCollectibleItemRequest:
             If unset, publishing behavior is unchanged. Not persisted on the collectible.
     """
 
-    is_rental_opt_in: bool | Unset = UNSET
     idempotency_token: str | Unset = UNSET
     target_id: int | Unset = UNSET
     target_type: RobloxItemConfigurationApiModelsRequestPublishCollectibleItemRequestTargetType | Unset = UNSET
@@ -91,8 +89,6 @@ class RobloxItemConfigurationApiModelsRequestPublishCollectibleItemRequest:
     agreement_id: str | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
-        is_rental_opt_in = self.is_rental_opt_in
-
         idempotency_token = self.idempotency_token
 
         target_id = self.target_id
@@ -150,8 +146,6 @@ class RobloxItemConfigurationApiModelsRequestPublishCollectibleItemRequest:
         field_dict: dict[str, Any] = {}
 
         field_dict.update({})
-        if is_rental_opt_in is not UNSET:
-            field_dict["isRentalOptIn"] = is_rental_opt_in
         if idempotency_token is not UNSET:
             field_dict["idempotencyToken"] = idempotency_token
         if target_id is not UNSET:
@@ -204,8 +198,6 @@ class RobloxItemConfigurationApiModelsRequestPublishCollectibleItemRequest:
         )
 
         d = dict(src_dict)
-        is_rental_opt_in = d.pop("isRentalOptIn", UNSET)
-
         idempotency_token = d.pop("idempotencyToken", UNSET)
 
         target_id = d.pop("targetId", UNSET)
@@ -291,7 +283,6 @@ class RobloxItemConfigurationApiModelsRequestPublishCollectibleItemRequest:
         agreement_id = d.pop("agreementId", UNSET)
 
         roblox_item_configuration_api_models_request_publish_collectible_item_request = cls(
-            is_rental_opt_in=is_rental_opt_in,
             idempotency_token=idempotency_token,
             target_id=target_id,
             target_type=target_type,

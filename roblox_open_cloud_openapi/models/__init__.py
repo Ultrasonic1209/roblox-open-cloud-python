@@ -1,5 +1,6 @@
 """Contains all the data models used in inputs/outputs"""
 
+from .abuse_report_evidence import AbuseReportEvidence
 from .accept_group_join_request_request import AcceptGroupJoinRequestRequest
 from .access_status import AccessStatus
 from .account import Account
@@ -11,7 +12,9 @@ from .ad_credit_conversion_tier_breakdown_tier import AdCreditConversionTierBrea
 from .ad_format import AdFormat
 from .address import Address
 from .ads_management_api_creator import AdsManagementApiCreator
+from .ads_performance_evidence import AdsPerformanceEvidence
 from .advertisable_universe import AdvertisableUniverse
+from .age_guidelines_insight import AgeGuidelinesInsight
 from .agent_response import AgentResponse
 from .agent_type import AgentType
 from .alert_storage_alert_condition import AlertStorageAlertCondition
@@ -114,13 +117,19 @@ from .attribute_aggregation_function import AttributeAggregationFunction
 from .audience_estimate_request import AudienceEstimateRequest
 from .audience_estimate_response import AudienceEstimateResponse
 from .audio_search_filters_type_0 import AudioSearchFiltersType0
+from .batch_get_memory_store_hash_map_items_request import BatchGetMemoryStoreHashMapItemsRequest
+from .batch_get_memory_store_hash_map_items_response import BatchGetMemoryStoreHashMapItemsResponse
 from .batch_get_status_request import BatchGetStatusRequest
 from .batch_get_status_response import BatchGetStatusResponse
 from .batch_grant_permissions_request import BatchGrantPermissionsRequest
 from .batch_grant_permissions_response import BatchGrantPermissionsResponse
+from .benchmark_data import BenchmarkData
+from .benchmark_evidence import BenchmarkEvidence
 from .benchmark_objective import BenchmarkObjective
 from .benchmark_query import BenchmarkQuery
 from .benchmark_type import BenchmarkType
+from .benchmark_type_data import BenchmarkTypeData
+from .benchmark_type_data_percentile_map import BenchmarkTypeDataPercentileMap
 from .bill_details_response import BillDetailsResponse
 from .bill_status import BillStatus
 from .bill_summary import BillSummary
@@ -139,6 +148,7 @@ from .billing_account_supported_payment_types_item import BillingAccountSupporte
 from .billing_account_type import BillingAccountType
 from .billing_activities_response import BillingActivitiesResponse
 from .breakdown_filter import BreakdownFilter
+from .breakdown_function import BreakdownFunction
 from .breakdown_value import BreakdownValue
 from .budget import Budget
 from .budget_constraint import BudgetConstraint
@@ -178,6 +188,8 @@ from .channel_content_preference import ChannelContentPreference
 from .channel_id import ChannelId
 from .channel_preference_request import ChannelPreferenceRequest
 from .channel_preference_response import ChannelPreferenceResponse
+from .chart import Chart
+from .chart_context import ChartContext
 from .chart_overlays import ChartOverlays
 from .chart_tile import ChartTile
 from .chart_tile_metric import ChartTileMetric
@@ -372,6 +384,8 @@ from .datastores_list_datastores_async_response_200 import DatastoresListDatasto
 from .decimal_type_0 import DecimalType0
 from .decline_group_join_request_request import DeclineGroupJoinRequestRequest
 from .deep_copied_asset import DeepCopiedAsset
+from .default_icon_insight import DefaultIconInsight
+from .default_thumbnail_insight import DefaultThumbnailInsight
 from .delete_custom_matchmaking_signal_response import DeleteCustomMatchmakingSignalResponse
 from .delete_dashboard_response import DeleteDashboardResponse
 from .delete_draft_request import DeleteDraftRequest
@@ -410,14 +424,14 @@ from .error_code import ErrorCode
 from .error_envelope import ErrorEnvelope
 from .error_info import ErrorInfo
 from .error_info_metadata_type_0 import ErrorInfoMetadataType0
-from .error_log_detail import ErrorLogDetail
-from .error_log_detail_response import ErrorLogDetailResponse
 from .error_response import ErrorResponse
 from .event_category import EventCategory
 from .event_media import EventMedia
 from .event_ranked_category import EventRankedCategory
 from .event_visibility import EventVisibility
 from .exit_reason import ExitReason
+from .experience_quality_evidence import ExperienceQualityEvidence
+from .experience_quality_insight import ExperienceQualityInsight
 from .experience_review import ExperienceReview
 from .experience_review_list_response import ExperienceReviewListResponse
 from .experience_review_metadata import ExperienceReviewMetadata
@@ -433,6 +447,8 @@ from .experiment_stats import ExperimentStats
 from .experiment_stats_operation import ExperimentStatsOperation
 from .experiment_summary import ExperimentSummary
 from .external_source_asset_identifier import ExternalSourceAssetIdentifier
+from .feature_attribute import FeatureAttribute
+from .feature_attributes import FeatureAttributes
 from .featuring_status import FeaturingStatus
 from .fetch_status import FetchStatus
 from .file import File
@@ -470,6 +486,8 @@ from .game_update_status import GameUpdateStatus
 from .game_update_status_place_update_statuses_type_0 import GameUpdateStatusPlaceUpdateStatusesType0
 from .game_vote_response import GameVoteResponse
 from .game_vote_response_api_array_response import GameVoteResponseApiArrayResponse
+from .generate_metrics_summary_request import GenerateMetricsSummaryRequest
+from .generate_metrics_summary_response import GenerateMetricsSummaryResponse
 from .generate_mock_server_signal_values_response import GenerateMockServerSignalValuesResponse
 from .generate_speech_asset_metadata import GenerateSpeechAssetMetadata
 from .generate_speech_asset_request import GenerateSpeechAssetRequest
@@ -478,10 +496,14 @@ from .generate_speech_asset_response import GenerateSpeechAssetResponse
 from .generate_user_thumbnail_metadata import GenerateUserThumbnailMetadata
 from .generate_user_thumbnail_response import GenerateUserThumbnailResponse
 from .generic_currency_response import GenericCurrencyResponse
+from .generic_signal_chart import GenericSignalChart
+from .generic_signal_data import GenericSignalData
 from .get_account_response import GetAccountResponse
 from .get_asset_dependencies_page_response import GetAssetDependenciesPageResponse
 from .get_asset_dependencies_request import GetAssetDependenciesRequest
 from .get_asset_dependencies_result import GetAssetDependenciesResult
+from .get_benchmark_scorecard_response import GetBenchmarkScorecardResponse
+from .get_benchmark_scorecard_response_percentile_map import GetBenchmarkScorecardResponsePercentileMap
 from .get_campaign_options_objective import GetCampaignOptionsObjective
 from .get_channel_information_response import GetChannelInformationResponse
 from .get_dashboard_response import GetDashboardResponse
@@ -489,6 +511,8 @@ from .get_deep_copy_operation_status_response import GetDeepCopyOperationStatusR
 from .get_experiment_operation_status_response import GetExperimentOperationStatusResponse
 from .get_experiment_response import GetExperimentResponse
 from .get_experiment_stats_response import GetExperimentStatsResponse
+from .get_insight_response import GetInsightResponse
+from .get_insights_response import GetInsightsResponse
 from .get_instance_metadata import GetInstanceMetadata
 from .get_latest_transfer_request import GetLatestTransferRequest
 from .get_legacy_develop_v1_places_place_id_teamcreate_active_session_members_limit import (
@@ -559,10 +583,6 @@ from .get_v1_collectibles_regional_pricing_preview_publishing_type import (
     GetV1CollectiblesRegionalPricingPreviewPublishingType,
 )
 from .get_v1_collectibles_regional_pricing_preview_target_type import GetV1CollectiblesRegionalPricingPreviewTargetType
-from .get_v1_collectibles_rental_pricing_preview_publishing_type import (
-    GetV1CollectiblesRentalPricingPreviewPublishingType,
-)
-from .get_v1_collectibles_rental_pricing_preview_target_type import GetV1CollectiblesRentalPricingPreviewTargetType
 from .get_v1_collectibles_revenue_split_collectible_item_type import GetV1CollectiblesRevenueSplitCollectibleItemType
 from .get_v1_collectibles_revenue_split_purchase_platform import GetV1CollectiblesRevenueSplitPurchasePlatform
 from .get_v1_collectibles_revenue_split_target_type import GetV1CollectiblesRevenueSplitTargetType
@@ -656,7 +676,6 @@ from .get_v1_universes_universe_id_places_sort_order import GetV1UniversesUniver
 from .get_v1_universes_universe_id_stats_type import GetV1UniversesUniverseIdStatsType
 from .get_v1_user_universes_limit import GetV1UserUniversesLimit
 from .get_v1_user_universes_sort_order import GetV1UserUniversesSortOrder
-from .get_v1_usernames_validate_context import GetV1UsernamesValidateContext
 from .get_v1_users_avatar_bust_format import GetV1UsersAvatarBustFormat
 from .get_v1_users_avatar_bust_size import GetV1UsersAvatarBustSize
 from .get_v1_users_avatar_format import GetV1UsersAvatarFormat
@@ -713,7 +732,6 @@ from .get_v2_groups_group_id_games_sort_order import GetV2GroupsGroupIdGamesSort
 from .get_v2_groups_group_id_games_v2_access_filter import GetV2GroupsGroupIdGamesV2AccessFilter
 from .get_v2_groups_group_id_games_v2_limit import GetV2GroupsGroupIdGamesV2Limit
 from .get_v2_groups_group_id_games_v2_sort_order import GetV2GroupsGroupIdGamesV2SortOrder
-from .get_v2_passwords_reset_target_type import GetV2PasswordsResetTargetType
 from .get_v2_search_items_details_category_filter import GetV2SearchItemsDetailsCategoryFilter
 from .get_v2_search_items_details_creator_type import GetV2SearchItemsDetailsCreatorType
 from .get_v2_search_items_details_limit import GetV2SearchItemsDetailsLimit
@@ -731,7 +749,6 @@ from .get_v2_sponsored_campaigns_multi_get_can_user_sponsor_campaign_target_type
 from .get_v2_sponsored_campaigns_multi_get_can_user_sponsor_response_200 import (
     GetV2SponsoredCampaignsMultiGetCanUserSponsorResponse200,
 )
-from .get_v2_usernames_validate_context import GetV2UsernamesValidateContext
 from .get_v2_users_user_id_favorite_games_access_filter import GetV2UsersUserIdFavoriteGamesAccessFilter
 from .get_v2_users_user_id_favorite_games_limit import GetV2UsersUserIdFavoriteGamesLimit
 from .get_v2_users_user_id_favorite_games_sort_order import GetV2UsersUserIdFavoriteGamesSortOrder
@@ -798,6 +815,8 @@ from .increment_data_store_entry_request import IncrementDataStoreEntryRequest
 from .increment_data_store_entry_request_attributes import IncrementDataStoreEntryRequestAttributes
 from .increment_entry_request import IncrementEntryRequest
 from .increment_ordered_data_store_entry_request import IncrementOrderedDataStoreEntryRequest
+from .insight import Insight
+from .insight_type import InsightType
 from .instance import Instance
 from .instance_counts_type_0 import InstanceCountsType0
 from .int_64_exclusive_start_key_cursor import Int64ExclusiveStartKeyCursor
@@ -835,6 +854,8 @@ from .inventory_item_collectible_details_instance_state import InventoryItemColl
 from .inventory_item_game_pass_details import InventoryItemGamePassDetails
 from .inventory_item_private_server_details import InventoryItemPrivateServerDetails
 from .item_pricing_type import ItemPricingType
+from .kind_oneof_case import KindOneofCase
+from .kpi_change_data import KpiChangeData
 from .launch_restart_request import LaunchRestartRequest
 from .launch_restart_request_places_type_0 import LaunchRestartRequestPlacesType0
 from .launch_restart_response import LaunchRestartResponse
@@ -876,6 +897,7 @@ from .list_luau_execution_session_task_logs_response import ListLuauExecutionSes
 from .list_matchmaking_player_attribute_definitions_response import ListMatchmakingPlayerAttributeDefinitionsResponse
 from .list_matchmaking_scoring_configurations_response import ListMatchmakingScoringConfigurationsResponse
 from .list_matchmaking_server_attribute_definitions_response import ListMatchmakingServerAttributeDefinitionsResponse
+from .list_memory_store_hash_map_items_response import ListMemoryStoreHashMapItemsResponse
 from .list_memory_store_sorted_map_items_response import ListMemoryStoreSortedMapItemsResponse
 from .list_ordered_data_store_entries_response import ListOrderedDataStoreEntriesResponse
 from .list_payment_activities_ledger import ListPaymentActivitiesLedger
@@ -891,9 +913,11 @@ from .list_restart_statuses_response_restart_statuses_type_0 import ListRestartS
 from .list_revisions_response import ListRevisionsResponse
 from .list_user_restriction_logs_response import ListUserRestrictionLogsResponse
 from .list_user_restrictions_response import ListUserRestrictionsResponse
+from .list_value import ListValue
 from .literal_value_dto import LiteralValueDto
 from .log_message import LogMessage
 from .log_severity import LogSeverity
+from .low_end_android_crash_rate_evidence import LowEndAndroidCrashRateEvidence
 from .luau_execution_session_task import LuauExecutionSessionTask
 from .luau_execution_session_task_binary_input import LuauExecutionSessionTaskBinaryInput
 from .luau_execution_session_task_error import LuauExecutionSessionTaskError
@@ -937,12 +961,15 @@ from .matchmaking_signal_weight_configuration import MatchmakingSignalWeightConf
 from .mde_operation import MdeOperation
 from .mde_result import MdeResult
 from .memory_store_flush_operation import MemoryStoreFlushOperation
+from .memory_store_hash_map_item import MemoryStoreHashMapItem
 from .memory_store_queue_item import MemoryStoreQueueItem
 from .memory_store_sorted_map_item import MemoryStoreSortedMapItem
 from .message_reaction import MessageReaction
 from .metadata import Metadata
 from .metric_granularity import MetricGranularity
 from .metric_value import MetricValue
+from .metrics_summary_evidence import MetricsSummaryEvidence
+from .metrics_summary_input import MetricsSummaryInput
 from .mock_server_signal_values import MockServerSignalValues
 from .model_instance_type import ModelInstanceType
 from .model_search_filters_type_0 import ModelSearchFiltersType0
@@ -960,12 +987,14 @@ from .multipart_upload_start_response import MultipartUploadStartResponse
 from .music_chart_type import MusicChartType
 from .my_private_servers_data import MyPrivateServersData
 from .my_private_servers_response import MyPrivateServersResponse
+from .null_value import NullValue
 from .numeric_range_filter import NumericRangeFilter
 from .object_mesh_summary_type_0 import ObjectMeshSummaryType0
 from .objective_option import ObjectiveOption
 from .objective_option_audience_types_item import ObjectiveOptionAudienceTypesItem
 from .objective_option_objective import ObjectiveOptionObjective
 from .ocv1_data_stores_data_store import OCV1DataStoresDataStore
+from .onboarding_funnel_data import OnboardingFunnelData
 from .open_cloud_error_of_custom_dashboard_error import OpenCloudErrorOfCustomDashboardError
 from .open_cloud_error_of_custom_dashboard_error_details import OpenCloudErrorOfCustomDashboardErrorDetails
 from .open_cloud_error_of_custom_dashboard_error_details_reason_type_0_type_0 import (
@@ -988,6 +1017,7 @@ from .option import Option
 from .ordered_data_store_entry import OrderedDataStoreEntry
 from .organizations_service_api_error_code import OrganizationsServiceApiErrorCode
 from .organizations_service_api_error_response import OrganizationsServiceApiErrorResponse
+from .outlier_data import OutlierData
 from .ownership_transfer_api_error_code import OwnershipTransferApiErrorCode
 from .ownership_transfer_api_error_response import OwnershipTransferApiErrorResponse
 from .paginated_game_events_response import PaginatedGameEventsResponse
@@ -1009,6 +1039,7 @@ from .payment_method_status import PaymentMethodStatus
 from .payment_method_type import PaymentMethodType
 from .payment_method_verification_state import PaymentMethodVerificationState
 from .payment_profile import PaymentProfile
+from .percent_change_evidence import PercentChangeEvidence
 from .performance_estimate_budget import PerformanceEstimateBudget
 from .performance_estimate_budget_input import PerformanceEstimateBudgetInput
 from .performance_estimate_campaign_context import PerformanceEstimateCampaignContext
@@ -1027,6 +1058,7 @@ from .performance_estimate_target_outcome import PerformanceEstimateTargetOutcom
 from .performance_estimate_target_outcome_outcome_type import PerformanceEstimateTargetOutcomeOutcomeType
 from .performance_estimate_value_range import PerformanceEstimateValueRange
 from .period import Period
+from .period_high_evidence import PeriodHighEvidence
 from .personalized_config_status import PersonalizedConfigStatus
 from .personalized_thumbnail import PersonalizedThumbnail
 from .personalized_thumbnail_status import PersonalizedThumbnailStatus
@@ -1060,8 +1092,13 @@ from .play_session import PlaySession
 from .play_session_query_request import PlaySessionQueryRequest
 from .play_session_query_response import PlaySessionQueryResponse
 from .player_categorical_signal_configuration import PlayerCategoricalSignalConfiguration
+from .player_feedback_example_data import PlayerFeedbackExampleData
+from .player_feedback_example_section import PlayerFeedbackExampleSection
+from .player_feedback_examples import PlayerFeedbackExamples
 from .player_generated_reviews_service_error_response import PlayerGeneratedReviewsServiceErrorResponse
 from .player_numerical_signal_configuration import PlayerNumericalSignalConfiguration
+from .plugin_response import PluginResponse
+from .plugin_response_api_list_response import PluginResponseApiListResponse
 from .post_legacy_badges_v1_universes_universe_id_badges_body import PostLegacyBadgesV1UniversesUniverseIdBadgesBody
 from .post_legacy_badges_v1_universes_universe_id_badges_body_payment_source_type import (
     PostLegacyBadgesV1UniversesUniverseIdBadgesBodyPaymentSourceType,
@@ -1097,9 +1134,6 @@ from .post_v1_delist_item_target_type import PostV1DelistItemTargetType
 from .post_v1_developer_products_developer_product_id_icons_language_codes_language_code_body import (
     PostV1DeveloperProductsDeveloperProductIdIconsLanguageCodesLanguageCodeBody,
 )
-from .post_v1_external_identity_provider_id_sso_saml_assertion_consumer_service_body import (
-    PostV1ExternalIdentityProviderIdSsoSamlAssertionConsumerServiceBody,
-)
 from .post_v1_game_icon_games_game_id_language_codes_language_code_body import (
     PostV1GameIconGamesGameIdLanguageCodesLanguageCodeBody,
 )
@@ -1115,6 +1149,8 @@ from .post_v1_universes_universe_id_badges_body import PostV1UniversesUniverseId
 from .post_v1_universes_universe_id_badges_body_payment_source_type import (
     PostV1UniversesUniverseIdBadgesBodyPaymentSourceType,
 )
+from .power_curve import PowerCurve
+from .power_curve_analysis_result import PowerCurveAnalysisResult
 from .pre_signed_upload_url import PreSignedUploadUrl
 from .presence_api_error_response import PresenceApiErrorResponse
 from .presence_type import PresenceType
@@ -1163,6 +1199,7 @@ from .publish_draft_response import PublishDraftResponse
 from .publish_status import PublishStatus
 from .publishing_model import PublishingModel
 from .query_benchmark_result import QueryBenchmarkResult
+from .query_breakdown import QueryBreakdown
 from .query_correction_type_0 import QueryCorrectionType0
 from .query_error import QueryError
 from .query_facets_type_0 import QueryFacetsType0
@@ -1174,14 +1211,21 @@ from .query_universe_benchmark_response import QueryUniverseBenchmarkResponse
 from .quota_duration_type import QuotaDurationType
 from .quota_model import QuotaModel
 from .quota_type import QuotaType
+from .raqi_query import RaqiQuery
+from .ratio_kpi_change_attribution_data import RatioKpiChangeAttributionData
 from .read_memory_store_queue_items_response import ReadMemoryStoreQueueItemsResponse
 from .reason import Reason
+from .recommendation import Recommendation
+from .recommendation_type import RecommendationType
 from .regex_operation import RegexOperation
 from .regex_status import RegexStatus
 from .reject_transfer_request import RejectTransferRequest
 from .remove_place_matchmaking_scoring_configuration_response import RemovePlaceMatchmakingScoringConfigurationResponse
 from .reorder_universe_regex_http_request import ReorderUniverseRegexHttpRequest
+from .report import Report
 from .report_notification_request import ReportNotificationRequest
+from .report_section import ReportSection
+from .report_section_metadata import ReportSectionMetadata
 from .repository import Repository
 from .requirement_check import RequirementCheck
 from .resource import Resource
@@ -1195,6 +1239,7 @@ from .restart_status_place_restart_statuses_type_0 import RestartStatusPlaceRest
 from .restart_universe_servers_request import RestartUniverseServersRequest
 from .restart_universe_servers_response import RestartUniverseServersResponse
 from .restriction import Restriction
+from .retention_power_curve_data import RetentionPowerCurveData
 from .revenue_summary_response import RevenueSummaryResponse
 from .revenue_summary_time_frame import RevenueSummaryTimeFrame
 from .review_category_type import ReviewCategoryType
@@ -1857,325 +1902,6 @@ from .roblox_app_page_platform_shared_v1_beta_1_client_capabilities_registered_u
 from .roblox_app_page_platform_shared_v1_beta_1_client_capabilities_runtime_flag_values import (
     RobloxAppPagePlatformSharedV1Beta1ClientCapabilitiesRuntimeFlagValues,
 )
-from .roblox_authentication_api_models_account_link_parameters import RobloxAuthenticationApiModelsAccountLinkParameters
-from .roblox_authentication_api_models_account_link_parameters_linking_platform import (
-    RobloxAuthenticationApiModelsAccountLinkParametersLinkingPlatform,
-)
-from .roblox_authentication_api_models_account_pin_request import RobloxAuthenticationApiModelsAccountPinRequest
-from .roblox_authentication_api_models_account_pin_response import RobloxAuthenticationApiModelsAccountPinResponse
-from .roblox_authentication_api_models_account_pin_status_response import (
-    RobloxAuthenticationApiModelsAccountPinStatusResponse,
-)
-from .roblox_authentication_api_models_account_upgrade_request import RobloxAuthenticationApiModelsAccountUpgradeRequest
-from .roblox_authentication_api_models_account_upgrade_request_gender import (
-    RobloxAuthenticationApiModelsAccountUpgradeRequestGender,
-)
-from .roblox_authentication_api_models_account_upgrade_request_upgrade_type import (
-    RobloxAuthenticationApiModelsAccountUpgradeRequestUpgradeType,
-)
-from .roblox_authentication_api_models_account_upgrade_response import (
-    RobloxAuthenticationApiModelsAccountUpgradeResponse,
-)
-from .roblox_authentication_api_models_auth_meta_data_response import RobloxAuthenticationApiModelsAuthMetaDataResponse
-from .roblox_authentication_api_models_auth_methods_metadata_response import (
-    RobloxAuthenticationApiModelsAuthMethodsMetadataResponse,
-)
-from .roblox_authentication_api_models_email_validation_response import (
-    RobloxAuthenticationApiModelsEmailValidationResponse,
-)
-from .roblox_authentication_api_models_forgot_password_user_response import (
-    RobloxAuthenticationApiModelsForgotPasswordUserResponse,
-)
-from .roblox_authentication_api_models_login_method_model import RobloxAuthenticationApiModelsLoginMethodModel
-from .roblox_authentication_api_models_login_method_model_method import (
-    RobloxAuthenticationApiModelsLoginMethodModelMethod,
-)
-from .roblox_authentication_api_models_login_request import RobloxAuthenticationApiModelsLoginRequest
-from .roblox_authentication_api_models_login_request_ctype import RobloxAuthenticationApiModelsLoginRequestCtype
-from .roblox_authentication_api_models_login_response import RobloxAuthenticationApiModelsLoginResponse
-from .roblox_authentication_api_models_metadata_response import RobloxAuthenticationApiModelsMetadataResponse
-from .roblox_authentication_api_models_password_change_model import RobloxAuthenticationApiModelsPasswordChangeModel
-from .roblox_authentication_api_models_password_reset_metadata_response import (
-    RobloxAuthenticationApiModelsPasswordResetMetadataResponse,
-)
-from .roblox_authentication_api_models_password_reset_model import RobloxAuthenticationApiModelsPasswordResetModel
-from .roblox_authentication_api_models_password_reset_model_target_type import (
-    RobloxAuthenticationApiModelsPasswordResetModelTargetType,
-)
-from .roblox_authentication_api_models_password_reset_verification_request import (
-    RobloxAuthenticationApiModelsPasswordResetVerificationRequest,
-)
-from .roblox_authentication_api_models_password_reset_verification_request_target_type import (
-    RobloxAuthenticationApiModelsPasswordResetVerificationRequestTargetType,
-)
-from .roblox_authentication_api_models_password_reset_verification_response import (
-    RobloxAuthenticationApiModelsPasswordResetVerificationResponse,
-)
-from .roblox_authentication_api_models_password_status_response import (
-    RobloxAuthenticationApiModelsPasswordStatusResponse,
-)
-from .roblox_authentication_api_models_password_validation_model import (
-    RobloxAuthenticationApiModelsPasswordValidationModel,
-)
-from .roblox_authentication_api_models_password_validation_response import (
-    RobloxAuthenticationApiModelsPasswordValidationResponse,
-)
-from .roblox_authentication_api_models_password_validation_response_code import (
-    RobloxAuthenticationApiModelsPasswordValidationResponseCode,
-)
-from .roblox_authentication_api_models_provider_info_model import RobloxAuthenticationApiModelsProviderInfoModel
-from .roblox_authentication_api_models_recommended_username_from_display_name_request import (
-    RobloxAuthenticationApiModelsRecommendedUsernameFromDisplayNameRequest,
-)
-from .roblox_authentication_api_models_recommended_username_request import (
-    RobloxAuthenticationApiModelsRecommendedUsernameRequest,
-)
-from .roblox_authentication_api_models_recommended_username_response import (
-    RobloxAuthenticationApiModelsRecommendedUsernameResponse,
-)
-from .roblox_authentication_api_models_recover_username_request import (
-    RobloxAuthenticationApiModelsRecoverUsernameRequest,
-)
-from .roblox_authentication_api_models_recover_username_request_target_type import (
-    RobloxAuthenticationApiModelsRecoverUsernameRequestTargetType,
-)
-from .roblox_authentication_api_models_recover_username_response import (
-    RobloxAuthenticationApiModelsRecoverUsernameResponse,
-)
-from .roblox_authentication_api_models_recover_username_response_transmission_type import (
-    RobloxAuthenticationApiModelsRecoverUsernameResponseTransmissionType,
-)
-from .roblox_authentication_api_models_recovery_metadata_response import (
-    RobloxAuthenticationApiModelsRecoveryMetadataResponse,
-)
-from .roblox_authentication_api_models_referral_data_model import RobloxAuthenticationApiModelsReferralDataModel
-from .roblox_authentication_api_models_request_audit_content_value import (
-    RobloxAuthenticationApiModelsRequestAuditContentValue,
-)
-from .roblox_authentication_api_models_request_audit_content_value_parameters import (
-    RobloxAuthenticationApiModelsRequestAuditContentValueParameters,
-)
-from .roblox_authentication_api_models_request_audit_system_content import (
-    RobloxAuthenticationApiModelsRequestAuditSystemContent,
-)
-from .roblox_authentication_api_models_request_audit_system_content_additional_audit_content import (
-    RobloxAuthenticationApiModelsRequestAuditSystemContentAdditionalAuditContent,
-)
-from .roblox_authentication_api_models_request_audit_system_content_captured_audit_content import (
-    RobloxAuthenticationApiModelsRequestAuditSystemContentCapturedAuditContent,
-)
-from .roblox_authentication_api_models_request_confirm_link_candidate_request import (
-    RobloxAuthenticationApiModelsRequestConfirmLinkCandidateRequest,
-)
-from .roblox_authentication_api_models_request_delete_passkeys_request import (
-    RobloxAuthenticationApiModelsRequestDeletePasskeysRequest,
-)
-from .roblox_authentication_api_models_request_external_access_request import (
-    RobloxAuthenticationApiModelsRequestExternalAccessRequest,
-)
-from .roblox_authentication_api_models_request_external_access_request_additional_info_payload import (
-    RobloxAuthenticationApiModelsRequestExternalAccessRequestAdditionalInfoPayload,
-)
-from .roblox_authentication_api_models_request_external_access_request_identity_provider_platform_type import (
-    RobloxAuthenticationApiModelsRequestExternalAccessRequestIdentityProviderPlatformType,
-)
-from .roblox_authentication_api_models_request_external_login_and_link_request import (
-    RobloxAuthenticationApiModelsRequestExternalLoginAndLinkRequest,
-)
-from .roblox_authentication_api_models_request_external_login_and_link_request_additional_info_payload import (
-    RobloxAuthenticationApiModelsRequestExternalLoginAndLinkRequestAdditionalInfoPayload,
-)
-from .roblox_authentication_api_models_request_external_login_and_link_request_ctype import (
-    RobloxAuthenticationApiModelsRequestExternalLoginAndLinkRequestCtype,
-)
-from .roblox_authentication_api_models_request_external_login_and_link_request_identity_provider_platform_type import (
-    RobloxAuthenticationApiModelsRequestExternalLoginAndLinkRequestIdentityProviderPlatformType,
-)
-from .roblox_authentication_api_models_request_external_login_request import (
-    RobloxAuthenticationApiModelsRequestExternalLoginRequest,
-)
-from .roblox_authentication_api_models_request_external_login_request_additional_data import (
-    RobloxAuthenticationApiModelsRequestExternalLoginRequestAdditionalData,
-)
-from .roblox_authentication_api_models_request_external_login_request_identity_provider import (
-    RobloxAuthenticationApiModelsRequestExternalLoginRequestIdentityProvider,
-)
-from .roblox_authentication_api_models_request_external_signup_request import (
-    RobloxAuthenticationApiModelsRequestExternalSignupRequest,
-)
-from .roblox_authentication_api_models_request_external_signup_request_additional_info_payload import (
-    RobloxAuthenticationApiModelsRequestExternalSignupRequestAdditionalInfoPayload,
-)
-from .roblox_authentication_api_models_request_external_signup_request_identity_provider_platform_type import (
-    RobloxAuthenticationApiModelsRequestExternalSignupRequestIdentityProviderPlatformType,
-)
-from .roblox_authentication_api_models_request_external_unlink_request import (
-    RobloxAuthenticationApiModelsRequestExternalUnlinkRequest,
-)
-from .roblox_authentication_api_models_request_external_unlink_request_additional_info_payload import (
-    RobloxAuthenticationApiModelsRequestExternalUnlinkRequestAdditionalInfoPayload,
-)
-from .roblox_authentication_api_models_request_external_unlink_request_identity_provider_platform_type import (
-    RobloxAuthenticationApiModelsRequestExternalUnlinkRequestIdentityProviderPlatformType,
-)
-from .roblox_authentication_api_models_request_finish_ar_pre_auth_passkey_registration_request import (
-    RobloxAuthenticationApiModelsRequestFinishARPreAuthPasskeyRegistrationRequest,
-)
-from .roblox_authentication_api_models_request_finish_passkey_preauth_registration_request import (
-    RobloxAuthenticationApiModelsRequestFinishPasskeyPreauthRegistrationRequest,
-)
-from .roblox_authentication_api_models_request_finish_passkey_registration_request import (
-    RobloxAuthenticationApiModelsRequestFinishPasskeyRegistrationRequest,
-)
-from .roblox_authentication_api_models_request_identity_verification_login_request import (
-    RobloxAuthenticationApiModelsRequestIdentityVerificationLoginRequest,
-)
-from .roblox_authentication_api_models_request_initialize_login_request import (
-    RobloxAuthenticationApiModelsRequestInitializeLoginRequest,
-)
-from .roblox_authentication_api_models_request_initialize_login_request_ctype import (
-    RobloxAuthenticationApiModelsRequestInitializeLoginRequestCtype,
-)
-from .roblox_authentication_api_models_request_list_passkeys_request import (
-    RobloxAuthenticationApiModelsRequestListPasskeysRequest,
-)
-from .roblox_authentication_api_models_request_logout_from_all_sessions_and_reauthenticate_request import (
-    RobloxAuthenticationApiModelsRequestLogoutFromAllSessionsAndReauthenticateRequest,
-)
-from .roblox_authentication_api_models_request_logout_v3_request import (
-    RobloxAuthenticationApiModelsRequestLogoutV3Request,
-)
-from .roblox_authentication_api_models_request_otp_session_model import (
-    RobloxAuthenticationApiModelsRequestOtpSessionModel,
-)
-from .roblox_authentication_api_models_request_otp_session_model_otp_contact_type import (
-    RobloxAuthenticationApiModelsRequestOtpSessionModelOtpContactType,
-)
-from .roblox_authentication_api_models_request_rename_passkey_request import (
-    RobloxAuthenticationApiModelsRequestRenamePasskeyRequest,
-)
-from .roblox_authentication_api_models_request_secure_authentication_intent_model import (
-    RobloxAuthenticationApiModelsRequestSecureAuthenticationIntentModel,
-)
-from .roblox_authentication_api_models_request_start_authentication_by_user_request import (
-    RobloxAuthenticationApiModelsRequestStartAuthenticationByUserRequest,
-)
-from .roblox_authentication_api_models_request_start_authentication_by_user_request_ctype import (
-    RobloxAuthenticationApiModelsRequestStartAuthenticationByUserRequestCtype,
-)
-from .roblox_authentication_api_models_request_start_passkey_preauth_registration_request import (
-    RobloxAuthenticationApiModelsRequestStartPasskeyPreauthRegistrationRequest,
-)
-from .roblox_authentication_api_models_request_start_passkey_registration_request import (
-    RobloxAuthenticationApiModelsRequestStartPasskeyRegistrationRequest,
-)
-from .roblox_authentication_api_models_response_external_identity_gateway_external_identity_access_response import (
-    RobloxAuthenticationApiModelsResponseExternalIdentityGatewayExternalIdentityAccessResponse,
-)
-from .roblox_authentication_api_models_response_external_identity_gateway_external_identity_nonce_response import (
-    RobloxAuthenticationApiModelsResponseExternalIdentityGatewayExternalIdentityNonceResponse,
-)
-from .roblox_authentication_api_models_response_external_identity_gateway_external_login_response import (
-    RobloxAuthenticationApiModelsResponseExternalIdentityGatewayExternalLoginResponse,
-)
-from .roblox_authentication_api_models_response_external_identity_gateway_link_candidate_response import (
-    RobloxAuthenticationApiModelsResponseExternalIdentityGatewayLinkCandidateResponse,
-)
-from .roblox_authentication_api_models_response_get_client_assertion_response import (
-    RobloxAuthenticationApiModelsResponseGetClientAssertionResponse,
-)
-from .roblox_authentication_api_models_response_initialize_login_response import (
-    RobloxAuthenticationApiModelsResponseInitializeLoginResponse,
-)
-from .roblox_authentication_api_models_response_list_passkey_credential_response import (
-    RobloxAuthenticationApiModelsResponseListPasskeyCredentialResponse,
-)
-from .roblox_authentication_api_models_response_passkey_credential import (
-    RobloxAuthenticationApiModelsResponsePasskeyCredential,
-)
-from .roblox_authentication_api_models_response_silent_upgrade_eligibility_response import (
-    RobloxAuthenticationApiModelsResponseSilentUpgradeEligibilityResponse,
-)
-from .roblox_authentication_api_models_response_start_authentication_by_user_response import (
-    RobloxAuthenticationApiModelsResponseStartAuthenticationByUserResponse,
-)
-from .roblox_authentication_api_models_response_start_authentication_response import (
-    RobloxAuthenticationApiModelsResponseStartAuthenticationResponse,
-)
-from .roblox_authentication_api_models_response_start_passkey_preauth_registration_response import (
-    RobloxAuthenticationApiModelsResponseStartPasskeyPreauthRegistrationResponse,
-)
-from .roblox_authentication_api_models_response_start_passkey_registration_response import (
-    RobloxAuthenticationApiModelsResponseStartPasskeyRegistrationResponse,
-)
-from .roblox_authentication_api_models_revert_account_info_response import (
-    RobloxAuthenticationApiModelsRevertAccountInfoResponse,
-)
-from .roblox_authentication_api_models_revert_account_submit_request import (
-    RobloxAuthenticationApiModelsRevertAccountSubmitRequest,
-)
-from .roblox_authentication_api_models_send_reset_password_request import (
-    RobloxAuthenticationApiModelsSendResetPasswordRequest,
-)
-from .roblox_authentication_api_models_send_reset_password_request_target_type import (
-    RobloxAuthenticationApiModelsSendResetPasswordRequestTargetType,
-)
-from .roblox_authentication_api_models_send_reset_password_response import (
-    RobloxAuthenticationApiModelsSendResetPasswordResponse,
-)
-from .roblox_authentication_api_models_send_reset_password_response_transmission_type import (
-    RobloxAuthenticationApiModelsSendResetPasswordResponseTransmissionType,
-)
-from .roblox_authentication_api_models_signup_request import RobloxAuthenticationApiModelsSignupRequest
-from .roblox_authentication_api_models_signup_request_gender import RobloxAuthenticationApiModelsSignupRequestGender
-from .roblox_authentication_api_models_signup_request_signup_type import (
-    RobloxAuthenticationApiModelsSignupRequestSignupType,
-)
-from .roblox_authentication_api_models_signup_response import RobloxAuthenticationApiModelsSignupResponse
-from .roblox_authentication_api_models_social_authentication_disconnect_request import (
-    RobloxAuthenticationApiModelsSocialAuthenticationDisconnectRequest,
-)
-from .roblox_authentication_api_models_social_providers_response import (
-    RobloxAuthenticationApiModelsSocialProvidersResponse,
-)
-from .roblox_authentication_api_models_two_step_verification_sent_response import (
-    RobloxAuthenticationApiModelsTwoStepVerificationSentResponse,
-)
-from .roblox_authentication_api_models_two_step_verification_sent_response_media_type import (
-    RobloxAuthenticationApiModelsTwoStepVerificationSentResponseMediaType,
-)
-from .roblox_authentication_api_models_two_step_verification_v3_login_response import (
-    RobloxAuthenticationApiModelsTwoStepVerificationV3LoginResponse,
-)
-from .roblox_authentication_api_models_username_change_price_response import (
-    RobloxAuthenticationApiModelsUsernameChangePriceResponse,
-)
-from .roblox_authentication_api_models_username_change_request import RobloxAuthenticationApiModelsUsernameChangeRequest
-from .roblox_authentication_api_models_username_validation_request import (
-    RobloxAuthenticationApiModelsUsernameValidationRequest,
-)
-from .roblox_authentication_api_models_username_validation_request_context import (
-    RobloxAuthenticationApiModelsUsernameValidationRequestContext,
-)
-from .roblox_authentication_api_models_username_validation_response import (
-    RobloxAuthenticationApiModelsUsernameValidationResponse,
-)
-from .roblox_authentication_api_models_username_validation_response_code import (
-    RobloxAuthenticationApiModelsUsernameValidationResponseCode,
-)
-from .roblox_authentication_api_models_usernames_response import RobloxAuthenticationApiModelsUsernamesResponse
-from .roblox_authentication_api_models_xbox_collections_of_user_response import (
-    RobloxAuthenticationApiModelsXboxCollectionsOfUserResponse,
-)
-from .roblox_authentication_api_models_xbox_connection_model import RobloxAuthenticationApiModelsXboxConnectionModel
-from .roblox_authentication_api_models_xbox_login_consecutive_days_response import (
-    RobloxAuthenticationApiModelsXboxLoginConsecutiveDaysResponse,
-)
-from .roblox_authentication_api_models_xbox_translate_request import RobloxAuthenticationApiModelsXboxTranslateRequest
-from .roblox_authentication_api_models_xbox_user_model import RobloxAuthenticationApiModelsXboxUserModel
-from .roblox_authentication_api_two_step_verification_login_request import (
-    RobloxAuthenticationApiTwoStepVerificationLoginRequest,
-)
 from .roblox_avatar_marketplace_publishing_avatar_marketplace_publishing_gateway_v1_beta_1_dynamic_price_configuration import (
     RobloxAvatarMarketplacePublishingAvatarMarketplacePublishingGatewayV1Beta1DynamicPriceConfiguration,
 )
@@ -2207,10 +1933,12 @@ from .roblox_badges_api_badge_award_response import RobloxBadgesApiBadgeAwardRes
 from .roblox_badges_api_badge_creator_response import RobloxBadgesApiBadgeCreatorResponse
 from .roblox_badges_api_badge_metadata_response import RobloxBadgesApiBadgeMetadataResponse
 from .roblox_badges_api_badge_response import RobloxBadgesApiBadgeResponse
+from .roblox_badges_api_badges_ordering_bin import RobloxBadgesApiBadgesOrderingBin
 from .roblox_badges_api_get_badges_by_user_response import RobloxBadgesApiGetBadgesByUserResponse
 from .roblox_badges_api_icon_upload_response import RobloxBadgesApiIconUploadResponse
 from .roblox_badges_api_universe_response import RobloxBadgesApiUniverseResponse
 from .roblox_badges_api_update_badge_request import RobloxBadgesApiUpdateBadgeRequest
+from .roblox_badges_api_update_badges_order_request import RobloxBadgesApiUpdateBadgesOrderRequest
 from .roblox_catalog_api_asset_favorite_model import RobloxCatalogApiAssetFavoriteModel
 from .roblox_catalog_api_batch_item_details_complete_response import RobloxCatalogApiBatchItemDetailsCompleteResponse
 from .roblox_catalog_api_bundle_creator_model import RobloxCatalogApiBundleCreatorModel
@@ -3020,9 +2748,6 @@ from .roblox_item_configuration_api_models_marketplace_item_licensing_info impor
 from .roblox_item_configuration_api_models_marketplace_item_licensing_info_state import (
     RobloxItemConfigurationApiModelsMarketplaceItemLicensingInfoState,
 )
-from .roblox_item_configuration_api_models_marketplace_item_regional_rental_price import (
-    RobloxItemConfigurationApiModelsMarketplaceItemRegionalRentalPrice,
-)
 from .roblox_item_configuration_api_models_marketplace_item_sale_location import (
     RobloxItemConfigurationApiModelsMarketplaceItemSaleLocation,
 )
@@ -3215,9 +2940,6 @@ from .roblox_item_configuration_api_models_response_get_items_by_token_response 
 from .roblox_item_configuration_api_models_response_get_price_floor_response import (
     RobloxItemConfigurationApiModelsResponseGetPriceFloorResponse,
 )
-from .roblox_item_configuration_api_models_response_get_rental_pricing_preview_response import (
-    RobloxItemConfigurationApiModelsResponseGetRentalPricingPreviewResponse,
-)
 from .roblox_item_configuration_api_models_response_group_info import RobloxItemConfigurationApiModelsResponseGroupInfo
 from .roblox_item_configuration_api_models_response_is_action_allowed_for_item_type_response import (
     RobloxItemConfigurationApiModelsResponseIsActionAllowedForItemTypeResponse,
@@ -3260,7 +2982,6 @@ from .roblox_item_configuration_api_publishing_fee_response_publishing_fee_type 
     RobloxItemConfigurationApiPublishingFeeResponsePublishingFeeType,
 )
 from .roblox_item_configuration_api_regional_price import RobloxItemConfigurationApiRegionalPrice
-from .roblox_item_configuration_api_rental_option import RobloxItemConfigurationApiRentalOption
 from .roblox_item_configuration_api_revenue_split import RobloxItemConfigurationApiRevenueSplit
 from .roblox_item_configuration_api_revenue_split_tier import RobloxItemConfigurationApiRevenueSplitTier
 from .roblox_item_configuration_api_scheduled_publishing_settings import (
@@ -3702,7 +3423,6 @@ from .roblox_web_responses_related_entity_type_response_roblox_web_responses_gro
 from .roblox_web_responses_related_entity_type_response_roblox_web_responses_groups_group_owner_type_type import (
     RobloxWebResponsesRelatedEntityTypeResponseRobloxWebResponsesGroupsGroupOwnerTypeType,
 )
-from .roblox_web_responses_users_legacy_user_response import RobloxWebResponsesUsersLegacyUserResponse
 from .roblox_web_responses_users_skinny_user_response import RobloxWebResponsesUsersSkinnyUserResponse
 from .roblox_web_web_api_api_empty_response_model import RobloxWebWebAPIApiEmptyResponseModel
 from .roblox_web_web_api_models_api_array_response_roblox_ads_api_models_response_sponsored_page_response import (
@@ -3894,11 +3614,13 @@ from .roblox_web_web_api_models_api_page_response_roblox_web_responses_games_gam
 from .roblox_web_web_api_models_api_page_response_roblox_web_responses_games_game_response_v2 import (
     RobloxWebWebAPIModelsApiPageResponseRobloxWebResponsesGamesGameResponseV2,
 )
-from .roblox_web_web_api_models_api_success_response import RobloxWebWebAPIModelsApiSuccessResponse
 from .robux_rate_breakdown import RobuxRateBreakdown
 from .role import Role
 from .roles_model import RolesModel
 from .rollback_asset_version_request import RollbackAssetVersionRequest
+from .root_place_default_name_insight import RootPlaceDefaultNameInsight
+from .root_place_default_or_empty_description_insight import RootPlaceDefaultOrEmptyDescriptionInsight
+from .root_place_similar_to_template_insight import RootPlaceSimilarToTemplateInsight
 from .rpn_operand_dto import RpnOperandDto
 from .rpn_token_dto import RpnTokenDto
 from .rsvp_status import RsvpStatus
@@ -3915,6 +3637,9 @@ from .search_category_type import SearchCategoryType
 from .search_creator_store_assets_request_type_0 import SearchCreatorStoreAssetsRequestType0
 from .search_creator_store_assets_response_type_0 import SearchCreatorStoreAssetsResponseType0
 from .search_view import SearchView
+from .seasonal_benchmark_comparison_data import SeasonalBenchmarkComparisonData
+from .seasonal_benchmark_comparison_type import SeasonalBenchmarkComparisonType
+from .seasonal_benchmark_period_type import SeasonalBenchmarkPeriodType
 from .secret import Secret
 from .secret_paginated_list import SecretPaginatedList
 from .secrets_store_service_problem_details import SecretsStoreServiceProblemDetails
@@ -3937,10 +3662,15 @@ from .set_start_place_override_request_body import SetStartPlaceOverrideRequestB
 from .set_start_place_override_response import SetStartPlaceOverrideResponse
 from .shutdown_game_instances_request import ShutdownGameInstancesRequest
 from .shutdown_game_instances_response import ShutdownGameInstancesResponse
+from .signal import Signal
+from .signal_type import SignalType
+from .significance_level import SignificanceLevel
+from .significant_funnel_step_data import SignificantFunnelStepData
 from .single_config_experiment_variant import SingleConfigExperimentVariant
 from .skinny_user_response import SkinnyUserResponse
 from .snapshot_data_stores_request import SnapshotDataStoresRequest
 from .snapshot_data_stores_response import SnapshotDataStoresResponse
+from .snooze_insight_response import SnoozeInsightResponse
 from .social_link import SocialLink
 from .social_link_model_type_0 import SocialLinkModelType0
 from .sort_category import SortCategory
@@ -3951,6 +3681,8 @@ from .start_place_override_test_result import StartPlaceOverrideTestResult
 from .state import State
 from .status import Status
 from .string_exclusive_start_key_cursor import StringExclusiveStartKeyCursor
+from .struct import Struct
+from .struct_fields_type_0 import StructFieldsType0
 from .structured_stack_frame import StructuredStackFrame
 from .subject_type import SubjectType
 from .submit_manual_payment_request import SubmitManualPaymentRequest
@@ -3959,6 +3691,7 @@ from .success_response import SuccessResponse
 from .summary_card_tile import SummaryCardTile
 from .summary_card_tile_aggregation_type_0_type_0 import SummaryCardTileAggregationType0Type0
 from .summary_card_tile_title_source_type_0_type_0 import SummaryCardTileTitleSourceType0Type0
+from .summary_report_evidence import SummaryReportEvidence
 from .targeting import Targeting
 from .targeting_age_groups_item import TargetingAgeGroupsItem
 from .targeting_audience_type import TargetingAudienceType
@@ -3993,21 +3726,20 @@ from .transfer_get_group_eligibility_response_200 import TransferGetGroupEligibi
 from .translate_text_request import TranslateTextRequest
 from .translate_text_response import TranslateTextResponse
 from .translate_text_response_translations import TranslateTextResponseTranslations
-from .ums_ums_service_models_open_cloud_open_cloud_batch_get_hash_map_items_request import (
-    UmsUmsServiceModelsOpenCloudOpenCloudBatchGetHashMapItemsRequest,
-)
-from .ums_ums_service_models_open_cloud_open_cloud_batch_get_hash_map_items_response import (
-    UmsUmsServiceModelsOpenCloudOpenCloudBatchGetHashMapItemsResponse,
-)
-from .ums_ums_service_models_open_cloud_open_cloud_hash_map_item import UmsUmsServiceModelsOpenCloudOpenCloudHashMapItem
-from .ums_ums_service_models_open_cloud_open_cloud_list_keys_hash_map_items_response import (
-    UmsUmsServiceModelsOpenCloudOpenCloudListKeysHashMapItemsResponse,
-)
 from .unassign_role_group_membership_request import UnassignRoleGroupMembershipRequest
 from .undelete_data_store_request import UndeleteDataStoreRequest
+from .under_performing_segment_data import UnderPerformingSegmentData
 from .unfollow_experience_notification_request import UnfollowExperienceNotificationRequest
 from .universe import Universe
 from .universe_age_rating import UniverseAgeRating
+from .universe_analytics_insights_api_any import UniverseAnalyticsInsightsApiAny
+from .universe_analytics_insights_api_benchmark_type import UniverseAnalyticsInsightsApiBenchmarkType
+from .universe_analytics_insights_api_breakdown_value import UniverseAnalyticsInsightsApiBreakdownValue
+from .universe_analytics_insights_api_filter_operation import UniverseAnalyticsInsightsApiFilterOperation
+from .universe_analytics_insights_api_metric_granularity import UniverseAnalyticsInsightsApiMetricGranularity
+from .universe_analytics_insights_api_query_filter import UniverseAnalyticsInsightsApiQueryFilter
+from .universe_analytics_insights_api_resource_type import UniverseAnalyticsInsightsApiResourceType
+from .universe_analytics_insights_api_status import UniverseAnalyticsInsightsApiStatus
 from .universe_experiment_metric import UniverseExperimentMetric
 from .universe_metric_configuration import UniverseMetricConfiguration
 from .universe_regex_http_response import UniverseRegexHttpResponse
@@ -4087,6 +3819,7 @@ from .user_social_network_profiles import UserSocialNetworkProfiles
 from .user_social_network_profiles_visibility import UserSocialNetworkProfilesVisibility
 from .validate_campaign_response import ValidateCampaignResponse
 from .validate_dashboard_document_response import ValidateDashboardDocumentResponse
+from .value import Value
 from .variant_meta import VariantMeta
 from .verification_model import VerificationModel
 from .verification_status import VerificationStatus
@@ -4094,10 +3827,12 @@ from .verification_type import VerificationType
 from .verified_badge_user_response import VerifiedBadgeUserResponse
 from .video_options import VideoOptions
 from .video_options_sources_item import VideoOptionsSourcesItem
+from .virtual_event_data import VirtualEventData
 from .virtual_events_api_problem_details import VirtualEventsApiProblemDetails
 from .voting_model_type_0 import VotingModelType0
 
 __all__ = (
+    "AbuseReportEvidence",
     "AcceptGroupJoinRequestRequest",
     "AccessStatus",
     "Account",
@@ -4109,7 +3844,9 @@ __all__ = (
     "Address",
     "AdFormat",
     "AdsManagementApiCreator",
+    "AdsPerformanceEvidence",
     "AdvertisableUniverse",
+    "AgeGuidelinesInsight",
     "AgentResponse",
     "AgentType",
     "AlertStorageAlertCondition",
@@ -4176,13 +3913,19 @@ __all__ = (
     "AudienceEstimateRequest",
     "AudienceEstimateResponse",
     "AudioSearchFiltersType0",
+    "BatchGetMemoryStoreHashMapItemsRequest",
+    "BatchGetMemoryStoreHashMapItemsResponse",
     "BatchGetStatusRequest",
     "BatchGetStatusResponse",
     "BatchGrantPermissionsRequest",
     "BatchGrantPermissionsResponse",
+    "BenchmarkData",
+    "BenchmarkEvidence",
     "BenchmarkObjective",
     "BenchmarkQuery",
     "BenchmarkType",
+    "BenchmarkTypeData",
+    "BenchmarkTypeDataPercentileMap",
     "BillDetailsResponse",
     "BillingAccount",
     "BillingAccountLimits",
@@ -4201,6 +3944,7 @@ __all__ = (
     "BillStatus",
     "BillSummary",
     "BreakdownFilter",
+    "BreakdownFunction",
     "BreakdownValue",
     "Budget",
     "BudgetConstraint",
@@ -4240,6 +3984,8 @@ __all__ = (
     "ChannelId",
     "ChannelPreferenceRequest",
     "ChannelPreferenceResponse",
+    "Chart",
+    "ChartContext",
     "ChartOverlays",
     "ChartTile",
     "ChartTileMetric",
@@ -4422,6 +4168,8 @@ __all__ = (
     "DecimalType0",
     "DeclineGroupJoinRequestRequest",
     "DeepCopiedAsset",
+    "DefaultIconInsight",
+    "DefaultThumbnailInsight",
     "DeleteCustomMatchmakingSignalResponse",
     "DeleteDashboardResponse",
     "DeleteDraftRequest",
@@ -4458,14 +4206,14 @@ __all__ = (
     "ErrorEnvelope",
     "ErrorInfo",
     "ErrorInfoMetadataType0",
-    "ErrorLogDetail",
-    "ErrorLogDetailResponse",
     "ErrorResponse",
     "EventCategory",
     "EventMedia",
     "EventRankedCategory",
     "EventVisibility",
     "ExitReason",
+    "ExperienceQualityEvidence",
+    "ExperienceQualityInsight",
     "ExperienceReview",
     "ExperienceReviewListResponse",
     "ExperienceReviewMetadata",
@@ -4481,6 +4229,8 @@ __all__ = (
     "ExperimentStatsOperation",
     "ExperimentSummary",
     "ExternalSourceAssetIdentifier",
+    "FeatureAttribute",
+    "FeatureAttributes",
     "FeaturingStatus",
     "FetchStatus",
     "File",
@@ -4518,6 +4268,8 @@ __all__ = (
     "GameUpdateStatusPlaceUpdateStatusesType0",
     "GameVoteResponse",
     "GameVoteResponseApiArrayResponse",
+    "GenerateMetricsSummaryRequest",
+    "GenerateMetricsSummaryResponse",
     "GenerateMockServerSignalValuesResponse",
     "GenerateSpeechAssetMetadata",
     "GenerateSpeechAssetRequest",
@@ -4526,10 +4278,14 @@ __all__ = (
     "GenerateUserThumbnailMetadata",
     "GenerateUserThumbnailResponse",
     "GenericCurrencyResponse",
+    "GenericSignalChart",
+    "GenericSignalData",
     "GetAccountResponse",
     "GetAssetDependenciesPageResponse",
     "GetAssetDependenciesRequest",
     "GetAssetDependenciesResult",
+    "GetBenchmarkScorecardResponse",
+    "GetBenchmarkScorecardResponsePercentileMap",
     "GetCampaignOptionsObjective",
     "GetChannelInformationResponse",
     "GetDashboardResponse",
@@ -4537,6 +4293,8 @@ __all__ = (
     "GetExperimentOperationStatusResponse",
     "GetExperimentResponse",
     "GetExperimentStatsResponse",
+    "GetInsightResponse",
+    "GetInsightsResponse",
     "GetInstanceMetadata",
     "GetLatestTransferRequest",
     "GetLegacyDevelopV1PlacesPlaceIdTeamcreateActiveSessionMembersLimit",
@@ -4591,8 +4349,6 @@ __all__ = (
     "GetV1CollectiblesPublishingFeesTargetType",
     "GetV1CollectiblesRegionalPricingPreviewPublishingType",
     "GetV1CollectiblesRegionalPricingPreviewTargetType",
-    "GetV1CollectiblesRentalPricingPreviewPublishingType",
-    "GetV1CollectiblesRentalPricingPreviewTargetType",
     "GetV1CollectiblesRevenueSplitCollectibleItemType",
     "GetV1CollectiblesRevenueSplitPurchasePlatform",
     "GetV1CollectiblesRevenueSplitTargetType",
@@ -4660,7 +4416,6 @@ __all__ = (
     "GetV1UniversesUniverseIdPlacesLimit",
     "GetV1UniversesUniverseIdPlacesSortOrder",
     "GetV1UniversesUniverseIdStatsType",
-    "GetV1UsernamesValidateContext",
     "GetV1UsersAvatarBustFormat",
     "GetV1UsersAvatarBustSize",
     "GetV1UsersAvatarFormat",
@@ -4709,7 +4464,6 @@ __all__ = (
     "GetV2GroupsGroupIdGamesV2AccessFilter",
     "GetV2GroupsGroupIdGamesV2Limit",
     "GetV2GroupsGroupIdGamesV2SortOrder",
-    "GetV2PasswordsResetTargetType",
     "GetV2SearchItemsDetailsCategoryFilter",
     "GetV2SearchItemsDetailsCreatorType",
     "GetV2SearchItemsDetailsLimit",
@@ -4721,7 +4475,6 @@ __all__ = (
     "GetV2SponsoredCampaignsCampaignTargetType",
     "GetV2SponsoredCampaignsMultiGetCanUserSponsorCampaignTargetType",
     "GetV2SponsoredCampaignsMultiGetCanUserSponsorResponse200",
-    "GetV2UsernamesValidateContext",
     "GetV2UsersUserIdFavoriteGamesAccessFilter",
     "GetV2UsersUserIdFavoriteGamesLimit",
     "GetV2UsersUserIdFavoriteGamesSortOrder",
@@ -4778,6 +4531,8 @@ __all__ = (
     "IncrementEntryRequest",
     "IncrementOrderedDataStoreEntryRequest",
     "InGameConfigExperimentConfiguration",
+    "Insight",
+    "InsightType",
     "Instance",
     "InstanceCountsType0",
     "Int64ExclusiveStartKeyCursor",
@@ -4803,6 +4558,8 @@ __all__ = (
     "InventoryItemGamePassDetails",
     "InventoryItemPrivateServerDetails",
     "ItemPricingType",
+    "KindOneofCase",
+    "KpiChangeData",
     "LaunchRestartRequest",
     "LaunchRestartRequestPlacesType0",
     "LaunchRestartResponse",
@@ -4844,6 +4601,7 @@ __all__ = (
     "ListMatchmakingPlayerAttributeDefinitionsResponse",
     "ListMatchmakingScoringConfigurationsResponse",
     "ListMatchmakingServerAttributeDefinitionsResponse",
+    "ListMemoryStoreHashMapItemsResponse",
     "ListMemoryStoreSortedMapItemsResponse",
     "ListOrderedDataStoreEntriesResponse",
     "ListPaymentActivitiesLedger",
@@ -4857,9 +4615,11 @@ __all__ = (
     "ListRevisionsResponse",
     "ListUserRestrictionLogsResponse",
     "ListUserRestrictionsResponse",
+    "ListValue",
     "LiteralValueDto",
     "LogMessage",
     "LogSeverity",
+    "LowEndAndroidCrashRateEvidence",
     "LuauExecutionSessionTask",
     "LuauExecutionSessionTaskBinaryInput",
     "LuauExecutionSessionTaskError",
@@ -4901,11 +4661,14 @@ __all__ = (
     "MdeOperation",
     "MdeResult",
     "MemoryStoreFlushOperation",
+    "MemoryStoreHashMapItem",
     "MemoryStoreQueueItem",
     "MemoryStoreSortedMapItem",
     "MessageReaction",
     "Metadata",
     "MetricGranularity",
+    "MetricsSummaryEvidence",
+    "MetricsSummaryInput",
     "MetricValue",
     "MockServerSignalValues",
     "ModelInstanceType",
@@ -4922,12 +4685,14 @@ __all__ = (
     "MusicChartType",
     "MyPrivateServersData",
     "MyPrivateServersResponse",
+    "NullValue",
     "NumericRangeFilter",
     "ObjectiveOption",
     "ObjectiveOptionAudienceTypesItem",
     "ObjectiveOptionObjective",
     "ObjectMeshSummaryType0",
     "OCV1DataStoresDataStore",
+    "OnboardingFunnelData",
     "OpenCloudErrorOfCustomDashboardError",
     "OpenCloudErrorOfCustomDashboardErrorDetails",
     "OpenCloudErrorOfCustomDashboardErrorDetailsReasonType0Type0",
@@ -4948,6 +4713,7 @@ __all__ = (
     "OrderedDataStoreEntry",
     "OrganizationsServiceApiErrorCode",
     "OrganizationsServiceApiErrorResponse",
+    "OutlierData",
     "OwnershipTransferApiErrorCode",
     "OwnershipTransferApiErrorResponse",
     "PaginatedGameEventsResponse",
@@ -4965,6 +4731,7 @@ __all__ = (
     "PaymentMethodType",
     "PaymentMethodVerificationState",
     "PaymentProfile",
+    "PercentChangeEvidence",
     "PerformanceEstimateBudget",
     "PerformanceEstimateBudgetInput",
     "PerformanceEstimateCampaignContext",
@@ -4983,6 +4750,7 @@ __all__ = (
     "PerformanceEstimateTargetOutcomeOutcomeType",
     "PerformanceEstimateValueRange",
     "Period",
+    "PeriodHighEvidence",
     "PersonalizedConfigStatus",
     "PersonalizedThumbnail",
     "PersonalizedThumbnailStatus",
@@ -5007,11 +4775,16 @@ __all__ = (
     "PlanningCampaignContextObjective",
     "Platform",
     "PlayerCategoricalSignalConfiguration",
+    "PlayerFeedbackExampleData",
+    "PlayerFeedbackExamples",
+    "PlayerFeedbackExampleSection",
     "PlayerGeneratedReviewsServiceErrorResponse",
     "PlayerNumericalSignalConfiguration",
     "PlaySession",
     "PlaySessionQueryRequest",
     "PlaySessionQueryResponse",
+    "PluginResponse",
+    "PluginResponseApiListResponse",
     "PostLegacyBadgesV1UniversesUniverseIdBadgesBody",
     "PostLegacyBadgesV1UniversesUniverseIdBadgesBodyPaymentSourceType",
     "PostLegacyGameInternationalizationV1BadgesBadgeIdIconsLanguageCodesLanguageCodeBody",
@@ -5027,7 +4800,6 @@ __all__ = (
     "PostV1CollectionsItemsItemTypeItemTargetIdItemType",
     "PostV1DelistItemTargetType",
     "PostV1DeveloperProductsDeveloperProductIdIconsLanguageCodesLanguageCodeBody",
-    "PostV1ExternalIdentityProviderIdSsoSamlAssertionConsumerServiceBody",
     "PostV1GameIconGamesGameIdLanguageCodesLanguageCodeBody",
     "PostV1GamePassesGamePassIdIconsLanguageCodesLanguageCodeBody",
     "PostV1GamesGameIdThumbnailImageBody",
@@ -5035,6 +4807,8 @@ __all__ = (
     "PostV1PluginsPluginIdIconBody",
     "PostV1UniversesUniverseIdBadgesBody",
     "PostV1UniversesUniverseIdBadgesBodyPaymentSourceType",
+    "PowerCurve",
+    "PowerCurveAnalysisResult",
     "PresenceApiErrorResponse",
     "PresenceType",
     "PreSignedUploadUrl",
@@ -5081,6 +4855,7 @@ __all__ = (
     "PublishingModel",
     "PublishStatus",
     "QueryBenchmarkResult",
+    "QueryBreakdown",
     "QueryCorrectionType0",
     "QueryError",
     "QueryFacetsType0",
@@ -5092,14 +4867,21 @@ __all__ = (
     "QuotaDurationType",
     "QuotaModel",
     "QuotaType",
+    "RaqiQuery",
+    "RatioKpiChangeAttributionData",
     "ReadMemoryStoreQueueItemsResponse",
     "Reason",
+    "Recommendation",
+    "RecommendationType",
     "RegexOperation",
     "RegexStatus",
     "RejectTransferRequest",
     "RemovePlaceMatchmakingScoringConfigurationResponse",
     "ReorderUniverseRegexHttpRequest",
+    "Report",
     "ReportNotificationRequest",
+    "ReportSection",
+    "ReportSectionMetadata",
     "Repository",
     "RequirementCheck",
     "Resource",
@@ -5113,6 +4895,7 @@ __all__ = (
     "RestartUniverseServersRequest",
     "RestartUniverseServersResponse",
     "Restriction",
+    "RetentionPowerCurveData",
     "RevenueSummaryResponse",
     "RevenueSummaryTimeFrame",
     "ReviewCategoryType",
@@ -5423,127 +5206,6 @@ __all__ = (
     "RobloxAppPagePlatformSharedV1Beta1ClientCapabilitiesRegisteredActionTypesItem",
     "RobloxAppPagePlatformSharedV1Beta1ClientCapabilitiesRegisteredUiComponentTypesItem",
     "RobloxAppPagePlatformSharedV1Beta1ClientCapabilitiesRuntimeFlagValues",
-    "RobloxAuthenticationApiModelsAccountLinkParameters",
-    "RobloxAuthenticationApiModelsAccountLinkParametersLinkingPlatform",
-    "RobloxAuthenticationApiModelsAccountPinRequest",
-    "RobloxAuthenticationApiModelsAccountPinResponse",
-    "RobloxAuthenticationApiModelsAccountPinStatusResponse",
-    "RobloxAuthenticationApiModelsAccountUpgradeRequest",
-    "RobloxAuthenticationApiModelsAccountUpgradeRequestGender",
-    "RobloxAuthenticationApiModelsAccountUpgradeRequestUpgradeType",
-    "RobloxAuthenticationApiModelsAccountUpgradeResponse",
-    "RobloxAuthenticationApiModelsAuthMetaDataResponse",
-    "RobloxAuthenticationApiModelsAuthMethodsMetadataResponse",
-    "RobloxAuthenticationApiModelsEmailValidationResponse",
-    "RobloxAuthenticationApiModelsForgotPasswordUserResponse",
-    "RobloxAuthenticationApiModelsLoginMethodModel",
-    "RobloxAuthenticationApiModelsLoginMethodModelMethod",
-    "RobloxAuthenticationApiModelsLoginRequest",
-    "RobloxAuthenticationApiModelsLoginRequestCtype",
-    "RobloxAuthenticationApiModelsLoginResponse",
-    "RobloxAuthenticationApiModelsMetadataResponse",
-    "RobloxAuthenticationApiModelsPasswordChangeModel",
-    "RobloxAuthenticationApiModelsPasswordResetMetadataResponse",
-    "RobloxAuthenticationApiModelsPasswordResetModel",
-    "RobloxAuthenticationApiModelsPasswordResetModelTargetType",
-    "RobloxAuthenticationApiModelsPasswordResetVerificationRequest",
-    "RobloxAuthenticationApiModelsPasswordResetVerificationRequestTargetType",
-    "RobloxAuthenticationApiModelsPasswordResetVerificationResponse",
-    "RobloxAuthenticationApiModelsPasswordStatusResponse",
-    "RobloxAuthenticationApiModelsPasswordValidationModel",
-    "RobloxAuthenticationApiModelsPasswordValidationResponse",
-    "RobloxAuthenticationApiModelsPasswordValidationResponseCode",
-    "RobloxAuthenticationApiModelsProviderInfoModel",
-    "RobloxAuthenticationApiModelsRecommendedUsernameFromDisplayNameRequest",
-    "RobloxAuthenticationApiModelsRecommendedUsernameRequest",
-    "RobloxAuthenticationApiModelsRecommendedUsernameResponse",
-    "RobloxAuthenticationApiModelsRecoverUsernameRequest",
-    "RobloxAuthenticationApiModelsRecoverUsernameRequestTargetType",
-    "RobloxAuthenticationApiModelsRecoverUsernameResponse",
-    "RobloxAuthenticationApiModelsRecoverUsernameResponseTransmissionType",
-    "RobloxAuthenticationApiModelsRecoveryMetadataResponse",
-    "RobloxAuthenticationApiModelsReferralDataModel",
-    "RobloxAuthenticationApiModelsRequestAuditContentValue",
-    "RobloxAuthenticationApiModelsRequestAuditContentValueParameters",
-    "RobloxAuthenticationApiModelsRequestAuditSystemContent",
-    "RobloxAuthenticationApiModelsRequestAuditSystemContentAdditionalAuditContent",
-    "RobloxAuthenticationApiModelsRequestAuditSystemContentCapturedAuditContent",
-    "RobloxAuthenticationApiModelsRequestConfirmLinkCandidateRequest",
-    "RobloxAuthenticationApiModelsRequestDeletePasskeysRequest",
-    "RobloxAuthenticationApiModelsRequestExternalAccessRequest",
-    "RobloxAuthenticationApiModelsRequestExternalAccessRequestAdditionalInfoPayload",
-    "RobloxAuthenticationApiModelsRequestExternalAccessRequestIdentityProviderPlatformType",
-    "RobloxAuthenticationApiModelsRequestExternalLoginAndLinkRequest",
-    "RobloxAuthenticationApiModelsRequestExternalLoginAndLinkRequestAdditionalInfoPayload",
-    "RobloxAuthenticationApiModelsRequestExternalLoginAndLinkRequestCtype",
-    "RobloxAuthenticationApiModelsRequestExternalLoginAndLinkRequestIdentityProviderPlatformType",
-    "RobloxAuthenticationApiModelsRequestExternalLoginRequest",
-    "RobloxAuthenticationApiModelsRequestExternalLoginRequestAdditionalData",
-    "RobloxAuthenticationApiModelsRequestExternalLoginRequestIdentityProvider",
-    "RobloxAuthenticationApiModelsRequestExternalSignupRequest",
-    "RobloxAuthenticationApiModelsRequestExternalSignupRequestAdditionalInfoPayload",
-    "RobloxAuthenticationApiModelsRequestExternalSignupRequestIdentityProviderPlatformType",
-    "RobloxAuthenticationApiModelsRequestExternalUnlinkRequest",
-    "RobloxAuthenticationApiModelsRequestExternalUnlinkRequestAdditionalInfoPayload",
-    "RobloxAuthenticationApiModelsRequestExternalUnlinkRequestIdentityProviderPlatformType",
-    "RobloxAuthenticationApiModelsRequestFinishARPreAuthPasskeyRegistrationRequest",
-    "RobloxAuthenticationApiModelsRequestFinishPasskeyPreauthRegistrationRequest",
-    "RobloxAuthenticationApiModelsRequestFinishPasskeyRegistrationRequest",
-    "RobloxAuthenticationApiModelsRequestIdentityVerificationLoginRequest",
-    "RobloxAuthenticationApiModelsRequestInitializeLoginRequest",
-    "RobloxAuthenticationApiModelsRequestInitializeLoginRequestCtype",
-    "RobloxAuthenticationApiModelsRequestListPasskeysRequest",
-    "RobloxAuthenticationApiModelsRequestLogoutFromAllSessionsAndReauthenticateRequest",
-    "RobloxAuthenticationApiModelsRequestLogoutV3Request",
-    "RobloxAuthenticationApiModelsRequestOtpSessionModel",
-    "RobloxAuthenticationApiModelsRequestOtpSessionModelOtpContactType",
-    "RobloxAuthenticationApiModelsRequestRenamePasskeyRequest",
-    "RobloxAuthenticationApiModelsRequestSecureAuthenticationIntentModel",
-    "RobloxAuthenticationApiModelsRequestStartAuthenticationByUserRequest",
-    "RobloxAuthenticationApiModelsRequestStartAuthenticationByUserRequestCtype",
-    "RobloxAuthenticationApiModelsRequestStartPasskeyPreauthRegistrationRequest",
-    "RobloxAuthenticationApiModelsRequestStartPasskeyRegistrationRequest",
-    "RobloxAuthenticationApiModelsResponseExternalIdentityGatewayExternalIdentityAccessResponse",
-    "RobloxAuthenticationApiModelsResponseExternalIdentityGatewayExternalIdentityNonceResponse",
-    "RobloxAuthenticationApiModelsResponseExternalIdentityGatewayExternalLoginResponse",
-    "RobloxAuthenticationApiModelsResponseExternalIdentityGatewayLinkCandidateResponse",
-    "RobloxAuthenticationApiModelsResponseGetClientAssertionResponse",
-    "RobloxAuthenticationApiModelsResponseInitializeLoginResponse",
-    "RobloxAuthenticationApiModelsResponseListPasskeyCredentialResponse",
-    "RobloxAuthenticationApiModelsResponsePasskeyCredential",
-    "RobloxAuthenticationApiModelsResponseSilentUpgradeEligibilityResponse",
-    "RobloxAuthenticationApiModelsResponseStartAuthenticationByUserResponse",
-    "RobloxAuthenticationApiModelsResponseStartAuthenticationResponse",
-    "RobloxAuthenticationApiModelsResponseStartPasskeyPreauthRegistrationResponse",
-    "RobloxAuthenticationApiModelsResponseStartPasskeyRegistrationResponse",
-    "RobloxAuthenticationApiModelsRevertAccountInfoResponse",
-    "RobloxAuthenticationApiModelsRevertAccountSubmitRequest",
-    "RobloxAuthenticationApiModelsSendResetPasswordRequest",
-    "RobloxAuthenticationApiModelsSendResetPasswordRequestTargetType",
-    "RobloxAuthenticationApiModelsSendResetPasswordResponse",
-    "RobloxAuthenticationApiModelsSendResetPasswordResponseTransmissionType",
-    "RobloxAuthenticationApiModelsSignupRequest",
-    "RobloxAuthenticationApiModelsSignupRequestGender",
-    "RobloxAuthenticationApiModelsSignupRequestSignupType",
-    "RobloxAuthenticationApiModelsSignupResponse",
-    "RobloxAuthenticationApiModelsSocialAuthenticationDisconnectRequest",
-    "RobloxAuthenticationApiModelsSocialProvidersResponse",
-    "RobloxAuthenticationApiModelsTwoStepVerificationSentResponse",
-    "RobloxAuthenticationApiModelsTwoStepVerificationSentResponseMediaType",
-    "RobloxAuthenticationApiModelsTwoStepVerificationV3LoginResponse",
-    "RobloxAuthenticationApiModelsUsernameChangePriceResponse",
-    "RobloxAuthenticationApiModelsUsernameChangeRequest",
-    "RobloxAuthenticationApiModelsUsernamesResponse",
-    "RobloxAuthenticationApiModelsUsernameValidationRequest",
-    "RobloxAuthenticationApiModelsUsernameValidationRequestContext",
-    "RobloxAuthenticationApiModelsUsernameValidationResponse",
-    "RobloxAuthenticationApiModelsUsernameValidationResponseCode",
-    "RobloxAuthenticationApiModelsXboxCollectionsOfUserResponse",
-    "RobloxAuthenticationApiModelsXboxConnectionModel",
-    "RobloxAuthenticationApiModelsXboxLoginConsecutiveDaysResponse",
-    "RobloxAuthenticationApiModelsXboxTranslateRequest",
-    "RobloxAuthenticationApiModelsXboxUserModel",
-    "RobloxAuthenticationApiTwoStepVerificationLoginRequest",
     "RobloxAvatarMarketplacePublishingAvatarMarketplacePublishingGatewayV1Beta1DynamicPriceConfiguration",
     "RobloxAvatarMarketplacePublishingAvatarMarketplacePublishingGatewayV1Beta1ItemDelistingStatus",
     "RobloxAvatarMarketplacePublishingAvatarMarketplacePublishingGatewayV1Beta1ItemDelistingStatusStatus",
@@ -5557,10 +5219,12 @@ __all__ = (
     "RobloxBadgesApiBadgeCreatorResponse",
     "RobloxBadgesApiBadgeMetadataResponse",
     "RobloxBadgesApiBadgeResponse",
+    "RobloxBadgesApiBadgesOrderingBin",
     "RobloxBadgesApiGetBadgesByUserResponse",
     "RobloxBadgesApiIconUploadResponse",
     "RobloxBadgesApiUniverseResponse",
     "RobloxBadgesApiUpdateBadgeRequest",
+    "RobloxBadgesApiUpdateBadgesOrderRequest",
     "RobloxCatalogApiAssetFavoriteModel",
     "RobloxCatalogApiBatchItemDetailsCompleteResponse",
     "RobloxCatalogApiBundleCreatorModel",
@@ -5932,7 +5596,6 @@ __all__ = (
     "RobloxItemConfigurationApiModelsMarketplaceItemDiscoverabilityDetails",
     "RobloxItemConfigurationApiModelsMarketplaceItemLicensingInfo",
     "RobloxItemConfigurationApiModelsMarketplaceItemLicensingInfoState",
-    "RobloxItemConfigurationApiModelsMarketplaceItemRegionalRentalPrice",
     "RobloxItemConfigurationApiModelsMarketplaceItemSaleLocation",
     "RobloxItemConfigurationApiModelsMarketplaceItemSaleLocationSaleLocationType",
     "RobloxItemConfigurationApiModelsMarketplaceItemTaxonomyDetails",
@@ -5997,7 +5660,6 @@ __all__ = (
     "RobloxItemConfigurationApiModelsResponseGetCategoriesResponse",
     "RobloxItemConfigurationApiModelsResponseGetItemsByTokenResponse",
     "RobloxItemConfigurationApiModelsResponseGetPriceFloorResponse",
-    "RobloxItemConfigurationApiModelsResponseGetRentalPricingPreviewResponse",
     "RobloxItemConfigurationApiModelsResponseGroupInfo",
     "RobloxItemConfigurationApiModelsResponseIsActionAllowedForItemTypeResponse",
     "RobloxItemConfigurationApiModelsResponseIsActionAllowedForItemTypeResponseMetadataPermissions",
@@ -6014,7 +5676,6 @@ __all__ = (
     "RobloxItemConfigurationApiPublishingFeeResponse",
     "RobloxItemConfigurationApiPublishingFeeResponsePublishingFeeType",
     "RobloxItemConfigurationApiRegionalPrice",
-    "RobloxItemConfigurationApiRentalOption",
     "RobloxItemConfigurationApiRevenueSplit",
     "RobloxItemConfigurationApiRevenueSplitTier",
     "RobloxItemConfigurationApiScheduledPublishingSettings",
@@ -6250,7 +5911,6 @@ __all__ = (
     "RobloxWebResponsesRelatedEntityTypeResponseRobloxUsersClientAssociatedEntityTypeType",
     "RobloxWebResponsesRelatedEntityTypeResponseRobloxWebResponsesGroupsGroupOwnerType",
     "RobloxWebResponsesRelatedEntityTypeResponseRobloxWebResponsesGroupsGroupOwnerTypeType",
-    "RobloxWebResponsesUsersLegacyUserResponse",
     "RobloxWebResponsesUsersSkinnyUserResponse",
     "RobloxWebWebAPIApiEmptyResponseModel",
     "RobloxWebWebAPIModelsApiArrayResponseRobloxAdsApiModelsResponseSponsoredPageResponse",
@@ -6316,11 +5976,13 @@ __all__ = (
     "RobloxWebWebAPIModelsApiPageResponseRobloxUsersApiUsernameHistoryResponse",
     "RobloxWebWebAPIModelsApiPageResponseRobloxWebResponsesGamesGameFavoriteResponseModel",
     "RobloxWebWebAPIModelsApiPageResponseRobloxWebResponsesGamesGameResponseV2",
-    "RobloxWebWebAPIModelsApiSuccessResponse",
     "RobuxRateBreakdown",
     "Role",
     "RolesModel",
     "RollbackAssetVersionRequest",
+    "RootPlaceDefaultNameInsight",
+    "RootPlaceDefaultOrEmptyDescriptionInsight",
+    "RootPlaceSimilarToTemplateInsight",
     "RpnOperandDto",
     "RpnTokenDto",
     "RsvpStatus",
@@ -6337,6 +5999,9 @@ __all__ = (
     "SearchCreatorStoreAssetsRequestType0",
     "SearchCreatorStoreAssetsResponseType0",
     "SearchView",
+    "SeasonalBenchmarkComparisonData",
+    "SeasonalBenchmarkComparisonType",
+    "SeasonalBenchmarkPeriodType",
     "Secret",
     "SecretPaginatedList",
     "SecretsStoreServiceProblemDetails",
@@ -6359,10 +6024,15 @@ __all__ = (
     "SetStartPlaceOverrideResponse",
     "ShutdownGameInstancesRequest",
     "ShutdownGameInstancesResponse",
+    "Signal",
+    "SignalType",
+    "SignificanceLevel",
+    "SignificantFunnelStepData",
     "SingleConfigExperimentVariant",
     "SkinnyUserResponse",
     "SnapshotDataStoresRequest",
     "SnapshotDataStoresResponse",
+    "SnoozeInsightResponse",
     "SocialLink",
     "SocialLinkModelType0",
     "SortCategory",
@@ -6373,6 +6043,8 @@ __all__ = (
     "State",
     "Status",
     "StringExclusiveStartKeyCursor",
+    "Struct",
+    "StructFieldsType0",
     "StructuredStackFrame",
     "SubjectType",
     "SubmitManualPaymentRequest",
@@ -6381,6 +6053,7 @@ __all__ = (
     "SummaryCardTile",
     "SummaryCardTileAggregationType0Type0",
     "SummaryCardTileTitleSourceType0Type0",
+    "SummaryReportEvidence",
     "Targeting",
     "TargetingAgeGroupsItem",
     "TargetingAudienceType",
@@ -6415,15 +6088,20 @@ __all__ = (
     "TranslateTextRequest",
     "TranslateTextResponse",
     "TranslateTextResponseTranslations",
-    "UmsUmsServiceModelsOpenCloudOpenCloudBatchGetHashMapItemsRequest",
-    "UmsUmsServiceModelsOpenCloudOpenCloudBatchGetHashMapItemsResponse",
-    "UmsUmsServiceModelsOpenCloudOpenCloudHashMapItem",
-    "UmsUmsServiceModelsOpenCloudOpenCloudListKeysHashMapItemsResponse",
     "UnassignRoleGroupMembershipRequest",
     "UndeleteDataStoreRequest",
+    "UnderPerformingSegmentData",
     "UnfollowExperienceNotificationRequest",
     "Universe",
     "UniverseAgeRating",
+    "UniverseAnalyticsInsightsApiAny",
+    "UniverseAnalyticsInsightsApiBenchmarkType",
+    "UniverseAnalyticsInsightsApiBreakdownValue",
+    "UniverseAnalyticsInsightsApiFilterOperation",
+    "UniverseAnalyticsInsightsApiMetricGranularity",
+    "UniverseAnalyticsInsightsApiQueryFilter",
+    "UniverseAnalyticsInsightsApiResourceType",
+    "UniverseAnalyticsInsightsApiStatus",
     "UniverseExperimentMetric",
     "UniverseMetricConfiguration",
     "UniverseRegexHttpResponse",
@@ -6495,6 +6173,7 @@ __all__ = (
     "UserSocialNetworkProfilesVisibility",
     "ValidateCampaignResponse",
     "ValidateDashboardDocumentResponse",
+    "Value",
     "VariantMeta",
     "VerificationModel",
     "VerificationStatus",
@@ -6502,6 +6181,7 @@ __all__ = (
     "VerifiedBadgeUserResponse",
     "VideoOptions",
     "VideoOptionsSourcesItem",
+    "VirtualEventData",
     "VirtualEventsApiProblemDetails",
     "VotingModelType0",
 )
