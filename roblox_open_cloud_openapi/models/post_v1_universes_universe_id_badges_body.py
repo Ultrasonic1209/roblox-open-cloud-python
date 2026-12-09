@@ -29,6 +29,10 @@ class PostV1UniversesUniverseIdBadgesBody:
             must be supplied.
         expected_cost (int | Unset): User expected cost of a badge.
         is_active (bool | Unset): Whether or not the badge should be created in the active state.
+        idempotency_key (str | Unset): The client's key for this create attempt. Optional; when passed it must be a
+            UUID.
+            A resend with the same key is not charged again. It fails rather than returning the first badge,
+            so check whether the first create succeeded before retrying with a new key.
     """
 
     name: str | Unset = UNSET
@@ -37,6 +41,7 @@ class PostV1UniversesUniverseIdBadgesBody:
     files: File | Unset = UNSET
     expected_cost: int | Unset = UNSET
     is_active: bool | Unset = UNSET
+    idempotency_key: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -56,6 +61,8 @@ class PostV1UniversesUniverseIdBadgesBody:
 
         is_active = self.is_active
 
+        idempotency_key = self.idempotency_key
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -71,6 +78,8 @@ class PostV1UniversesUniverseIdBadgesBody:
             field_dict["expectedCost"] = expected_cost
         if is_active is not UNSET:
             field_dict["isActive"] = is_active
+        if idempotency_key is not UNSET:
+            field_dict["idempotencyKey"] = idempotency_key
 
         return field_dict
 
@@ -94,6 +103,9 @@ class PostV1UniversesUniverseIdBadgesBody:
 
         if not isinstance(self.is_active, Unset):
             files.append(("isActive", (None, str(self.is_active).encode(), "text/plain")))
+
+        if not isinstance(self.idempotency_key, Unset):
+            files.append(("idempotencyKey", (None, str(self.idempotency_key).encode(), "text/plain")))
 
         for prop_name, prop in self.additional_properties.items():
             files.append((prop_name, (None, str(prop).encode(), "text/plain")))
@@ -125,6 +137,8 @@ class PostV1UniversesUniverseIdBadgesBody:
 
         is_active = d.pop("isActive", UNSET)
 
+        idempotency_key = d.pop("idempotencyKey", UNSET)
+
         post_v1_universes_universe_id_badges_body = cls(
             name=name,
             description=description,
@@ -132,6 +146,7 @@ class PostV1UniversesUniverseIdBadgesBody:
             files=files,
             expected_cost=expected_cost,
             is_active=is_active,
+            idempotency_key=idempotency_key,
         )
 
         post_v1_universes_universe_id_badges_body.additional_properties = d

@@ -18,7 +18,7 @@ class RobloxGroupsApiGroupRoleResponse:
     Attributes:
         id (int | Unset): The ID of the role.
         name (str | Unset): The name of the role.
-        description (str | Unset): The description of the role.
+        description (str | Unset): Deprecated. The description of the role. It may be empty.
             Not all endpoints return it. Some endpoints return it only to callers who can change member ranks in the group.
             When not returned, the field is absent.
         rank (int | Unset): The rank of the role, from 0 to 255.

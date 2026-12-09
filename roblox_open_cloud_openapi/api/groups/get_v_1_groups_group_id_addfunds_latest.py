@@ -82,7 +82,9 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | RobloxEconomyApiModelsLatestAddFundsResponse]:
-    """
+    """Gets the add funds rate limit for the specified group, and the date funds were last added if it is
+    still within that limit.
+
     Args:
         group_id (int):
 
@@ -110,7 +112,9 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | RobloxEconomyApiModelsLatestAddFundsResponse | None:
-    """
+    """Gets the add funds rate limit for the specified group, and the date funds were last added if it is
+    still within that limit.
+
     Args:
         group_id (int):
 
@@ -133,7 +137,9 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | RobloxEconomyApiModelsLatestAddFundsResponse]:
-    """
+    """Gets the add funds rate limit for the specified group, and the date funds were last added if it is
+    still within that limit.
+
     Args:
         group_id (int):
 
@@ -159,7 +165,9 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | RobloxEconomyApiModelsLatestAddFundsResponse | None:
-    """
+    """Gets the add funds rate limit for the specified group, and the date funds were last added if it is
+    still within that limit.
+
     Args:
         group_id (int):
 

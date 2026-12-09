@@ -74,7 +74,8 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | bool]:
-    """
+    """Checks whether the authenticated user can add funds to the specified group.
+
     Args:
         group_id (int):
 
@@ -102,7 +103,8 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | bool | None:
-    """
+    """Checks whether the authenticated user can add funds to the specified group.
+
     Args:
         group_id (int):
 
@@ -125,7 +127,8 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | bool]:
-    """
+    """Checks whether the authenticated user can add funds to the specified group.
+
     Args:
         group_id (int):
 
@@ -151,7 +154,8 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | bool | None:
-    """
+    """Checks whether the authenticated user can add funds to the specified group.
+
     Args:
         group_id (int):
 

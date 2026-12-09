@@ -424,6 +424,8 @@ from .error_code import ErrorCode
 from .error_envelope import ErrorEnvelope
 from .error_info import ErrorInfo
 from .error_info_metadata_type_0 import ErrorInfoMetadataType0
+from .error_log_detail import ErrorLogDetail
+from .error_log_detail_response import ErrorLogDetailResponse
 from .error_response import ErrorResponse
 from .event_category import EventCategory
 from .event_media import EventMedia
@@ -613,6 +615,8 @@ from .get_v1_games_multiget_thumbnails_format import GetV1GamesMultigetThumbnail
 from .get_v1_games_multiget_thumbnails_size import GetV1GamesMultigetThumbnailsSize
 from .get_v1_games_universe_id_thumbnails_format import GetV1GamesUniverseIdThumbnailsFormat
 from .get_v1_games_universe_id_thumbnails_size import GetV1GamesUniverseIdThumbnailsSize
+from .get_v1_groups_group_id_announcements_limit import GetV1GroupsGroupIdAnnouncementsLimit
+from .get_v1_groups_group_id_announcements_sort_order import GetV1GroupsGroupIdAnnouncementsSortOrder
 from .get_v1_groups_group_id_audit_log_action_type import GetV1GroupsGroupIdAuditLogActionType
 from .get_v1_groups_group_id_audit_log_limit import GetV1GroupsGroupIdAuditLogLimit
 from .get_v1_groups_group_id_audit_log_sort_order import GetV1GroupsGroupIdAuditLogSortOrder
@@ -676,6 +680,7 @@ from .get_v1_universes_universe_id_places_sort_order import GetV1UniversesUniver
 from .get_v1_universes_universe_id_stats_type import GetV1UniversesUniverseIdStatsType
 from .get_v1_user_universes_limit import GetV1UserUniversesLimit
 from .get_v1_user_universes_sort_order import GetV1UserUniversesSortOrder
+from .get_v1_usernames_validate_context import GetV1UsernamesValidateContext
 from .get_v1_users_avatar_bust_format import GetV1UsersAvatarBustFormat
 from .get_v1_users_avatar_bust_size import GetV1UsersAvatarBustSize
 from .get_v1_users_avatar_format import GetV1UsersAvatarFormat
@@ -732,6 +737,7 @@ from .get_v2_groups_group_id_games_sort_order import GetV2GroupsGroupIdGamesSort
 from .get_v2_groups_group_id_games_v2_access_filter import GetV2GroupsGroupIdGamesV2AccessFilter
 from .get_v2_groups_group_id_games_v2_limit import GetV2GroupsGroupIdGamesV2Limit
 from .get_v2_groups_group_id_games_v2_sort_order import GetV2GroupsGroupIdGamesV2SortOrder
+from .get_v2_passwords_reset_target_type import GetV2PasswordsResetTargetType
 from .get_v2_search_items_details_category_filter import GetV2SearchItemsDetailsCategoryFilter
 from .get_v2_search_items_details_creator_type import GetV2SearchItemsDetailsCreatorType
 from .get_v2_search_items_details_limit import GetV2SearchItemsDetailsLimit
@@ -749,6 +755,7 @@ from .get_v2_sponsored_campaigns_multi_get_can_user_sponsor_campaign_target_type
 from .get_v2_sponsored_campaigns_multi_get_can_user_sponsor_response_200 import (
     GetV2SponsoredCampaignsMultiGetCanUserSponsorResponse200,
 )
+from .get_v2_usernames_validate_context import GetV2UsernamesValidateContext
 from .get_v2_users_user_id_favorite_games_access_filter import GetV2UsersUserIdFavoriteGamesAccessFilter
 from .get_v2_users_user_id_favorite_games_limit import GetV2UsersUserIdFavoriteGamesLimit
 from .get_v2_users_user_id_favorite_games_sort_order import GetV2UsersUserIdFavoriteGamesSortOrder
@@ -1133,6 +1140,9 @@ from .post_v1_collections_items_item_type_item_target_id_item_type import (
 from .post_v1_delist_item_target_type import PostV1DelistItemTargetType
 from .post_v1_developer_products_developer_product_id_icons_language_codes_language_code_body import (
     PostV1DeveloperProductsDeveloperProductIdIconsLanguageCodesLanguageCodeBody,
+)
+from .post_v1_external_identity_provider_id_sso_saml_assertion_consumer_service_body import (
+    PostV1ExternalIdentityProviderIdSsoSamlAssertionConsumerServiceBody,
 )
 from .post_v1_game_icon_games_game_id_language_codes_language_code_body import (
     PostV1GameIconGamesGameIdLanguageCodesLanguageCodeBody,
@@ -1902,6 +1912,325 @@ from .roblox_app_page_platform_shared_v1_beta_1_client_capabilities_registered_u
 from .roblox_app_page_platform_shared_v1_beta_1_client_capabilities_runtime_flag_values import (
     RobloxAppPagePlatformSharedV1Beta1ClientCapabilitiesRuntimeFlagValues,
 )
+from .roblox_authentication_api_models_account_link_parameters import RobloxAuthenticationApiModelsAccountLinkParameters
+from .roblox_authentication_api_models_account_link_parameters_linking_platform import (
+    RobloxAuthenticationApiModelsAccountLinkParametersLinkingPlatform,
+)
+from .roblox_authentication_api_models_account_pin_request import RobloxAuthenticationApiModelsAccountPinRequest
+from .roblox_authentication_api_models_account_pin_response import RobloxAuthenticationApiModelsAccountPinResponse
+from .roblox_authentication_api_models_account_pin_status_response import (
+    RobloxAuthenticationApiModelsAccountPinStatusResponse,
+)
+from .roblox_authentication_api_models_account_upgrade_request import RobloxAuthenticationApiModelsAccountUpgradeRequest
+from .roblox_authentication_api_models_account_upgrade_request_gender import (
+    RobloxAuthenticationApiModelsAccountUpgradeRequestGender,
+)
+from .roblox_authentication_api_models_account_upgrade_request_upgrade_type import (
+    RobloxAuthenticationApiModelsAccountUpgradeRequestUpgradeType,
+)
+from .roblox_authentication_api_models_account_upgrade_response import (
+    RobloxAuthenticationApiModelsAccountUpgradeResponse,
+)
+from .roblox_authentication_api_models_auth_meta_data_response import RobloxAuthenticationApiModelsAuthMetaDataResponse
+from .roblox_authentication_api_models_auth_methods_metadata_response import (
+    RobloxAuthenticationApiModelsAuthMethodsMetadataResponse,
+)
+from .roblox_authentication_api_models_email_validation_response import (
+    RobloxAuthenticationApiModelsEmailValidationResponse,
+)
+from .roblox_authentication_api_models_forgot_password_user_response import (
+    RobloxAuthenticationApiModelsForgotPasswordUserResponse,
+)
+from .roblox_authentication_api_models_login_method_model import RobloxAuthenticationApiModelsLoginMethodModel
+from .roblox_authentication_api_models_login_method_model_method import (
+    RobloxAuthenticationApiModelsLoginMethodModelMethod,
+)
+from .roblox_authentication_api_models_login_request import RobloxAuthenticationApiModelsLoginRequest
+from .roblox_authentication_api_models_login_request_ctype import RobloxAuthenticationApiModelsLoginRequestCtype
+from .roblox_authentication_api_models_login_response import RobloxAuthenticationApiModelsLoginResponse
+from .roblox_authentication_api_models_metadata_response import RobloxAuthenticationApiModelsMetadataResponse
+from .roblox_authentication_api_models_password_change_model import RobloxAuthenticationApiModelsPasswordChangeModel
+from .roblox_authentication_api_models_password_reset_metadata_response import (
+    RobloxAuthenticationApiModelsPasswordResetMetadataResponse,
+)
+from .roblox_authentication_api_models_password_reset_model import RobloxAuthenticationApiModelsPasswordResetModel
+from .roblox_authentication_api_models_password_reset_model_target_type import (
+    RobloxAuthenticationApiModelsPasswordResetModelTargetType,
+)
+from .roblox_authentication_api_models_password_reset_verification_request import (
+    RobloxAuthenticationApiModelsPasswordResetVerificationRequest,
+)
+from .roblox_authentication_api_models_password_reset_verification_request_target_type import (
+    RobloxAuthenticationApiModelsPasswordResetVerificationRequestTargetType,
+)
+from .roblox_authentication_api_models_password_reset_verification_response import (
+    RobloxAuthenticationApiModelsPasswordResetVerificationResponse,
+)
+from .roblox_authentication_api_models_password_status_response import (
+    RobloxAuthenticationApiModelsPasswordStatusResponse,
+)
+from .roblox_authentication_api_models_password_validation_model import (
+    RobloxAuthenticationApiModelsPasswordValidationModel,
+)
+from .roblox_authentication_api_models_password_validation_response import (
+    RobloxAuthenticationApiModelsPasswordValidationResponse,
+)
+from .roblox_authentication_api_models_password_validation_response_code import (
+    RobloxAuthenticationApiModelsPasswordValidationResponseCode,
+)
+from .roblox_authentication_api_models_provider_info_model import RobloxAuthenticationApiModelsProviderInfoModel
+from .roblox_authentication_api_models_recommended_username_from_display_name_request import (
+    RobloxAuthenticationApiModelsRecommendedUsernameFromDisplayNameRequest,
+)
+from .roblox_authentication_api_models_recommended_username_request import (
+    RobloxAuthenticationApiModelsRecommendedUsernameRequest,
+)
+from .roblox_authentication_api_models_recommended_username_response import (
+    RobloxAuthenticationApiModelsRecommendedUsernameResponse,
+)
+from .roblox_authentication_api_models_recover_username_request import (
+    RobloxAuthenticationApiModelsRecoverUsernameRequest,
+)
+from .roblox_authentication_api_models_recover_username_request_target_type import (
+    RobloxAuthenticationApiModelsRecoverUsernameRequestTargetType,
+)
+from .roblox_authentication_api_models_recover_username_response import (
+    RobloxAuthenticationApiModelsRecoverUsernameResponse,
+)
+from .roblox_authentication_api_models_recover_username_response_transmission_type import (
+    RobloxAuthenticationApiModelsRecoverUsernameResponseTransmissionType,
+)
+from .roblox_authentication_api_models_recovery_metadata_response import (
+    RobloxAuthenticationApiModelsRecoveryMetadataResponse,
+)
+from .roblox_authentication_api_models_referral_data_model import RobloxAuthenticationApiModelsReferralDataModel
+from .roblox_authentication_api_models_request_audit_content_value import (
+    RobloxAuthenticationApiModelsRequestAuditContentValue,
+)
+from .roblox_authentication_api_models_request_audit_content_value_parameters import (
+    RobloxAuthenticationApiModelsRequestAuditContentValueParameters,
+)
+from .roblox_authentication_api_models_request_audit_system_content import (
+    RobloxAuthenticationApiModelsRequestAuditSystemContent,
+)
+from .roblox_authentication_api_models_request_audit_system_content_additional_audit_content import (
+    RobloxAuthenticationApiModelsRequestAuditSystemContentAdditionalAuditContent,
+)
+from .roblox_authentication_api_models_request_audit_system_content_captured_audit_content import (
+    RobloxAuthenticationApiModelsRequestAuditSystemContentCapturedAuditContent,
+)
+from .roblox_authentication_api_models_request_confirm_link_candidate_request import (
+    RobloxAuthenticationApiModelsRequestConfirmLinkCandidateRequest,
+)
+from .roblox_authentication_api_models_request_delete_passkeys_request import (
+    RobloxAuthenticationApiModelsRequestDeletePasskeysRequest,
+)
+from .roblox_authentication_api_models_request_external_access_request import (
+    RobloxAuthenticationApiModelsRequestExternalAccessRequest,
+)
+from .roblox_authentication_api_models_request_external_access_request_additional_info_payload import (
+    RobloxAuthenticationApiModelsRequestExternalAccessRequestAdditionalInfoPayload,
+)
+from .roblox_authentication_api_models_request_external_access_request_identity_provider_platform_type import (
+    RobloxAuthenticationApiModelsRequestExternalAccessRequestIdentityProviderPlatformType,
+)
+from .roblox_authentication_api_models_request_external_login_and_link_request import (
+    RobloxAuthenticationApiModelsRequestExternalLoginAndLinkRequest,
+)
+from .roblox_authentication_api_models_request_external_login_and_link_request_additional_info_payload import (
+    RobloxAuthenticationApiModelsRequestExternalLoginAndLinkRequestAdditionalInfoPayload,
+)
+from .roblox_authentication_api_models_request_external_login_and_link_request_ctype import (
+    RobloxAuthenticationApiModelsRequestExternalLoginAndLinkRequestCtype,
+)
+from .roblox_authentication_api_models_request_external_login_and_link_request_identity_provider_platform_type import (
+    RobloxAuthenticationApiModelsRequestExternalLoginAndLinkRequestIdentityProviderPlatformType,
+)
+from .roblox_authentication_api_models_request_external_login_request import (
+    RobloxAuthenticationApiModelsRequestExternalLoginRequest,
+)
+from .roblox_authentication_api_models_request_external_login_request_additional_data import (
+    RobloxAuthenticationApiModelsRequestExternalLoginRequestAdditionalData,
+)
+from .roblox_authentication_api_models_request_external_login_request_identity_provider import (
+    RobloxAuthenticationApiModelsRequestExternalLoginRequestIdentityProvider,
+)
+from .roblox_authentication_api_models_request_external_signup_request import (
+    RobloxAuthenticationApiModelsRequestExternalSignupRequest,
+)
+from .roblox_authentication_api_models_request_external_signup_request_additional_info_payload import (
+    RobloxAuthenticationApiModelsRequestExternalSignupRequestAdditionalInfoPayload,
+)
+from .roblox_authentication_api_models_request_external_signup_request_identity_provider_platform_type import (
+    RobloxAuthenticationApiModelsRequestExternalSignupRequestIdentityProviderPlatformType,
+)
+from .roblox_authentication_api_models_request_external_unlink_request import (
+    RobloxAuthenticationApiModelsRequestExternalUnlinkRequest,
+)
+from .roblox_authentication_api_models_request_external_unlink_request_additional_info_payload import (
+    RobloxAuthenticationApiModelsRequestExternalUnlinkRequestAdditionalInfoPayload,
+)
+from .roblox_authentication_api_models_request_external_unlink_request_identity_provider_platform_type import (
+    RobloxAuthenticationApiModelsRequestExternalUnlinkRequestIdentityProviderPlatformType,
+)
+from .roblox_authentication_api_models_request_finish_ar_pre_auth_passkey_registration_request import (
+    RobloxAuthenticationApiModelsRequestFinishARPreAuthPasskeyRegistrationRequest,
+)
+from .roblox_authentication_api_models_request_finish_passkey_preauth_registration_request import (
+    RobloxAuthenticationApiModelsRequestFinishPasskeyPreauthRegistrationRequest,
+)
+from .roblox_authentication_api_models_request_finish_passkey_registration_request import (
+    RobloxAuthenticationApiModelsRequestFinishPasskeyRegistrationRequest,
+)
+from .roblox_authentication_api_models_request_identity_verification_login_request import (
+    RobloxAuthenticationApiModelsRequestIdentityVerificationLoginRequest,
+)
+from .roblox_authentication_api_models_request_initialize_login_request import (
+    RobloxAuthenticationApiModelsRequestInitializeLoginRequest,
+)
+from .roblox_authentication_api_models_request_initialize_login_request_ctype import (
+    RobloxAuthenticationApiModelsRequestInitializeLoginRequestCtype,
+)
+from .roblox_authentication_api_models_request_list_passkeys_request import (
+    RobloxAuthenticationApiModelsRequestListPasskeysRequest,
+)
+from .roblox_authentication_api_models_request_logout_from_all_sessions_and_reauthenticate_request import (
+    RobloxAuthenticationApiModelsRequestLogoutFromAllSessionsAndReauthenticateRequest,
+)
+from .roblox_authentication_api_models_request_logout_v3_request import (
+    RobloxAuthenticationApiModelsRequestLogoutV3Request,
+)
+from .roblox_authentication_api_models_request_otp_session_model import (
+    RobloxAuthenticationApiModelsRequestOtpSessionModel,
+)
+from .roblox_authentication_api_models_request_otp_session_model_otp_contact_type import (
+    RobloxAuthenticationApiModelsRequestOtpSessionModelOtpContactType,
+)
+from .roblox_authentication_api_models_request_rename_passkey_request import (
+    RobloxAuthenticationApiModelsRequestRenamePasskeyRequest,
+)
+from .roblox_authentication_api_models_request_secure_authentication_intent_model import (
+    RobloxAuthenticationApiModelsRequestSecureAuthenticationIntentModel,
+)
+from .roblox_authentication_api_models_request_start_authentication_by_user_request import (
+    RobloxAuthenticationApiModelsRequestStartAuthenticationByUserRequest,
+)
+from .roblox_authentication_api_models_request_start_authentication_by_user_request_ctype import (
+    RobloxAuthenticationApiModelsRequestStartAuthenticationByUserRequestCtype,
+)
+from .roblox_authentication_api_models_request_start_passkey_preauth_registration_request import (
+    RobloxAuthenticationApiModelsRequestStartPasskeyPreauthRegistrationRequest,
+)
+from .roblox_authentication_api_models_request_start_passkey_registration_request import (
+    RobloxAuthenticationApiModelsRequestStartPasskeyRegistrationRequest,
+)
+from .roblox_authentication_api_models_response_external_identity_gateway_external_identity_access_response import (
+    RobloxAuthenticationApiModelsResponseExternalIdentityGatewayExternalIdentityAccessResponse,
+)
+from .roblox_authentication_api_models_response_external_identity_gateway_external_identity_nonce_response import (
+    RobloxAuthenticationApiModelsResponseExternalIdentityGatewayExternalIdentityNonceResponse,
+)
+from .roblox_authentication_api_models_response_external_identity_gateway_external_login_response import (
+    RobloxAuthenticationApiModelsResponseExternalIdentityGatewayExternalLoginResponse,
+)
+from .roblox_authentication_api_models_response_external_identity_gateway_link_candidate_response import (
+    RobloxAuthenticationApiModelsResponseExternalIdentityGatewayLinkCandidateResponse,
+)
+from .roblox_authentication_api_models_response_get_client_assertion_response import (
+    RobloxAuthenticationApiModelsResponseGetClientAssertionResponse,
+)
+from .roblox_authentication_api_models_response_initialize_login_response import (
+    RobloxAuthenticationApiModelsResponseInitializeLoginResponse,
+)
+from .roblox_authentication_api_models_response_list_passkey_credential_response import (
+    RobloxAuthenticationApiModelsResponseListPasskeyCredentialResponse,
+)
+from .roblox_authentication_api_models_response_passkey_credential import (
+    RobloxAuthenticationApiModelsResponsePasskeyCredential,
+)
+from .roblox_authentication_api_models_response_silent_upgrade_eligibility_response import (
+    RobloxAuthenticationApiModelsResponseSilentUpgradeEligibilityResponse,
+)
+from .roblox_authentication_api_models_response_start_authentication_by_user_response import (
+    RobloxAuthenticationApiModelsResponseStartAuthenticationByUserResponse,
+)
+from .roblox_authentication_api_models_response_start_authentication_response import (
+    RobloxAuthenticationApiModelsResponseStartAuthenticationResponse,
+)
+from .roblox_authentication_api_models_response_start_passkey_preauth_registration_response import (
+    RobloxAuthenticationApiModelsResponseStartPasskeyPreauthRegistrationResponse,
+)
+from .roblox_authentication_api_models_response_start_passkey_registration_response import (
+    RobloxAuthenticationApiModelsResponseStartPasskeyRegistrationResponse,
+)
+from .roblox_authentication_api_models_revert_account_info_response import (
+    RobloxAuthenticationApiModelsRevertAccountInfoResponse,
+)
+from .roblox_authentication_api_models_revert_account_submit_request import (
+    RobloxAuthenticationApiModelsRevertAccountSubmitRequest,
+)
+from .roblox_authentication_api_models_send_reset_password_request import (
+    RobloxAuthenticationApiModelsSendResetPasswordRequest,
+)
+from .roblox_authentication_api_models_send_reset_password_request_target_type import (
+    RobloxAuthenticationApiModelsSendResetPasswordRequestTargetType,
+)
+from .roblox_authentication_api_models_send_reset_password_response import (
+    RobloxAuthenticationApiModelsSendResetPasswordResponse,
+)
+from .roblox_authentication_api_models_send_reset_password_response_transmission_type import (
+    RobloxAuthenticationApiModelsSendResetPasswordResponseTransmissionType,
+)
+from .roblox_authentication_api_models_signup_request import RobloxAuthenticationApiModelsSignupRequest
+from .roblox_authentication_api_models_signup_request_gender import RobloxAuthenticationApiModelsSignupRequestGender
+from .roblox_authentication_api_models_signup_request_signup_type import (
+    RobloxAuthenticationApiModelsSignupRequestSignupType,
+)
+from .roblox_authentication_api_models_signup_response import RobloxAuthenticationApiModelsSignupResponse
+from .roblox_authentication_api_models_social_authentication_disconnect_request import (
+    RobloxAuthenticationApiModelsSocialAuthenticationDisconnectRequest,
+)
+from .roblox_authentication_api_models_social_providers_response import (
+    RobloxAuthenticationApiModelsSocialProvidersResponse,
+)
+from .roblox_authentication_api_models_two_step_verification_sent_response import (
+    RobloxAuthenticationApiModelsTwoStepVerificationSentResponse,
+)
+from .roblox_authentication_api_models_two_step_verification_sent_response_media_type import (
+    RobloxAuthenticationApiModelsTwoStepVerificationSentResponseMediaType,
+)
+from .roblox_authentication_api_models_two_step_verification_v3_login_response import (
+    RobloxAuthenticationApiModelsTwoStepVerificationV3LoginResponse,
+)
+from .roblox_authentication_api_models_username_change_price_response import (
+    RobloxAuthenticationApiModelsUsernameChangePriceResponse,
+)
+from .roblox_authentication_api_models_username_change_request import RobloxAuthenticationApiModelsUsernameChangeRequest
+from .roblox_authentication_api_models_username_validation_request import (
+    RobloxAuthenticationApiModelsUsernameValidationRequest,
+)
+from .roblox_authentication_api_models_username_validation_request_context import (
+    RobloxAuthenticationApiModelsUsernameValidationRequestContext,
+)
+from .roblox_authentication_api_models_username_validation_response import (
+    RobloxAuthenticationApiModelsUsernameValidationResponse,
+)
+from .roblox_authentication_api_models_username_validation_response_code import (
+    RobloxAuthenticationApiModelsUsernameValidationResponseCode,
+)
+from .roblox_authentication_api_models_usernames_response import RobloxAuthenticationApiModelsUsernamesResponse
+from .roblox_authentication_api_models_xbox_collections_of_user_response import (
+    RobloxAuthenticationApiModelsXboxCollectionsOfUserResponse,
+)
+from .roblox_authentication_api_models_xbox_connection_model import RobloxAuthenticationApiModelsXboxConnectionModel
+from .roblox_authentication_api_models_xbox_login_consecutive_days_response import (
+    RobloxAuthenticationApiModelsXboxLoginConsecutiveDaysResponse,
+)
+from .roblox_authentication_api_models_xbox_translate_request import RobloxAuthenticationApiModelsXboxTranslateRequest
+from .roblox_authentication_api_models_xbox_user_model import RobloxAuthenticationApiModelsXboxUserModel
+from .roblox_authentication_api_two_step_verification_login_request import (
+    RobloxAuthenticationApiTwoStepVerificationLoginRequest,
+)
 from .roblox_avatar_marketplace_publishing_avatar_marketplace_publishing_gateway_v1_beta_1_dynamic_price_configuration import (
     RobloxAvatarMarketplacePublishingAvatarMarketplacePublishingGatewayV1Beta1DynamicPriceConfiguration,
 )
@@ -2525,6 +2854,21 @@ from .roblox_games_api_models_response_purchase_data import RobloxGamesApiModels
 from .roblox_games_api_models_response_refund_policy import RobloxGamesApiModelsResponseRefundPolicy
 from .roblox_games_api_models_response_upsell_ux_treatment import RobloxGamesApiModelsResponseUpsellUxTreatment
 from .roblox_games_api_models_response_upsell_ux_treatment_data import RobloxGamesApiModelsResponseUpsellUxTreatmentData
+from .roblox_groups_api_aggregated_results_response_model import RobloxGroupsApiAggregatedResultsResponseModel
+from .roblox_groups_api_announcement_draft_response_model import RobloxGroupsApiAnnouncementDraftResponseModel
+from .roblox_groups_api_announcement_message_response_model import RobloxGroupsApiAnnouncementMessageResponseModel
+from .roblox_groups_api_announcement_response_model import RobloxGroupsApiAnnouncementResponseModel
+from .roblox_groups_api_create_announcement_draft_request import RobloxGroupsApiCreateAnnouncementDraftRequest
+from .roblox_groups_api_custom_forms_field_model import RobloxGroupsApiCustomFormsFieldModel
+from .roblox_groups_api_custom_forms_field_model_type import RobloxGroupsApiCustomFormsFieldModelType
+from .roblox_groups_api_custom_forms_model import RobloxGroupsApiCustomFormsModel
+from .roblox_groups_api_custom_forms_model_form_type import RobloxGroupsApiCustomFormsModelFormType
+from .roblox_groups_api_custom_forms_model_vertical import RobloxGroupsApiCustomFormsModelVertical
+from .roblox_groups_api_custom_forms_option_model import RobloxGroupsApiCustomFormsOptionModel
+from .roblox_groups_api_custom_forms_section_model import RobloxGroupsApiCustomFormsSectionModel
+from .roblox_groups_api_custom_forms_specs_model import RobloxGroupsApiCustomFormsSpecsModel
+from .roblox_groups_api_field_result_response_model import RobloxGroupsApiFieldResultResponseModel
+from .roblox_groups_api_field_result_response_model_field_type import RobloxGroupsApiFieldResultResponseModelFieldType
 from .roblox_groups_api_get_group_features_response import RobloxGroupsApiGetGroupFeaturesResponse
 from .roblox_groups_api_get_social_link_response import RobloxGroupsApiGetSocialLinkResponse
 from .roblox_groups_api_get_social_link_response_social_links_verification_status import (
@@ -2553,6 +2897,8 @@ from .roblox_groups_api_group_settings_response_slowmode import RobloxGroupsApiG
 from .roblox_groups_api_group_settings_response_verification_level import (
     RobloxGroupsApiGroupSettingsResponseVerificationLevel,
 )
+from .roblox_groups_api_models_request_create_role_set_request import RobloxGroupsApiModelsRequestCreateRoleSetRequest
+from .roblox_groups_api_models_request_update_role_set_request import RobloxGroupsApiModelsRequestUpdateRoleSetRequest
 from .roblox_groups_api_models_response_api_search_page_response_roblox_groups_api_user_group_roles_response import (
     RobloxGroupsApiModelsResponseApiSearchPageResponseRobloxGroupsApiUserGroupRolesResponse,
 )
@@ -2572,14 +2918,15 @@ from .roblox_groups_api_models_response_user_model import RobloxGroupsApiModelsR
 from .roblox_groups_api_models_response_user_model_builders_club_membership_type import (
     RobloxGroupsApiModelsResponseUserModelBuildersClubMembershipType,
 )
+from .roblox_groups_api_option_result_response_model import RobloxGroupsApiOptionResultResponseModel
 from .roblox_groups_api_permission_metadata_response import RobloxGroupsApiPermissionMetadataResponse
-from .roblox_groups_api_post_group_status_request import RobloxGroupsApiPostGroupStatusRequest
 from .roblox_groups_api_resolved_permissions_for_entity_response import (
     RobloxGroupsApiResolvedPermissionsForEntityResponse,
 )
 from .roblox_groups_api_resolved_permissions_for_entity_response_permissions import (
     RobloxGroupsApiResolvedPermissionsForEntityResponsePermissions,
 )
+from .roblox_groups_api_response_value_response_model import RobloxGroupsApiResponseValueResponseModel
 from .roblox_groups_api_role_permissions_for_entity_response import RobloxGroupsApiRolePermissionsForEntityResponse
 from .roblox_groups_api_role_permissions_for_entity_response_permissions import (
     RobloxGroupsApiRolePermissionsForEntityResponsePermissions,
@@ -2589,6 +2936,8 @@ from .roblox_groups_api_social_link_request import RobloxGroupsApiSocialLinkRequ
 from .roblox_groups_api_social_link_request_type import RobloxGroupsApiSocialLinkRequestType
 from .roblox_groups_api_social_link_response import RobloxGroupsApiSocialLinkResponse
 from .roblox_groups_api_social_link_response_type import RobloxGroupsApiSocialLinkResponseType
+from .roblox_groups_api_update_announcement_request import RobloxGroupsApiUpdateAnnouncementRequest
+from .roblox_groups_api_update_announcement_response_model import RobloxGroupsApiUpdateAnnouncementResponseModel
 from .roblox_groups_api_update_group_description_request import RobloxGroupsApiUpdateGroupDescriptionRequest
 from .roblox_groups_api_update_group_notification_preference_request import (
     RobloxGroupsApiUpdateGroupNotificationPreferenceRequest,
@@ -2606,9 +2955,18 @@ from .roblox_groups_api_update_group_settings_request_verification_level import 
 )
 from .roblox_groups_api_user_group_role_response import RobloxGroupsApiUserGroupRoleResponse
 from .roblox_groups_api_user_group_roles_response import RobloxGroupsApiUserGroupRolesResponse
+from .roblox_groups_api_user_response_response_model import RobloxGroupsApiUserResponseResponseModel
+from .roblox_groups_api_user_response_response_model_values import RobloxGroupsApiUserResponseResponseModelValues
 from .roblox_groups_api_user_role_response import RobloxGroupsApiUserRoleResponse
 from .roblox_groups_api_user_role_response_color import RobloxGroupsApiUserRoleResponseColor
+from .roblox_groups_client_comment_content_model import RobloxGroupsClientCommentContentModel
+from .roblox_groups_client_comment_creator_info_model import RobloxGroupsClientCommentCreatorInfoModel
+from .roblox_groups_client_comment_reaction_model import RobloxGroupsClientCommentReactionModel
 from .roblox_groups_client_community_tier_info_response import RobloxGroupsClientCommunityTierInfoResponse
+from .roblox_groups_client_draft_metadata_model import RobloxGroupsClientDraftMetadataModel
+from .roblox_groups_client_draft_metadata_model_state import RobloxGroupsClientDraftMetadataModelState
+from .roblox_groups_client_media_attachment_model import RobloxGroupsClientMediaAttachmentModel
+from .roblox_groups_client_media_attachment_model_type import RobloxGroupsClientMediaAttachmentModelType
 from .roblox_groups_client_tier_capabilities import RobloxGroupsClientTierCapabilities
 from .roblox_groups_client_tier_requirement import RobloxGroupsClientTierRequirement
 from .roblox_groups_client_tier_requirement_key import RobloxGroupsClientTierRequirementKey
@@ -3423,6 +3781,7 @@ from .roblox_web_responses_related_entity_type_response_roblox_web_responses_gro
 from .roblox_web_responses_related_entity_type_response_roblox_web_responses_groups_group_owner_type_type import (
     RobloxWebResponsesRelatedEntityTypeResponseRobloxWebResponsesGroupsGroupOwnerTypeType,
 )
+from .roblox_web_responses_users_legacy_user_response import RobloxWebResponsesUsersLegacyUserResponse
 from .roblox_web_responses_users_skinny_user_response import RobloxWebResponsesUsersSkinnyUserResponse
 from .roblox_web_web_api_api_empty_response_model import RobloxWebWebAPIApiEmptyResponseModel
 from .roblox_web_web_api_models_api_array_response_roblox_ads_api_models_response_sponsored_page_response import (
@@ -3569,6 +3928,9 @@ from .roblox_web_web_api_models_api_page_response_roblox_friends_api_models_resp
 from .roblox_web_web_api_models_api_page_response_roblox_friends_api_models_response_user_response import (
     RobloxWebWebAPIModelsApiPageResponseRobloxFriendsApiModelsResponseUserResponse,
 )
+from .roblox_web_web_api_models_api_page_response_roblox_groups_api_announcement_response_model import (
+    RobloxWebWebAPIModelsApiPageResponseRobloxGroupsApiAnnouncementResponseModel,
+)
 from .roblox_web_web_api_models_api_page_response_roblox_groups_api_models_response_group_experience_response import (
     RobloxWebWebAPIModelsApiPageResponseRobloxGroupsApiModelsResponseGroupExperienceResponse,
 )
@@ -3614,6 +3976,7 @@ from .roblox_web_web_api_models_api_page_response_roblox_web_responses_games_gam
 from .roblox_web_web_api_models_api_page_response_roblox_web_responses_games_game_response_v2 import (
     RobloxWebWebAPIModelsApiPageResponseRobloxWebResponsesGamesGameResponseV2,
 )
+from .roblox_web_web_api_models_api_success_response import RobloxWebWebAPIModelsApiSuccessResponse
 from .robux_rate_breakdown import RobuxRateBreakdown
 from .role import Role
 from .roles_model import RolesModel
@@ -4206,6 +4569,8 @@ __all__ = (
     "ErrorEnvelope",
     "ErrorInfo",
     "ErrorInfoMetadataType0",
+    "ErrorLogDetail",
+    "ErrorLogDetailResponse",
     "ErrorResponse",
     "EventCategory",
     "EventMedia",
@@ -4369,6 +4734,8 @@ __all__ = (
     "GetV1GamesMultigetThumbnailsSize",
     "GetV1GamesUniverseIdThumbnailsFormat",
     "GetV1GamesUniverseIdThumbnailsSize",
+    "GetV1GroupsGroupIdAnnouncementsLimit",
+    "GetV1GroupsGroupIdAnnouncementsSortOrder",
     "GetV1GroupsGroupIdAuditLogActionType",
     "GetV1GroupsGroupIdAuditLogLimit",
     "GetV1GroupsGroupIdAuditLogSortOrder",
@@ -4416,6 +4783,7 @@ __all__ = (
     "GetV1UniversesUniverseIdPlacesLimit",
     "GetV1UniversesUniverseIdPlacesSortOrder",
     "GetV1UniversesUniverseIdStatsType",
+    "GetV1UsernamesValidateContext",
     "GetV1UsersAvatarBustFormat",
     "GetV1UsersAvatarBustSize",
     "GetV1UsersAvatarFormat",
@@ -4464,6 +4832,7 @@ __all__ = (
     "GetV2GroupsGroupIdGamesV2AccessFilter",
     "GetV2GroupsGroupIdGamesV2Limit",
     "GetV2GroupsGroupIdGamesV2SortOrder",
+    "GetV2PasswordsResetTargetType",
     "GetV2SearchItemsDetailsCategoryFilter",
     "GetV2SearchItemsDetailsCreatorType",
     "GetV2SearchItemsDetailsLimit",
@@ -4475,6 +4844,7 @@ __all__ = (
     "GetV2SponsoredCampaignsCampaignTargetType",
     "GetV2SponsoredCampaignsMultiGetCanUserSponsorCampaignTargetType",
     "GetV2SponsoredCampaignsMultiGetCanUserSponsorResponse200",
+    "GetV2UsernamesValidateContext",
     "GetV2UsersUserIdFavoriteGamesAccessFilter",
     "GetV2UsersUserIdFavoriteGamesLimit",
     "GetV2UsersUserIdFavoriteGamesSortOrder",
@@ -4800,6 +5170,7 @@ __all__ = (
     "PostV1CollectionsItemsItemTypeItemTargetIdItemType",
     "PostV1DelistItemTargetType",
     "PostV1DeveloperProductsDeveloperProductIdIconsLanguageCodesLanguageCodeBody",
+    "PostV1ExternalIdentityProviderIdSsoSamlAssertionConsumerServiceBody",
     "PostV1GameIconGamesGameIdLanguageCodesLanguageCodeBody",
     "PostV1GamePassesGamePassIdIconsLanguageCodesLanguageCodeBody",
     "PostV1GamesGameIdThumbnailImageBody",
@@ -5206,6 +5577,127 @@ __all__ = (
     "RobloxAppPagePlatformSharedV1Beta1ClientCapabilitiesRegisteredActionTypesItem",
     "RobloxAppPagePlatformSharedV1Beta1ClientCapabilitiesRegisteredUiComponentTypesItem",
     "RobloxAppPagePlatformSharedV1Beta1ClientCapabilitiesRuntimeFlagValues",
+    "RobloxAuthenticationApiModelsAccountLinkParameters",
+    "RobloxAuthenticationApiModelsAccountLinkParametersLinkingPlatform",
+    "RobloxAuthenticationApiModelsAccountPinRequest",
+    "RobloxAuthenticationApiModelsAccountPinResponse",
+    "RobloxAuthenticationApiModelsAccountPinStatusResponse",
+    "RobloxAuthenticationApiModelsAccountUpgradeRequest",
+    "RobloxAuthenticationApiModelsAccountUpgradeRequestGender",
+    "RobloxAuthenticationApiModelsAccountUpgradeRequestUpgradeType",
+    "RobloxAuthenticationApiModelsAccountUpgradeResponse",
+    "RobloxAuthenticationApiModelsAuthMetaDataResponse",
+    "RobloxAuthenticationApiModelsAuthMethodsMetadataResponse",
+    "RobloxAuthenticationApiModelsEmailValidationResponse",
+    "RobloxAuthenticationApiModelsForgotPasswordUserResponse",
+    "RobloxAuthenticationApiModelsLoginMethodModel",
+    "RobloxAuthenticationApiModelsLoginMethodModelMethod",
+    "RobloxAuthenticationApiModelsLoginRequest",
+    "RobloxAuthenticationApiModelsLoginRequestCtype",
+    "RobloxAuthenticationApiModelsLoginResponse",
+    "RobloxAuthenticationApiModelsMetadataResponse",
+    "RobloxAuthenticationApiModelsPasswordChangeModel",
+    "RobloxAuthenticationApiModelsPasswordResetMetadataResponse",
+    "RobloxAuthenticationApiModelsPasswordResetModel",
+    "RobloxAuthenticationApiModelsPasswordResetModelTargetType",
+    "RobloxAuthenticationApiModelsPasswordResetVerificationRequest",
+    "RobloxAuthenticationApiModelsPasswordResetVerificationRequestTargetType",
+    "RobloxAuthenticationApiModelsPasswordResetVerificationResponse",
+    "RobloxAuthenticationApiModelsPasswordStatusResponse",
+    "RobloxAuthenticationApiModelsPasswordValidationModel",
+    "RobloxAuthenticationApiModelsPasswordValidationResponse",
+    "RobloxAuthenticationApiModelsPasswordValidationResponseCode",
+    "RobloxAuthenticationApiModelsProviderInfoModel",
+    "RobloxAuthenticationApiModelsRecommendedUsernameFromDisplayNameRequest",
+    "RobloxAuthenticationApiModelsRecommendedUsernameRequest",
+    "RobloxAuthenticationApiModelsRecommendedUsernameResponse",
+    "RobloxAuthenticationApiModelsRecoverUsernameRequest",
+    "RobloxAuthenticationApiModelsRecoverUsernameRequestTargetType",
+    "RobloxAuthenticationApiModelsRecoverUsernameResponse",
+    "RobloxAuthenticationApiModelsRecoverUsernameResponseTransmissionType",
+    "RobloxAuthenticationApiModelsRecoveryMetadataResponse",
+    "RobloxAuthenticationApiModelsReferralDataModel",
+    "RobloxAuthenticationApiModelsRequestAuditContentValue",
+    "RobloxAuthenticationApiModelsRequestAuditContentValueParameters",
+    "RobloxAuthenticationApiModelsRequestAuditSystemContent",
+    "RobloxAuthenticationApiModelsRequestAuditSystemContentAdditionalAuditContent",
+    "RobloxAuthenticationApiModelsRequestAuditSystemContentCapturedAuditContent",
+    "RobloxAuthenticationApiModelsRequestConfirmLinkCandidateRequest",
+    "RobloxAuthenticationApiModelsRequestDeletePasskeysRequest",
+    "RobloxAuthenticationApiModelsRequestExternalAccessRequest",
+    "RobloxAuthenticationApiModelsRequestExternalAccessRequestAdditionalInfoPayload",
+    "RobloxAuthenticationApiModelsRequestExternalAccessRequestIdentityProviderPlatformType",
+    "RobloxAuthenticationApiModelsRequestExternalLoginAndLinkRequest",
+    "RobloxAuthenticationApiModelsRequestExternalLoginAndLinkRequestAdditionalInfoPayload",
+    "RobloxAuthenticationApiModelsRequestExternalLoginAndLinkRequestCtype",
+    "RobloxAuthenticationApiModelsRequestExternalLoginAndLinkRequestIdentityProviderPlatformType",
+    "RobloxAuthenticationApiModelsRequestExternalLoginRequest",
+    "RobloxAuthenticationApiModelsRequestExternalLoginRequestAdditionalData",
+    "RobloxAuthenticationApiModelsRequestExternalLoginRequestIdentityProvider",
+    "RobloxAuthenticationApiModelsRequestExternalSignupRequest",
+    "RobloxAuthenticationApiModelsRequestExternalSignupRequestAdditionalInfoPayload",
+    "RobloxAuthenticationApiModelsRequestExternalSignupRequestIdentityProviderPlatformType",
+    "RobloxAuthenticationApiModelsRequestExternalUnlinkRequest",
+    "RobloxAuthenticationApiModelsRequestExternalUnlinkRequestAdditionalInfoPayload",
+    "RobloxAuthenticationApiModelsRequestExternalUnlinkRequestIdentityProviderPlatformType",
+    "RobloxAuthenticationApiModelsRequestFinishARPreAuthPasskeyRegistrationRequest",
+    "RobloxAuthenticationApiModelsRequestFinishPasskeyPreauthRegistrationRequest",
+    "RobloxAuthenticationApiModelsRequestFinishPasskeyRegistrationRequest",
+    "RobloxAuthenticationApiModelsRequestIdentityVerificationLoginRequest",
+    "RobloxAuthenticationApiModelsRequestInitializeLoginRequest",
+    "RobloxAuthenticationApiModelsRequestInitializeLoginRequestCtype",
+    "RobloxAuthenticationApiModelsRequestListPasskeysRequest",
+    "RobloxAuthenticationApiModelsRequestLogoutFromAllSessionsAndReauthenticateRequest",
+    "RobloxAuthenticationApiModelsRequestLogoutV3Request",
+    "RobloxAuthenticationApiModelsRequestOtpSessionModel",
+    "RobloxAuthenticationApiModelsRequestOtpSessionModelOtpContactType",
+    "RobloxAuthenticationApiModelsRequestRenamePasskeyRequest",
+    "RobloxAuthenticationApiModelsRequestSecureAuthenticationIntentModel",
+    "RobloxAuthenticationApiModelsRequestStartAuthenticationByUserRequest",
+    "RobloxAuthenticationApiModelsRequestStartAuthenticationByUserRequestCtype",
+    "RobloxAuthenticationApiModelsRequestStartPasskeyPreauthRegistrationRequest",
+    "RobloxAuthenticationApiModelsRequestStartPasskeyRegistrationRequest",
+    "RobloxAuthenticationApiModelsResponseExternalIdentityGatewayExternalIdentityAccessResponse",
+    "RobloxAuthenticationApiModelsResponseExternalIdentityGatewayExternalIdentityNonceResponse",
+    "RobloxAuthenticationApiModelsResponseExternalIdentityGatewayExternalLoginResponse",
+    "RobloxAuthenticationApiModelsResponseExternalIdentityGatewayLinkCandidateResponse",
+    "RobloxAuthenticationApiModelsResponseGetClientAssertionResponse",
+    "RobloxAuthenticationApiModelsResponseInitializeLoginResponse",
+    "RobloxAuthenticationApiModelsResponseListPasskeyCredentialResponse",
+    "RobloxAuthenticationApiModelsResponsePasskeyCredential",
+    "RobloxAuthenticationApiModelsResponseSilentUpgradeEligibilityResponse",
+    "RobloxAuthenticationApiModelsResponseStartAuthenticationByUserResponse",
+    "RobloxAuthenticationApiModelsResponseStartAuthenticationResponse",
+    "RobloxAuthenticationApiModelsResponseStartPasskeyPreauthRegistrationResponse",
+    "RobloxAuthenticationApiModelsResponseStartPasskeyRegistrationResponse",
+    "RobloxAuthenticationApiModelsRevertAccountInfoResponse",
+    "RobloxAuthenticationApiModelsRevertAccountSubmitRequest",
+    "RobloxAuthenticationApiModelsSendResetPasswordRequest",
+    "RobloxAuthenticationApiModelsSendResetPasswordRequestTargetType",
+    "RobloxAuthenticationApiModelsSendResetPasswordResponse",
+    "RobloxAuthenticationApiModelsSendResetPasswordResponseTransmissionType",
+    "RobloxAuthenticationApiModelsSignupRequest",
+    "RobloxAuthenticationApiModelsSignupRequestGender",
+    "RobloxAuthenticationApiModelsSignupRequestSignupType",
+    "RobloxAuthenticationApiModelsSignupResponse",
+    "RobloxAuthenticationApiModelsSocialAuthenticationDisconnectRequest",
+    "RobloxAuthenticationApiModelsSocialProvidersResponse",
+    "RobloxAuthenticationApiModelsTwoStepVerificationSentResponse",
+    "RobloxAuthenticationApiModelsTwoStepVerificationSentResponseMediaType",
+    "RobloxAuthenticationApiModelsTwoStepVerificationV3LoginResponse",
+    "RobloxAuthenticationApiModelsUsernameChangePriceResponse",
+    "RobloxAuthenticationApiModelsUsernameChangeRequest",
+    "RobloxAuthenticationApiModelsUsernamesResponse",
+    "RobloxAuthenticationApiModelsUsernameValidationRequest",
+    "RobloxAuthenticationApiModelsUsernameValidationRequestContext",
+    "RobloxAuthenticationApiModelsUsernameValidationResponse",
+    "RobloxAuthenticationApiModelsUsernameValidationResponseCode",
+    "RobloxAuthenticationApiModelsXboxCollectionsOfUserResponse",
+    "RobloxAuthenticationApiModelsXboxConnectionModel",
+    "RobloxAuthenticationApiModelsXboxLoginConsecutiveDaysResponse",
+    "RobloxAuthenticationApiModelsXboxTranslateRequest",
+    "RobloxAuthenticationApiModelsXboxUserModel",
+    "RobloxAuthenticationApiTwoStepVerificationLoginRequest",
     "RobloxAvatarMarketplacePublishingAvatarMarketplacePublishingGatewayV1Beta1DynamicPriceConfiguration",
     "RobloxAvatarMarketplacePublishingAvatarMarketplacePublishingGatewayV1Beta1ItemDelistingStatus",
     "RobloxAvatarMarketplacePublishingAvatarMarketplacePublishingGatewayV1Beta1ItemDelistingStatusStatus",
@@ -5479,6 +5971,21 @@ __all__ = (
     "RobloxGamesApiModelsResponseRefundPolicy",
     "RobloxGamesApiModelsResponseUpsellUxTreatment",
     "RobloxGamesApiModelsResponseUpsellUxTreatmentData",
+    "RobloxGroupsApiAggregatedResultsResponseModel",
+    "RobloxGroupsApiAnnouncementDraftResponseModel",
+    "RobloxGroupsApiAnnouncementMessageResponseModel",
+    "RobloxGroupsApiAnnouncementResponseModel",
+    "RobloxGroupsApiCreateAnnouncementDraftRequest",
+    "RobloxGroupsApiCustomFormsFieldModel",
+    "RobloxGroupsApiCustomFormsFieldModelType",
+    "RobloxGroupsApiCustomFormsModel",
+    "RobloxGroupsApiCustomFormsModelFormType",
+    "RobloxGroupsApiCustomFormsModelVertical",
+    "RobloxGroupsApiCustomFormsOptionModel",
+    "RobloxGroupsApiCustomFormsSectionModel",
+    "RobloxGroupsApiCustomFormsSpecsModel",
+    "RobloxGroupsApiFieldResultResponseModel",
+    "RobloxGroupsApiFieldResultResponseModelFieldType",
     "RobloxGroupsApiGetGroupFeaturesResponse",
     "RobloxGroupsApiGetSocialLinkResponse",
     "RobloxGroupsApiGetSocialLinkResponseSocialLinksVerificationStatus",
@@ -5499,6 +6006,8 @@ __all__ = (
     "RobloxGroupsApiGroupSettingsResponseAccountTenureRequirement",
     "RobloxGroupsApiGroupSettingsResponseSlowmode",
     "RobloxGroupsApiGroupSettingsResponseVerificationLevel",
+    "RobloxGroupsApiModelsRequestCreateRoleSetRequest",
+    "RobloxGroupsApiModelsRequestUpdateRoleSetRequest",
     "RobloxGroupsApiModelsResponseApiSearchPageResponseRobloxGroupsApiUserGroupRolesResponse",
     "RobloxGroupsApiModelsResponseGroupAuditLogResponseItem",
     "RobloxGroupsApiModelsResponseGroupExperienceResponse",
@@ -5506,10 +6015,11 @@ __all__ = (
     "RobloxGroupsApiModelsResponseResolvedPermissionsForEntityPageItemResponsePermissions",
     "RobloxGroupsApiModelsResponseUserModel",
     "RobloxGroupsApiModelsResponseUserModelBuildersClubMembershipType",
+    "RobloxGroupsApiOptionResultResponseModel",
     "RobloxGroupsApiPermissionMetadataResponse",
-    "RobloxGroupsApiPostGroupStatusRequest",
     "RobloxGroupsApiResolvedPermissionsForEntityResponse",
     "RobloxGroupsApiResolvedPermissionsForEntityResponsePermissions",
+    "RobloxGroupsApiResponseValueResponseModel",
     "RobloxGroupsApiRolePermissionsForEntityResponse",
     "RobloxGroupsApiRolePermissionsForEntityResponsePermissions",
     "RobloxGroupsApiShoutResponse",
@@ -5517,6 +6027,8 @@ __all__ = (
     "RobloxGroupsApiSocialLinkRequestType",
     "RobloxGroupsApiSocialLinkResponse",
     "RobloxGroupsApiSocialLinkResponseType",
+    "RobloxGroupsApiUpdateAnnouncementRequest",
+    "RobloxGroupsApiUpdateAnnouncementResponseModel",
     "RobloxGroupsApiUpdateGroupDescriptionRequest",
     "RobloxGroupsApiUpdateGroupNotificationPreferenceRequest",
     "RobloxGroupsApiUpdateGroupNotificationPreferenceRequestType",
@@ -5526,9 +6038,18 @@ __all__ = (
     "RobloxGroupsApiUpdateGroupSettingsRequestVerificationLevel",
     "RobloxGroupsApiUserGroupRoleResponse",
     "RobloxGroupsApiUserGroupRolesResponse",
+    "RobloxGroupsApiUserResponseResponseModel",
+    "RobloxGroupsApiUserResponseResponseModelValues",
     "RobloxGroupsApiUserRoleResponse",
     "RobloxGroupsApiUserRoleResponseColor",
+    "RobloxGroupsClientCommentContentModel",
+    "RobloxGroupsClientCommentCreatorInfoModel",
+    "RobloxGroupsClientCommentReactionModel",
     "RobloxGroupsClientCommunityTierInfoResponse",
+    "RobloxGroupsClientDraftMetadataModel",
+    "RobloxGroupsClientDraftMetadataModelState",
+    "RobloxGroupsClientMediaAttachmentModel",
+    "RobloxGroupsClientMediaAttachmentModelType",
     "RobloxGroupsClientTierCapabilities",
     "RobloxGroupsClientTierRequirement",
     "RobloxGroupsClientTierRequirementKey",
@@ -5911,6 +6432,7 @@ __all__ = (
     "RobloxWebResponsesRelatedEntityTypeResponseRobloxUsersClientAssociatedEntityTypeType",
     "RobloxWebResponsesRelatedEntityTypeResponseRobloxWebResponsesGroupsGroupOwnerType",
     "RobloxWebResponsesRelatedEntityTypeResponseRobloxWebResponsesGroupsGroupOwnerTypeType",
+    "RobloxWebResponsesUsersLegacyUserResponse",
     "RobloxWebResponsesUsersSkinnyUserResponse",
     "RobloxWebWebAPIApiEmptyResponseModel",
     "RobloxWebWebAPIModelsApiArrayResponseRobloxAdsApiModelsResponseSponsoredPageResponse",
@@ -5961,6 +6483,7 @@ __all__ = (
     "RobloxWebWebAPIModelsApiPageResponseRobloxFriendsApiFriendRequestResponse",
     "RobloxWebWebAPIModelsApiPageResponseRobloxFriendsApiModelsResponseTrustedFriendRequestResponse",
     "RobloxWebWebAPIModelsApiPageResponseRobloxFriendsApiModelsResponseUserResponse",
+    "RobloxWebWebAPIModelsApiPageResponseRobloxGroupsApiAnnouncementResponseModel",
     "RobloxWebWebAPIModelsApiPageResponseRobloxGroupsApiModelsResponseGroupExperienceResponse",
     "RobloxWebWebAPIModelsApiPageResponseRobloxGroupsApiModelsResponseResolvedPermissionsForEntityPageItemResponse",
     "RobloxWebWebAPIModelsApiPageResponseRobloxInventoryApiModelsCollectibleUserAssetModel",
@@ -5976,6 +6499,7 @@ __all__ = (
     "RobloxWebWebAPIModelsApiPageResponseRobloxUsersApiUsernameHistoryResponse",
     "RobloxWebWebAPIModelsApiPageResponseRobloxWebResponsesGamesGameFavoriteResponseModel",
     "RobloxWebWebAPIModelsApiPageResponseRobloxWebResponsesGamesGameResponseV2",
+    "RobloxWebWebAPIModelsApiSuccessResponse",
     "RobuxRateBreakdown",
     "Role",
     "RolesModel",
