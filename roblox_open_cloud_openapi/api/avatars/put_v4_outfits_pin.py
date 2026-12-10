@@ -1,6 +1,5 @@
 from http import HTTPStatus
 from typing import TYPE_CHECKING, Any
-from urllib.parse import quote
 
 if TYPE_CHECKING:
     import httpx2 as httpx
@@ -23,41 +22,62 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{}
+{'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
 """
 
 
-from ...models.post_v1_external_identity_provider_id_sso_saml_assertion_consumer_service_body import (
-    PostV1ExternalIdentityProviderIdSsoSamlAssertionConsumerServiceBody,
+from ...models.roblox_api_avatar_models_v4_request_pin_outfit_request_v4 import (
+    RobloxApiAvatarModelsV4RequestPinOutfitRequestV4,
 )
 from ...types import Unset
 
 
 def _get_kwargs(
-    identity_provider_id: int,
     *,
-    body: PostV1ExternalIdentityProviderIdSsoSamlAssertionConsumerServiceBody | Unset = UNSET,
+    body: RobloxApiAvatarModelsV4RequestPinOutfitRequestV4
+    | RobloxApiAvatarModelsV4RequestPinOutfitRequestV4
+    | Unset = UNSET,
+    roblox_place_id: int | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+    if not isinstance(roblox_place_id, Unset):
+        headers["Roblox-Place-Id"] = str(roblox_place_id)
 
     _kwargs: dict[str, Any] = {
-        "method": "post",
-        "url": "https://auth.roblox.com/v1/external/{identity_provider_id}/sso/saml/assertion-consumer-service".format(
-            identity_provider_id=quote(str(identity_provider_id), safe=""),
-        ),
+        "method": "put",
+        "url": "https://avatar.roblox.com/v4/outfits/pin",
     }
 
-    if not isinstance(body, Unset):
-        _kwargs["files"] = body.to_multipart()
+    if isinstance(body, RobloxApiAvatarModelsV4RequestPinOutfitRequestV4):
+        _kwargs["json"] = body.to_dict()
 
-    headers["Content-Type"] = "multipart/form-data; boundary=+++"
+        headers["Content-Type"] = "application/json"
+    if isinstance(body, RobloxApiAvatarModelsV4RequestPinOutfitRequestV4):
+        _kwargs["json"] = body.to_dict()
+
+        headers["Content-Type"] = "text/json"
 
     _kwargs["headers"] = headers
     return _kwargs
 
 
 def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | None:
-    if response.status_code == 302:
+    if response.status_code == 200:
+        return None
+
+    if response.status_code == 400:
+        return None
+
+    if response.status_code == 401:
+        return None
+
+    if response.status_code == 403:
+        return None
+
+    if response.status_code == 404:
+        return None
+
+    if response.status_code == 409:
         return None
 
     if client.raise_on_unexpected_status:
@@ -76,17 +96,21 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
 
 def sync_detailed(
-    identity_provider_id: int,
     *,
-    client: AuthenticatedClient | Client,
-    body: PostV1ExternalIdentityProviderIdSsoSamlAssertionConsumerServiceBody | Unset = UNSET,
+    client: AuthenticatedClient,
+    body: RobloxApiAvatarModelsV4RequestPinOutfitRequestV4
+    | RobloxApiAvatarModelsV4RequestPinOutfitRequestV4
+    | Unset = UNSET,
+    roblox_place_id: int | Unset = UNSET,
 ) -> Response[Any]:
-    """SAML Assertion Consumer Service endpoint that external identity provider calls post user
-    authentication.
+    """Pins an outfit for the authenticated user and universe.
 
     Args:
-        identity_provider_id (int):
-        body (PostV1ExternalIdentityProviderIdSsoSamlAssertionConsumerServiceBody | Unset):
+        roblox_place_id (int | Unset):
+        body (RobloxApiAvatarModelsV4RequestPinOutfitRequestV4): Request body for pinning or
+            unpinning an outfit.
+        body (RobloxApiAvatarModelsV4RequestPinOutfitRequestV4): Request body for pinning or
+            unpinning an outfit.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -97,8 +121,8 @@ def sync_detailed(
     """
 
     kwargs = _get_kwargs(
-        identity_provider_id=identity_provider_id,
         body=body,
+        roblox_place_id=roblox_place_id,
     )
 
     response = client.get_httpx_client().request(
@@ -109,17 +133,21 @@ def sync_detailed(
 
 
 async def asyncio_detailed(
-    identity_provider_id: int,
     *,
-    client: AuthenticatedClient | Client,
-    body: PostV1ExternalIdentityProviderIdSsoSamlAssertionConsumerServiceBody | Unset = UNSET,
+    client: AuthenticatedClient,
+    body: RobloxApiAvatarModelsV4RequestPinOutfitRequestV4
+    | RobloxApiAvatarModelsV4RequestPinOutfitRequestV4
+    | Unset = UNSET,
+    roblox_place_id: int | Unset = UNSET,
 ) -> Response[Any]:
-    """SAML Assertion Consumer Service endpoint that external identity provider calls post user
-    authentication.
+    """Pins an outfit for the authenticated user and universe.
 
     Args:
-        identity_provider_id (int):
-        body (PostV1ExternalIdentityProviderIdSsoSamlAssertionConsumerServiceBody | Unset):
+        roblox_place_id (int | Unset):
+        body (RobloxApiAvatarModelsV4RequestPinOutfitRequestV4): Request body for pinning or
+            unpinning an outfit.
+        body (RobloxApiAvatarModelsV4RequestPinOutfitRequestV4): Request body for pinning or
+            unpinning an outfit.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -130,8 +158,8 @@ async def asyncio_detailed(
     """
 
     kwargs = _get_kwargs(
-        identity_provider_id=identity_provider_id,
         body=body,
+        roblox_place_id=roblox_place_id,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)

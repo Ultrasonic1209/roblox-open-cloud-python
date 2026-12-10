@@ -59,6 +59,7 @@ from .analytics_alert_control_plane_models_incident_detail_response import (
 from .analytics_alert_control_plane_models_update_alert_config_request import (
     AnalyticsAlertControlPlaneModelsUpdateAlertConfigRequest,
 )
+from .analytics_event import AnalyticsEvent
 from .analytics_query_public_api_breakdown_value import AnalyticsQueryPublicApiBreakdownValue
 from .analytics_query_public_api_data_point import AnalyticsQueryPublicApiDataPoint
 from .analytics_query_public_api_metric_value import AnalyticsQueryPublicApiMetricValue
@@ -116,7 +117,10 @@ from .assign_role_group_membership_request import AssignRoleGroupMembershipReque
 from .attribute_aggregation_function import AttributeAggregationFunction
 from .audience_estimate_request import AudienceEstimateRequest
 from .audience_estimate_response import AudienceEstimateResponse
+from .audio_metadata import AudioMetadata
+from .audio_metadata_result import AudioMetadataResult
 from .audio_search_filters_type_0 import AudioSearchFiltersType0
+from .audio_type import AudioType
 from .batch_get_memory_store_hash_map_items_request import BatchGetMemoryStoreHashMapItemsRequest
 from .batch_get_memory_store_hash_map_items_response import BatchGetMemoryStoreHashMapItemsResponse
 from .batch_get_status_request import BatchGetStatusRequest
@@ -184,6 +188,8 @@ from .cancel_transfer_request import CancelTransferRequest
 from .capabilities import Capabilities
 from .category import Category
 from .category_response import CategoryResponse
+from .category_type import CategoryType
+from .change_asset_version_state_request import ChangeAssetVersionStateRequest
 from .channel_content_preference import ChannelContentPreference
 from .channel_id import ChannelId
 from .channel_preference_request import ChannelPreferenceRequest
@@ -196,6 +202,7 @@ from .chart_tile_metric import ChartTileMetric
 from .chart_tile_metric_aggregation_type_0_type_0 import ChartTileMetricAggregationType0Type0
 from .check_eligibility_response import CheckEligibilityResponse
 from .child_access_reason import ChildAccessReason
+from .child_assets_mode import ChildAssetsMode
 from .client_log import ClientLog
 from .client_status_get_request import ClientStatusGetRequest
 from .client_status_set_request import ClientStatusSetRequest
@@ -263,11 +270,15 @@ from .create_memory_store_queue_item_request import CreateMemoryStoreQueueItemRe
 from .create_notification_string_request import CreateNotificationStringRequest
 from .create_notification_string_response import CreateNotificationStringResponse
 from .create_payment_profile_response import CreatePaymentProfileResponse
+from .create_place_operation_request import CreatePlaceOperationRequest
+from .create_place_operation_response import CreatePlaceOperationResponse
 from .create_place_version_operation_response import CreatePlaceVersionOperationResponse
 from .create_private_server_request import CreatePrivateServerRequest
 from .create_review_request import CreateReviewRequest
 from .create_save_request_type_0 import CreateSaveRequestType0
 from .create_thumbnail_personalization_request import CreateThumbnailPersonalizationRequest
+from .create_universe_operation_request import CreateUniverseOperationRequest
+from .create_universe_operation_response import CreateUniverseOperationResponse
 from .create_universe_regex_http_request import CreateUniverseRegexHttpRequest
 from .creation_context import CreationContext
 from .creative import Creative
@@ -384,6 +395,7 @@ from .datastores_list_datastores_async_response_200 import DatastoresListDatasto
 from .decimal_type_0 import DecimalType0
 from .decline_group_join_request_request import DeclineGroupJoinRequestRequest
 from .deep_copied_asset import DeepCopiedAsset
+from .default_grid_type_0 import DefaultGridType0
 from .default_icon_insight import DefaultIconInsight
 from .default_thumbnail_insight import DefaultThumbnailInsight
 from .delete_custom_matchmaking_signal_response import DeleteCustomMatchmakingSignalResponse
@@ -504,6 +516,7 @@ from .get_account_response import GetAccountResponse
 from .get_asset_dependencies_page_response import GetAssetDependenciesPageResponse
 from .get_asset_dependencies_request import GetAssetDependenciesRequest
 from .get_asset_dependencies_result import GetAssetDependenciesResult
+from .get_audio_metadata_response import GetAudioMetadataResponse
 from .get_benchmark_scorecard_response import GetBenchmarkScorecardResponse
 from .get_benchmark_scorecard_response_percentile_map import GetBenchmarkScorecardResponsePercentileMap
 from .get_campaign_options_objective import GetCampaignOptionsObjective
@@ -526,6 +539,7 @@ from .get_legacy_groups_v1_groups_group_id_audit_log_sort_order import GetLegacy
 from .get_legacy_localization_tables_v1_localization_table_tables_table_id_entries_entry_format import (
     GetLegacyLocalizationTablesV1LocalizationTableTablesTableIdEntriesEntryFormat,
 )
+from .get_live_events_response import GetLiveEventsResponse
 from .get_matchmaking_customization_feature_flags_response import GetMatchmakingCustomizationFeatureFlagsResponse
 from .get_matchmaking_scoring_configuration_response import GetMatchmakingScoringConfigurationResponse
 from .get_matchmaking_scoring_default_weights_response import GetMatchmakingScoringDefaultWeightsResponse
@@ -777,6 +791,7 @@ from .get_v3_users_user_id_badges_sort_order import GetV3UsersUserIdBadgesSortOr
 from .get_v4_avatar_selection_types_item import GetV4AvatarSelectionTypesItem
 from .get_v4_avatar_users_user_id_selection_types_item import GetV4AvatarUsersUserIdSelectionTypesItem
 from .get_v4_outfits_outfit_id_details_selection_types_item import GetV4OutfitsOutfitIdDetailsSelectionTypesItem
+from .get_vote_response_type_0 import GetVoteResponseType0
 from .google_protobuf_any import GoogleProtobufAny
 from .google_protobuf_well_known_types_any import GoogleProtobufWellKnownTypesAny
 from .google_protobuf_well_known_types_empty import GoogleProtobufWellKnownTypesEmpty
@@ -808,6 +823,7 @@ from .groups_api_roblox_web_responses_related_entity_type_response_roblox_platfo
 )
 from .hold import Hold
 from .hold_state import HoldState
+from .home_swimlane_ref_type_0 import HomeSwimlaneRefType0
 from .homepage_thumbnail import HomepageThumbnail
 from .homepage_thumbnail_delete_homepage_thumbnails_response_200 import (
     HomepageThumbnailDeleteHomepageThumbnailsResponse200,
@@ -1141,9 +1157,6 @@ from .post_v1_delist_item_target_type import PostV1DelistItemTargetType
 from .post_v1_developer_products_developer_product_id_icons_language_codes_language_code_body import (
     PostV1DeveloperProductsDeveloperProductIdIconsLanguageCodesLanguageCodeBody,
 )
-from .post_v1_external_identity_provider_id_sso_saml_assertion_consumer_service_body import (
-    PostV1ExternalIdentityProviderIdSsoSamlAssertionConsumerServiceBody,
-)
 from .post_v1_game_icon_games_game_id_language_codes_language_code_body import (
     PostV1GameIconGamesGameIdLanguageCodesLanguageCodeBody,
 )
@@ -1227,6 +1240,7 @@ from .read_memory_store_queue_items_response import ReadMemoryStoreQueueItemsRes
 from .reason import Reason
 from .recommendation import Recommendation
 from .recommendation_type import RecommendationType
+from .recommended_event_type import RecommendedEventType
 from .regex_operation import RegexOperation
 from .regex_status import RegexStatus
 from .reject_transfer_request import RejectTransferRequest
@@ -1249,6 +1263,7 @@ from .restart_status_place_restart_statuses_type_0 import RestartStatusPlaceRest
 from .restart_universe_servers_request import RestartUniverseServersRequest
 from .restart_universe_servers_response import RestartUniverseServersResponse
 from .restriction import Restriction
+from .result_status import ResultStatus
 from .retention_power_curve_data import RetentionPowerCurveData
 from .revenue_summary_response import RevenueSummaryResponse
 from .revenue_summary_time_frame import RevenueSummaryTimeFrame
@@ -1582,6 +1597,7 @@ from .roblox_api_avatar_models_v4_outfit_model_v4_player_avatar_type import (
 from .roblox_api_avatar_models_v4_request_create_outfit_definition_request_v4 import (
     RobloxApiAvatarModelsV4RequestCreateOutfitDefinitionRequestV4,
 )
+from .roblox_api_avatar_models_v4_request_pin_outfit_request_v4 import RobloxApiAvatarModelsV4RequestPinOutfitRequestV4
 from .roblox_api_avatar_models_v4_request_update_avatar_definition_request_v4 import (
     RobloxApiAvatarModelsV4RequestUpdateAvatarDefinitionRequestV4,
 )
@@ -1605,6 +1621,9 @@ from .roblox_api_avatar_models_v4_response_invalid_thumbnail_customization_respo
 )
 from .roblox_api_avatar_models_v4_response_outfit_validation_result_v4 import (
     RobloxApiAvatarModelsV4ResponseOutfitValidationResultV4,
+)
+from .roblox_api_avatar_models_v4_response_pinned_outfit_response_v4 import (
+    RobloxApiAvatarModelsV4ResponsePinnedOutfitResponseV4,
 )
 from .roblox_api_avatar_models_v4_response_update_avatar_definition_response_v4 import (
     RobloxApiAvatarModelsV4ResponseUpdateAvatarDefinitionResponseV4,
@@ -1912,6 +1931,9 @@ from .roblox_app_page_platform_shared_v1_beta_1_client_capabilities_registered_u
 from .roblox_app_page_platform_shared_v1_beta_1_client_capabilities_runtime_flag_values import (
     RobloxAppPagePlatformSharedV1Beta1ClientCapabilitiesRuntimeFlagValues,
 )
+from .roblox_assets_management_assets_upload_api_asset_version_state import (
+    RobloxAssetsManagementAssetsUploadApiAssetVersionState,
+)
 from .roblox_authentication_api_models_account_link_parameters import RobloxAuthenticationApiModelsAccountLinkParameters
 from .roblox_authentication_api_models_account_link_parameters_linking_platform import (
     RobloxAuthenticationApiModelsAccountLinkParametersLinkingPlatform,
@@ -2075,9 +2097,6 @@ from .roblox_authentication_api_models_request_external_unlink_request_identity_
 )
 from .roblox_authentication_api_models_request_finish_ar_pre_auth_passkey_registration_request import (
     RobloxAuthenticationApiModelsRequestFinishARPreAuthPasskeyRegistrationRequest,
-)
-from .roblox_authentication_api_models_request_finish_passkey_preauth_registration_request import (
-    RobloxAuthenticationApiModelsRequestFinishPasskeyPreauthRegistrationRequest,
 )
 from .roblox_authentication_api_models_request_finish_passkey_registration_request import (
     RobloxAuthenticationApiModelsRequestFinishPasskeyRegistrationRequest,
@@ -2305,6 +2324,33 @@ from .roblox_catalog_api_catalog_search_detailed_complete_response_item_item_typ
 from .roblox_catalog_api_catalog_search_detailed_complete_response_item_sale_location_type import (
     RobloxCatalogApiCatalogSearchDetailedCompleteResponseItemSaleLocationType,
 )
+from .roblox_catalog_api_catalog_search_detailed_complete_response_item_v2 import (
+    RobloxCatalogApiCatalogSearchDetailedCompleteResponseItemV2,
+)
+from .roblox_catalog_api_catalog_search_detailed_complete_response_item_v2_asset_type import (
+    RobloxCatalogApiCatalogSearchDetailedCompleteResponseItemV2AssetType,
+)
+from .roblox_catalog_api_catalog_search_detailed_complete_response_item_v2_bundle_type import (
+    RobloxCatalogApiCatalogSearchDetailedCompleteResponseItemV2BundleType,
+)
+from .roblox_catalog_api_catalog_search_detailed_complete_response_item_v2_creator_type import (
+    RobloxCatalogApiCatalogSearchDetailedCompleteResponseItemV2CreatorType,
+)
+from .roblox_catalog_api_catalog_search_detailed_complete_response_item_v2_item_restrictions_item import (
+    RobloxCatalogApiCatalogSearchDetailedCompleteResponseItemV2ItemRestrictionsItem,
+)
+from .roblox_catalog_api_catalog_search_detailed_complete_response_item_v2_item_status_item import (
+    RobloxCatalogApiCatalogSearchDetailedCompleteResponseItemV2ItemStatusItem,
+)
+from .roblox_catalog_api_catalog_search_detailed_complete_response_item_v2_item_type import (
+    RobloxCatalogApiCatalogSearchDetailedCompleteResponseItemV2ItemType,
+)
+from .roblox_catalog_api_catalog_search_detailed_complete_response_item_v2_render_properties_item import (
+    RobloxCatalogApiCatalogSearchDetailedCompleteResponseItemV2RenderPropertiesItem,
+)
+from .roblox_catalog_api_catalog_search_detailed_complete_response_item_v2_sale_location_type import (
+    RobloxCatalogApiCatalogSearchDetailedCompleteResponseItemV2SaleLocationType,
+)
 from .roblox_catalog_api_catalog_search_detailed_response_item import RobloxCatalogApiCatalogSearchDetailedResponseItem
 from .roblox_catalog_api_catalog_search_detailed_response_item_asset_type import (
     RobloxCatalogApiCatalogSearchDetailedResponseItemAssetType,
@@ -2356,6 +2402,9 @@ from .roblox_catalog_api_catalog_search_page_response_roblox_catalog_api_catalog
 )
 from .roblox_catalog_api_category_model import RobloxCatalogApiCategoryModel
 from .roblox_catalog_api_category_model_category import RobloxCatalogApiCategoryModelCategory
+from .roblox_catalog_api_check_item_configuration_access_response import (
+    RobloxCatalogApiCheckItemConfigurationAccessResponse,
+)
 from .roblox_catalog_api_collectible_item_detail import RobloxCatalogApiCollectibleItemDetail
 from .roblox_catalog_api_collectible_item_detail_collectible_item_type import (
     RobloxCatalogApiCollectibleItemDetailCollectibleItemType,
@@ -2377,6 +2426,7 @@ from .roblox_catalog_api_multiget_item_details_request_item_item_type import (
 from .roblox_catalog_api_multiget_item_details_request_model import RobloxCatalogApiMultigetItemDetailsRequestModel
 from .roblox_catalog_api_owned_bundle_model import RobloxCatalogApiOwnedBundleModel
 from .roblox_catalog_api_premium_pricing_model import RobloxCatalogApiPremiumPricingModel
+from .roblox_catalog_api_recommendations_array_response import RobloxCatalogApiRecommendationsArrayResponse
 from .roblox_catalog_api_sale_location import RobloxCatalogApiSaleLocation
 from .roblox_catalog_api_sale_location_sale_location_type import RobloxCatalogApiSaleLocationSaleLocationType
 from .roblox_catalog_api_subcategory_model import RobloxCatalogApiSubcategoryModel
@@ -4047,6 +4097,7 @@ from .string_exclusive_start_key_cursor import StringExclusiveStartKeyCursor
 from .struct import Struct
 from .struct_fields_type_0 import StructFieldsType0
 from .structured_stack_frame import StructuredStackFrame
+from .subcategory_thumbnail_type_0 import SubcategoryThumbnailType0
 from .subject_type import SubjectType
 from .submit_manual_payment_request import SubmitManualPaymentRequest
 from .submit_manual_payment_response import SubmitManualPaymentResponse
@@ -4234,6 +4285,7 @@ __all__ = (
     "AnalyticsAlertControlPlaneModelsFiringMetadataResponse",
     "AnalyticsAlertControlPlaneModelsIncidentDetailResponse",
     "AnalyticsAlertControlPlaneModelsUpdateAlertConfigRequest",
+    "AnalyticsEvent",
     "AnalyticsQueryPublicApiBreakdownValue",
     "AnalyticsQueryPublicApiDataPoint",
     "AnalyticsQueryPublicApiMetricValue",
@@ -4275,7 +4327,10 @@ __all__ = (
     "AttributeAggregationFunction",
     "AudienceEstimateRequest",
     "AudienceEstimateResponse",
+    "AudioMetadata",
+    "AudioMetadataResult",
     "AudioSearchFiltersType0",
+    "AudioType",
     "BatchGetMemoryStoreHashMapItemsRequest",
     "BatchGetMemoryStoreHashMapItemsResponse",
     "BatchGetStatusRequest",
@@ -4343,6 +4398,8 @@ __all__ = (
     "Capabilities",
     "Category",
     "CategoryResponse",
+    "CategoryType",
+    "ChangeAssetVersionStateRequest",
     "ChannelContentPreference",
     "ChannelId",
     "ChannelPreferenceRequest",
@@ -4355,6 +4412,7 @@ __all__ = (
     "ChartTileMetricAggregationType0Type0",
     "CheckEligibilityResponse",
     "ChildAccessReason",
+    "ChildAssetsMode",
     "ClientLog",
     "ClientStatusGetRequest",
     "ClientStatusSetRequest",
@@ -4418,11 +4476,15 @@ __all__ = (
     "CreateNotificationStringRequest",
     "CreateNotificationStringResponse",
     "CreatePaymentProfileResponse",
+    "CreatePlaceOperationRequest",
+    "CreatePlaceOperationResponse",
     "CreatePlaceVersionOperationResponse",
     "CreatePrivateServerRequest",
     "CreateReviewRequest",
     "CreateSaveRequestType0",
     "CreateThumbnailPersonalizationRequest",
+    "CreateUniverseOperationRequest",
+    "CreateUniverseOperationResponse",
     "CreateUniverseRegexHttpRequest",
     "CreationContext",
     "Creative",
@@ -4531,6 +4593,7 @@ __all__ = (
     "DecimalType0",
     "DeclineGroupJoinRequestRequest",
     "DeepCopiedAsset",
+    "DefaultGridType0",
     "DefaultIconInsight",
     "DefaultThumbnailInsight",
     "DeleteCustomMatchmakingSignalResponse",
@@ -4649,6 +4712,7 @@ __all__ = (
     "GetAssetDependenciesPageResponse",
     "GetAssetDependenciesRequest",
     "GetAssetDependenciesResult",
+    "GetAudioMetadataResponse",
     "GetBenchmarkScorecardResponse",
     "GetBenchmarkScorecardResponsePercentileMap",
     "GetCampaignOptionsObjective",
@@ -4667,6 +4731,7 @@ __all__ = (
     "GetLegacyGroupsV1GroupsGroupIdAuditLogLimit",
     "GetLegacyGroupsV1GroupsGroupIdAuditLogSortOrder",
     "GetLegacyLocalizationTablesV1LocalizationTableTablesTableIdEntriesEntryFormat",
+    "GetLiveEventsResponse",
     "GetMatchmakingCustomizationFeatureFlagsResponse",
     "GetMatchmakingScoringConfigurationResponse",
     "GetMatchmakingScoringDefaultWeightsResponse",
@@ -4866,6 +4931,7 @@ __all__ = (
     "GetV4AvatarSelectionTypesItem",
     "GetV4AvatarUsersUserIdSelectionTypesItem",
     "GetV4OutfitsOutfitIdDetailsSelectionTypesItem",
+    "GetVoteResponseType0",
     "GoogleProtobufAny",
     "GoogleProtobufWellKnownTypesAny",
     "GoogleProtobufWellKnownTypesEmpty",
@@ -4893,6 +4959,7 @@ __all__ = (
     "HomepageThumbnailDeleteHomepageThumbnailsResponse200",
     "HomepageThumbnailStatus",
     "HomepageThumbnailUploadHomepageThumbnailsBody",
+    "HomeSwimlaneRefType0",
     "HostResponse",
     "HostType",
     "HydratedSaveType0",
@@ -5170,7 +5237,6 @@ __all__ = (
     "PostV1CollectionsItemsItemTypeItemTargetIdItemType",
     "PostV1DelistItemTargetType",
     "PostV1DeveloperProductsDeveloperProductIdIconsLanguageCodesLanguageCodeBody",
-    "PostV1ExternalIdentityProviderIdSsoSamlAssertionConsumerServiceBody",
     "PostV1GameIconGamesGameIdLanguageCodesLanguageCodeBody",
     "PostV1GamePassesGamePassIdIconsLanguageCodesLanguageCodeBody",
     "PostV1GamesGameIdThumbnailImageBody",
@@ -5244,6 +5310,7 @@ __all__ = (
     "Reason",
     "Recommendation",
     "RecommendationType",
+    "RecommendedEventType",
     "RegexOperation",
     "RegexStatus",
     "RejectTransferRequest",
@@ -5266,6 +5333,7 @@ __all__ = (
     "RestartUniverseServersRequest",
     "RestartUniverseServersResponse",
     "Restriction",
+    "ResultStatus",
     "RetentionPowerCurveData",
     "RevenueSummaryResponse",
     "RevenueSummaryTimeFrame",
@@ -5445,6 +5513,7 @@ __all__ = (
     "RobloxApiAvatarModelsV4OutfitModelV4OutfitType",
     "RobloxApiAvatarModelsV4OutfitModelV4PlayerAvatarType",
     "RobloxApiAvatarModelsV4RequestCreateOutfitDefinitionRequestV4",
+    "RobloxApiAvatarModelsV4RequestPinOutfitRequestV4",
     "RobloxApiAvatarModelsV4RequestUpdateAvatarDefinitionRequestV4",
     "RobloxApiAvatarModelsV4RequestUpdateAvatarDefinitionRequestV4UpdateTypesItem",
     "RobloxApiAvatarModelsV4RequestUpdateOutfitDefinitionRequestV4",
@@ -5453,6 +5522,7 @@ __all__ = (
     "RobloxApiAvatarModelsV4ResponseCreateOutfitDefinitionResponseV4",
     "RobloxApiAvatarModelsV4ResponseInvalidThumbnailCustomizationResponse",
     "RobloxApiAvatarModelsV4ResponseOutfitValidationResultV4",
+    "RobloxApiAvatarModelsV4ResponsePinnedOutfitResponseV4",
     "RobloxApiAvatarModelsV4ResponseUpdateAvatarDefinitionResponseV4",
     "RobloxApiAvatarModelsV4ResponseUpdateOutfitDefinitionResponseV4",
     "RobloxApiAvatarModelsV4UpdateAvatarConfig",
@@ -5577,6 +5647,7 @@ __all__ = (
     "RobloxAppPagePlatformSharedV1Beta1ClientCapabilitiesRegisteredActionTypesItem",
     "RobloxAppPagePlatformSharedV1Beta1ClientCapabilitiesRegisteredUiComponentTypesItem",
     "RobloxAppPagePlatformSharedV1Beta1ClientCapabilitiesRuntimeFlagValues",
+    "RobloxAssetsManagementAssetsUploadApiAssetVersionState",
     "RobloxAuthenticationApiModelsAccountLinkParameters",
     "RobloxAuthenticationApiModelsAccountLinkParametersLinkingPlatform",
     "RobloxAuthenticationApiModelsAccountPinRequest",
@@ -5641,7 +5712,6 @@ __all__ = (
     "RobloxAuthenticationApiModelsRequestExternalUnlinkRequestAdditionalInfoPayload",
     "RobloxAuthenticationApiModelsRequestExternalUnlinkRequestIdentityProviderPlatformType",
     "RobloxAuthenticationApiModelsRequestFinishARPreAuthPasskeyRegistrationRequest",
-    "RobloxAuthenticationApiModelsRequestFinishPasskeyPreauthRegistrationRequest",
     "RobloxAuthenticationApiModelsRequestFinishPasskeyRegistrationRequest",
     "RobloxAuthenticationApiModelsRequestIdentityVerificationLoginRequest",
     "RobloxAuthenticationApiModelsRequestInitializeLoginRequest",
@@ -5736,6 +5806,15 @@ __all__ = (
     "RobloxCatalogApiCatalogSearchDetailedCompleteResponseItemItemStatusItem",
     "RobloxCatalogApiCatalogSearchDetailedCompleteResponseItemItemType",
     "RobloxCatalogApiCatalogSearchDetailedCompleteResponseItemSaleLocationType",
+    "RobloxCatalogApiCatalogSearchDetailedCompleteResponseItemV2",
+    "RobloxCatalogApiCatalogSearchDetailedCompleteResponseItemV2AssetType",
+    "RobloxCatalogApiCatalogSearchDetailedCompleteResponseItemV2BundleType",
+    "RobloxCatalogApiCatalogSearchDetailedCompleteResponseItemV2CreatorType",
+    "RobloxCatalogApiCatalogSearchDetailedCompleteResponseItemV2ItemRestrictionsItem",
+    "RobloxCatalogApiCatalogSearchDetailedCompleteResponseItemV2ItemStatusItem",
+    "RobloxCatalogApiCatalogSearchDetailedCompleteResponseItemV2ItemType",
+    "RobloxCatalogApiCatalogSearchDetailedCompleteResponseItemV2RenderPropertiesItem",
+    "RobloxCatalogApiCatalogSearchDetailedCompleteResponseItemV2SaleLocationType",
     "RobloxCatalogApiCatalogSearchDetailedResponseItem",
     "RobloxCatalogApiCatalogSearchDetailedResponseItemAssetType",
     "RobloxCatalogApiCatalogSearchDetailedResponseItemBundleType",
@@ -5755,6 +5834,7 @@ __all__ = (
     "RobloxCatalogApiCatalogSearchPageResponseRobloxCatalogApiCatalogSearchDetailedResponseItemV2",
     "RobloxCatalogApiCategoryModel",
     "RobloxCatalogApiCategoryModelCategory",
+    "RobloxCatalogApiCheckItemConfigurationAccessResponse",
     "RobloxCatalogApiCollectibleItemDetail",
     "RobloxCatalogApiCollectibleItemDetailCollectibleItemType",
     "RobloxCatalogApiCollectibleItemDetailResaleRestriction",
@@ -5770,6 +5850,7 @@ __all__ = (
     "RobloxCatalogApiMultigetItemDetailsRequestModel",
     "RobloxCatalogApiOwnedBundleModel",
     "RobloxCatalogApiPremiumPricingModel",
+    "RobloxCatalogApiRecommendationsArrayResponse",
     "RobloxCatalogApiSaleLocation",
     "RobloxCatalogApiSaleLocationSaleLocationType",
     "RobloxCatalogApiSubcategoryModel",
@@ -6570,6 +6651,7 @@ __all__ = (
     "Struct",
     "StructFieldsType0",
     "StructuredStackFrame",
+    "SubcategoryThumbnailType0",
     "SubjectType",
     "SubmitManualPaymentRequest",
     "SubmitManualPaymentResponse",

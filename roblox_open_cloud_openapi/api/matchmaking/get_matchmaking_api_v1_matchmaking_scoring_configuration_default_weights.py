@@ -22,7 +22,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response
 
 """
-{'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 100}}, 'x-roblox-scopes': [{'name': 'universe.matchmaking-configuration:read', 'targetResourceSpecifier': '', 'firstPartyOAuthOnly': True}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
+{'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 100}}, 'x-roblox-scopes': [{'name': 'universe.matchmaking-configuration:read', 'firstPartyOAuthOnly': True}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
 """
 
 
@@ -68,7 +68,8 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[GetMatchmakingScoringDefaultWeightsResponse]:
-    """
+    """Gets the default weights for matchmaking scoring signals.
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
@@ -90,7 +91,8 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> GetMatchmakingScoringDefaultWeightsResponse | None:
-    """
+    """Gets the default weights for matchmaking scoring signals.
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
@@ -108,7 +110,8 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[GetMatchmakingScoringDefaultWeightsResponse]:
-    """
+    """Gets the default weights for matchmaking scoring signals.
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
@@ -128,7 +131,8 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> GetMatchmakingScoringDefaultWeightsResponse | None:
-    """
+    """Gets the default weights for matchmaking scoring signals.
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.

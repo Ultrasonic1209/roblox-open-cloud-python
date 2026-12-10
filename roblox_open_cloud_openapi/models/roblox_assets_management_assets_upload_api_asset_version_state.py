@@ -1,0 +1,11 @@
+from enum import StrEnum
+
+
+class RobloxAssetsManagementAssetsUploadApiAssetVersionState(StrEnum):
+    ASSET_VERSION_STATE_DRAFT = "ASSET_VERSION_STATE_DRAFT"
+    ASSET_VERSION_STATE_PUBLISHED = "ASSET_VERSION_STATE_PUBLISHED"
+    ASSET_VERSION_STATE_REJECTED = "ASSET_VERSION_STATE_REJECTED"
+    ASSET_VERSION_STATE_UNSPECIFIED = "ASSET_VERSION_STATE_UNSPECIFIED"
+
+    def __str__(self) -> str:
+        return str(self.value)

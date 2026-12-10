@@ -22,7 +22,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 100}}, 'x-roblox-scopes': [{'name': 'universe.matchmaking-configuration:read', 'targetResourceSpecifier': '', 'firstPartyOAuthOnly': True}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
+{'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 100}}, 'x-roblox-scopes': [{'name': 'universe.matchmaking-configuration:read', 'firstPartyOAuthOnly': True}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
 """
 
 
@@ -96,7 +96,8 @@ def sync_detailed(
     player_play_history: float | Unset = 2.0,
     is_player_voice_chat_enabled: bool | Unset = False,
 ) -> Response[GenerateMockServerSignalValuesResponse]:
-    """
+    """Generates mock servers with random matchmaking signal values.
+
     Args:
         count (int | Unset):  Default: 1.
         capacity (int | Unset):  Default: 6.
@@ -136,7 +137,8 @@ def sync(
     player_play_history: float | Unset = 2.0,
     is_player_voice_chat_enabled: bool | Unset = False,
 ) -> GenerateMockServerSignalValuesResponse | None:
-    """
+    """Generates mock servers with random matchmaking signal values.
+
     Args:
         count (int | Unset):  Default: 1.
         capacity (int | Unset):  Default: 6.
@@ -171,7 +173,8 @@ async def asyncio_detailed(
     player_play_history: float | Unset = 2.0,
     is_player_voice_chat_enabled: bool | Unset = False,
 ) -> Response[GenerateMockServerSignalValuesResponse]:
-    """
+    """Generates mock servers with random matchmaking signal values.
+
     Args:
         count (int | Unset):  Default: 1.
         capacity (int | Unset):  Default: 6.
@@ -209,7 +212,8 @@ async def asyncio(
     player_play_history: float | Unset = 2.0,
     is_player_voice_chat_enabled: bool | Unset = False,
 ) -> GenerateMockServerSignalValuesResponse | None:
-    """
+    """Generates mock servers with random matchmaking signal values.
+
     Args:
         count (int | Unset):  Default: 1.
         capacity (int | Unset):  Default: 6.
