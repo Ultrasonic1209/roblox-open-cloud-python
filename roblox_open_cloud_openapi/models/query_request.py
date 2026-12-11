@@ -28,7 +28,11 @@ class QueryRequest:
         end_time (datetime.datetime): The exclusive end of the query time range. Any UTC offset is accepted; results are
             always bucketed in UTC.
         breakdown (list[str] | Unset): The dimensions to group results by. Each entry is a single dimension name.
-        filter_ (list[QueryFilter] | Unset): Filters to apply to the query.
+            Filter-only dimensions (such as FunnelName, CustomEventName, and CurrencyType) cannot be used in breakdown and
+            return 400; pass them in filter instead, and use the universe dimension-values endpoint to discover available
+            values.
+        filter_ (list[QueryFilter] | Unset): Filters to apply to the query. Filter-only dimensions (such as FunnelName,
+            CustomEventName, and CurrencyType) must be specified here rather than in breakdown.
         limit (int | None | Unset): Optional result limit. Omit to use the data source default; an explicit value must
             be positive.
     """

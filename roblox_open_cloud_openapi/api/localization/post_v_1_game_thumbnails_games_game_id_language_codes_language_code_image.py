@@ -128,7 +128,10 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: PostV1GameThumbnailsGamesGameIdLanguageCodesLanguageCodeImageBody | Unset = UNSET,
 ) -> Response[Any | RobloxGameInternationalizationApiModelsResponseUploadImageForGameThumbnailResponse]:
-    """Uploads the game thumbnail.
+    """Uploads a localized game thumbnail.
+
+     Cannot update the experience's source language. To update primary experience detail page thumbnails,
+    use PATCH /assets/v1/assets/{placeId}?updateMask=previews.
 
     Args:
         game_id (int):
@@ -166,7 +169,10 @@ def sync(
     client: AuthenticatedClient,
     body: PostV1GameThumbnailsGamesGameIdLanguageCodesLanguageCodeImageBody | Unset = UNSET,
 ) -> Any | RobloxGameInternationalizationApiModelsResponseUploadImageForGameThumbnailResponse | None:
-    """Uploads the game thumbnail.
+    """Uploads a localized game thumbnail.
+
+     Cannot update the experience's source language. To update primary experience detail page thumbnails,
+    use PATCH /assets/v1/assets/{placeId}?updateMask=previews.
 
     Args:
         game_id (int):
@@ -199,7 +205,10 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: PostV1GameThumbnailsGamesGameIdLanguageCodesLanguageCodeImageBody | Unset = UNSET,
 ) -> Response[Any | RobloxGameInternationalizationApiModelsResponseUploadImageForGameThumbnailResponse]:
-    """Uploads the game thumbnail.
+    """Uploads a localized game thumbnail.
+
+     Cannot update the experience's source language. To update primary experience detail page thumbnails,
+    use PATCH /assets/v1/assets/{placeId}?updateMask=previews.
 
     Args:
         game_id (int):
@@ -235,7 +244,10 @@ async def asyncio(
     client: AuthenticatedClient,
     body: PostV1GameThumbnailsGamesGameIdLanguageCodesLanguageCodeImageBody | Unset = UNSET,
 ) -> Any | RobloxGameInternationalizationApiModelsResponseUploadImageForGameThumbnailResponse | None:
-    """Uploads the game thumbnail.
+    """Uploads a localized game thumbnail.
+
+     Cannot update the experience's source language. To update primary experience detail page thumbnails,
+    use PATCH /assets/v1/assets/{placeId}?updateMask=previews.
 
     Args:
         game_id (int):

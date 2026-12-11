@@ -124,7 +124,9 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: PostV1DeveloperProductsDeveloperProductIdIconsLanguageCodesLanguageCodeBody | Unset = UNSET,
 ) -> Response[Any | RobloxWebWebAPIApiEmptyResponseModel]:
-    """Update a developer product's icon
+    """Update a developer product's localized icon
+
+     Cannot update the experience's source language.
 
     Args:
         developer_product_id (int):
@@ -163,7 +165,9 @@ def sync(
     client: AuthenticatedClient,
     body: PostV1DeveloperProductsDeveloperProductIdIconsLanguageCodesLanguageCodeBody | Unset = UNSET,
 ) -> Any | RobloxWebWebAPIApiEmptyResponseModel | None:
-    """Update a developer product's icon
+    """Update a developer product's localized icon
+
+     Cannot update the experience's source language.
 
     Args:
         developer_product_id (int):
@@ -197,7 +201,9 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: PostV1DeveloperProductsDeveloperProductIdIconsLanguageCodesLanguageCodeBody | Unset = UNSET,
 ) -> Response[Any | RobloxWebWebAPIApiEmptyResponseModel]:
-    """Update a developer product's icon
+    """Update a developer product's localized icon
+
+     Cannot update the experience's source language.
 
     Args:
         developer_product_id (int):
@@ -234,7 +240,9 @@ async def asyncio(
     client: AuthenticatedClient,
     body: PostV1DeveloperProductsDeveloperProductIdIconsLanguageCodesLanguageCodeBody | Unset = UNSET,
 ) -> Any | RobloxWebWebAPIApiEmptyResponseModel | None:
-    """Update a developer product's icon
+    """Update a developer product's localized icon
+
+     Cannot update the experience's source language.
 
     Args:
         developer_product_id (int):

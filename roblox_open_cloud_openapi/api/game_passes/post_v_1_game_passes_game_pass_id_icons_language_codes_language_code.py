@@ -124,7 +124,9 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: PostV1GamePassesGamePassIdIconsLanguageCodesLanguageCodeBody | Unset = UNSET,
 ) -> Response[Any | RobloxWebWebAPIApiEmptyResponseModel]:
-    """Update a game pass's icon
+    """Update a game pass's localized icon
+
+     Cannot update the experience's source language.
 
     Args:
         game_pass_id (int):
@@ -162,7 +164,9 @@ def sync(
     client: AuthenticatedClient,
     body: PostV1GamePassesGamePassIdIconsLanguageCodesLanguageCodeBody | Unset = UNSET,
 ) -> Any | RobloxWebWebAPIApiEmptyResponseModel | None:
-    """Update a game pass's icon
+    """Update a game pass's localized icon
+
+     Cannot update the experience's source language.
 
     Args:
         game_pass_id (int):
@@ -195,7 +199,9 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: PostV1GamePassesGamePassIdIconsLanguageCodesLanguageCodeBody | Unset = UNSET,
 ) -> Response[Any | RobloxWebWebAPIApiEmptyResponseModel]:
-    """Update a game pass's icon
+    """Update a game pass's localized icon
+
+     Cannot update the experience's source language.
 
     Args:
         game_pass_id (int):
@@ -231,7 +237,9 @@ async def asyncio(
     client: AuthenticatedClient,
     body: PostV1GamePassesGamePassIdIconsLanguageCodesLanguageCodeBody | Unset = UNSET,
 ) -> Any | RobloxWebWebAPIApiEmptyResponseModel | None:
-    """Update a game pass's icon
+    """Update a game pass's localized icon
+
+     Cannot update the experience's source language.
 
     Args:
         game_pass_id (int):

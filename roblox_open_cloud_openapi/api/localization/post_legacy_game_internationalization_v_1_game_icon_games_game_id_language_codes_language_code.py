@@ -115,7 +115,10 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: PostLegacyGameInternationalizationV1GameIconGamesGameIdLanguageCodesLanguageCodeBody | Unset = UNSET,
 ) -> Response[Any | RobloxWebWebAPIApiEmptyResponseModel]:
-    """Update a game's icon
+    """Update a game's localized icon
+
+     Cannot update the experience's source language. To update the primary place icon, use PATCH
+    /assets/v1/assets/{placeId}?updateMask=icon.
 
     Args:
         game_id (int):
@@ -151,7 +154,10 @@ def sync(
     client: AuthenticatedClient,
     body: PostLegacyGameInternationalizationV1GameIconGamesGameIdLanguageCodesLanguageCodeBody | Unset = UNSET,
 ) -> Any | RobloxWebWebAPIApiEmptyResponseModel | None:
-    """Update a game's icon
+    """Update a game's localized icon
+
+     Cannot update the experience's source language. To update the primary place icon, use PATCH
+    /assets/v1/assets/{placeId}?updateMask=icon.
 
     Args:
         game_id (int):
@@ -182,7 +188,10 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: PostLegacyGameInternationalizationV1GameIconGamesGameIdLanguageCodesLanguageCodeBody | Unset = UNSET,
 ) -> Response[Any | RobloxWebWebAPIApiEmptyResponseModel]:
-    """Update a game's icon
+    """Update a game's localized icon
+
+     Cannot update the experience's source language. To update the primary place icon, use PATCH
+    /assets/v1/assets/{placeId}?updateMask=icon.
 
     Args:
         game_id (int):
@@ -216,7 +225,10 @@ async def asyncio(
     client: AuthenticatedClient,
     body: PostLegacyGameInternationalizationV1GameIconGamesGameIdLanguageCodesLanguageCodeBody | Unset = UNSET,
 ) -> Any | RobloxWebWebAPIApiEmptyResponseModel | None:
-    """Update a game's icon
+    """Update a game's localized icon
+
+     Cannot update the experience's source language. To update the primary place icon, use PATCH
+    /assets/v1/assets/{placeId}?updateMask=icon.
 
     Args:
         game_id (int):

@@ -115,7 +115,9 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: PostLegacyGameInternationalizationV1BadgesBadgeIdIconsLanguageCodesLanguageCodeBody | Unset = UNSET,
 ) -> Response[Any | RobloxWebWebAPIApiEmptyResponseModel]:
-    """Update a badge's icon
+    """Update a badge's localized icon
+
+     Cannot update the experience's source language.
 
     Args:
         badge_id (int):
@@ -151,7 +153,9 @@ def sync(
     client: AuthenticatedClient,
     body: PostLegacyGameInternationalizationV1BadgesBadgeIdIconsLanguageCodesLanguageCodeBody | Unset = UNSET,
 ) -> Any | RobloxWebWebAPIApiEmptyResponseModel | None:
-    """Update a badge's icon
+    """Update a badge's localized icon
+
+     Cannot update the experience's source language.
 
     Args:
         badge_id (int):
@@ -182,7 +186,9 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: PostLegacyGameInternationalizationV1BadgesBadgeIdIconsLanguageCodesLanguageCodeBody | Unset = UNSET,
 ) -> Response[Any | RobloxWebWebAPIApiEmptyResponseModel]:
-    """Update a badge's icon
+    """Update a badge's localized icon
+
+     Cannot update the experience's source language.
 
     Args:
         badge_id (int):
@@ -216,7 +222,9 @@ async def asyncio(
     client: AuthenticatedClient,
     body: PostLegacyGameInternationalizationV1BadgesBadgeIdIconsLanguageCodesLanguageCodeBody | Unset = UNSET,
 ) -> Any | RobloxWebWebAPIApiEmptyResponseModel | None:
-    """Update a badge's icon
+    """Update a badge's localized icon
+
+     Cannot update the experience's source language.
 
     Args:
         badge_id (int):

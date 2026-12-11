@@ -99,7 +99,8 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | RobloxWebWebAPIModelsApiArrayResponseRobloxGameInternationalizationApiNameDescription]:
-    """
+    """Get all names and descriptions of a badge
+
     Args:
         badge_id (int):
 
@@ -130,7 +131,8 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | RobloxWebWebAPIModelsApiArrayResponseRobloxGameInternationalizationApiNameDescription | None:
-    """
+    """Get all names and descriptions of a badge
+
     Args:
         badge_id (int):
 
@@ -156,7 +158,8 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | RobloxWebWebAPIModelsApiArrayResponseRobloxGameInternationalizationApiNameDescription]:
-    """
+    """Get all names and descriptions of a badge
+
     Args:
         badge_id (int):
 
@@ -185,7 +188,8 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | RobloxWebWebAPIModelsApiArrayResponseRobloxGameInternationalizationApiNameDescription | None:
-    """
+    """Get all names and descriptions of a badge
+
     Args:
         badge_id (int):
 

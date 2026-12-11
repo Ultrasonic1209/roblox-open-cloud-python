@@ -99,8 +99,11 @@ from .asset_metadata import AssetMetadata
 from .asset_permissions_error import AssetPermissionsError
 from .asset_permissions_error_code import AssetPermissionsErrorCode
 from .asset_permissions_error_response import AssetPermissionsErrorResponse
+from .asset_position import AssetPosition
 from .asset_privacy import AssetPrivacy
 from .asset_quota import AssetQuota
+from .asset_rotation import AssetRotation
+from .asset_scale import AssetScale
 from .asset_sub_type import AssetSubType
 from .asset_type import AssetType
 from .asset_type_0 import AssetType0
@@ -121,6 +124,10 @@ from .audio_metadata import AudioMetadata
 from .audio_metadata_result import AudioMetadataResult
 from .audio_search_filters_type_0 import AudioSearchFiltersType0
 from .audio_type import AudioType
+from .avatar_asset import AvatarAsset
+from .avatar_asset_meta import AvatarAssetMeta
+from .avatar_properties import AvatarProperties
+from .avatar_type import AvatarType
 from .batch_get_memory_store_hash_map_items_request import BatchGetMemoryStoreHashMapItemsRequest
 from .batch_get_memory_store_hash_map_items_response import BatchGetMemoryStoreHashMapItemsResponse
 from .batch_get_status_request import BatchGetStatusRequest
@@ -151,6 +158,10 @@ from .billing_account_status import BillingAccountStatus
 from .billing_account_supported_payment_types_item import BillingAccountSupportedPaymentTypesItem
 from .billing_account_type import BillingAccountType
 from .billing_activities_response import BillingActivitiesResponse
+from .body_color_set import BodyColorSet
+from .brand_platform_api_creator_type import BrandPlatformApiCreatorType
+from .brand_platform_api_error_response import BrandPlatformApiErrorResponse
+from .brand_platform_api_tax_id_type import BrandPlatformApiTaxIdType
 from .breakdown_filter import BreakdownFilter
 from .breakdown_function import BreakdownFunction
 from .breakdown_value import BreakdownValue
@@ -186,6 +197,7 @@ from .can_use_api_keys_request import CanUseApiKeysRequest
 from .can_use_api_keys_response import CanUseApiKeysResponse
 from .cancel_transfer_request import CancelTransferRequest
 from .capabilities import Capabilities
+from .catalog_item_restriction import CatalogItemRestriction
 from .category import Category
 from .category_response import CategoryResponse
 from .category_type import CategoryType
@@ -254,6 +266,8 @@ from .create_entry_request import CreateEntryRequest
 from .create_experiment_data import CreateExperimentData
 from .create_experiment_response import CreateExperimentResponse
 from .create_game_event_request import CreateGameEventRequest
+from .create_look_request import CreateLookRequest
+from .create_look_response import CreateLookResponse
 from .create_matchmaking_player_attribute_definition_request import CreateMatchmakingPlayerAttributeDefinitionRequest
 from .create_matchmaking_player_attribute_definition_response import CreateMatchmakingPlayerAttributeDefinitionResponse
 from .create_matchmaking_scoring_configuration_request import CreateMatchmakingScoringConfigurationRequest
@@ -288,12 +302,17 @@ from .creative_requirements import CreativeRequirements
 from .creative_requirements_accepted_asset_types_item import CreativeRequirementsAcceptedAssetTypesItem
 from .creative_source import CreativeSource
 from .creator import Creator
+from .creator_account_info import CreatorAccountInfo
 from .creator_asset_tooling_api_asset_type import CreatorAssetToolingApiAssetType
 from .creator_asset_tooling_api_creator import CreatorAssetToolingApiCreator
 from .creator_asset_tooling_api_error_code import CreatorAssetToolingApiErrorCode
 from .creator_asset_tooling_api_operation_error import CreatorAssetToolingApiOperationError
 from .creator_asset_tooling_api_operation_error_response import CreatorAssetToolingApiOperationErrorResponse
 from .creator_configs_public_api_sort_order import CreatorConfigsPublicApiSortOrder
+from .creator_contact_address import CreatorContactAddress
+from .creator_contact_info import CreatorContactInfo
+from .creator_contact_type import CreatorContactType
+from .creator_invoice_readiness_requirement import CreatorInvoiceReadinessRequirement
 from .creator_model_v2_type_0 import CreatorModelV2Type0
 from .creator_store_asset_type_0 import CreatorStoreAssetType0
 from .creator_store_capabilities_model_type_0 import CreatorStoreCapabilitiesModelType0
@@ -421,8 +440,12 @@ from .dimension_values_request import DimensionValuesRequest
 from .dimension_values_response import DimensionValuesResponse
 from .discard_experiment_response import DiscardExperimentResponse
 from .discard_memory_store_queue_items_request import DiscardMemoryStoreQueueItemsRequest
+from .discount import Discount
+from .discount_information import DiscountInformation
+from .display_properties import DisplayProperties
 from .dmaas_operation import DmaasOperation
 from .draft_hash_response import DraftHashResponse
+from .eligibility_check import EligibilityCheck
 from .eligibility_requirement import EligibilityRequirement
 from .eligibility_requirement_result import EligibilityRequirementResult
 from .entries_get_entry_async_response_200 import EntriesGetEntryAsyncResponse200
@@ -461,6 +484,7 @@ from .experiment_stats import ExperimentStats
 from .experiment_stats_operation import ExperimentStatsOperation
 from .experiment_summary import ExperimentSummary
 from .external_source_asset_identifier import ExternalSourceAssetIdentifier
+from .failure_reason import FailureReason
 from .feature_attribute import FeatureAttribute
 from .feature_attributes import FeatureAttributes
 from .featuring_status import FeaturingStatus
@@ -521,6 +545,9 @@ from .get_benchmark_scorecard_response import GetBenchmarkScorecardResponse
 from .get_benchmark_scorecard_response_percentile_map import GetBenchmarkScorecardResponsePercentileMap
 from .get_campaign_options_objective import GetCampaignOptionsObjective
 from .get_channel_information_response import GetChannelInformationResponse
+from .get_creator_account_info_response import GetCreatorAccountInfoResponse
+from .get_creator_contact_response import GetCreatorContactResponse
+from .get_creator_invoice_readiness_response import GetCreatorInvoiceReadinessResponse
 from .get_dashboard_response import GetDashboardResponse
 from .get_deep_copy_operation_status_response import GetDeepCopyOperationStatusResponse
 from .get_experiment_operation_status_response import GetExperimentOperationStatusResponse
@@ -540,6 +567,8 @@ from .get_legacy_localization_tables_v1_localization_table_tables_table_id_entri
     GetLegacyLocalizationTablesV1LocalizationTableTablesTableIdEntriesEntryFormat,
 )
 from .get_live_events_response import GetLiveEventsResponse
+from .get_look_detail_response_v2 import GetLookDetailResponseV2
+from .get_looks_by_curator_response import GetLooksByCuratorResponse
 from .get_matchmaking_customization_feature_flags_response import GetMatchmakingCustomizationFeatureFlagsResponse
 from .get_matchmaking_scoring_configuration_response import GetMatchmakingScoringConfigurationResponse
 from .get_matchmaking_scoring_default_weights_response import GetMatchmakingScoringDefaultWeightsResponse
@@ -821,6 +850,7 @@ from .groups_api_roblox_web_responses_related_entity_type_response_roblox_platfo
 from .groups_api_roblox_web_responses_related_entity_type_response_roblox_platform_core_creator_type_type import (
     GroupsApiRobloxWebResponsesRelatedEntityTypeResponseRobloxPlatformCoreCreatorTypeType,
 )
+from .head_shape import HeadShape
 from .hold import Hold
 from .hold_state import HoldState
 from .home_swimlane_ref_type_0 import HomeSwimlaneRefType0
@@ -940,6 +970,15 @@ from .list_value import ListValue
 from .literal_value_dto import LiteralValueDto
 from .log_message import LogMessage
 from .log_severity import LogSeverity
+from .look_api_creator import LookApiCreator
+from .look_api_creator_type import LookApiCreatorType
+from .look_api_error_response import LookApiErrorResponse
+from .look_bundle_item import LookBundleItem
+from .look_detail_v2 import LookDetailV2
+from .look_favorite_request import LookFavoriteRequest
+from .look_favorite_response import LookFavoriteResponse
+from .look_item_detail_v2 import LookItemDetailV2
+from .look_type import LookType
 from .low_end_android_crash_rate_evidence import LowEndAndroidCrashRateEvidence
 from .luau_execution_session_task import LuauExecutionSessionTask
 from .luau_execution_session_task_binary_input import LuauExecutionSessionTaskBinaryInput
@@ -1010,6 +1049,7 @@ from .multipart_upload_start_response import MultipartUploadStartResponse
 from .music_chart_type import MusicChartType
 from .my_private_servers_data import MyPrivateServersData
 from .my_private_servers_response import MyPrivateServersResponse
+from .no_price_status import NoPriceStatus
 from .null_value import NullValue
 from .numeric_range_filter import NumericRangeFilter
 from .object_mesh_summary_type_0 import ObjectMeshSummaryType0
@@ -1043,6 +1083,8 @@ from .organizations_service_api_error_response import OrganizationsServiceApiErr
 from .outlier_data import OutlierData
 from .ownership_transfer_api_error_code import OwnershipTransferApiErrorCode
 from .ownership_transfer_api_error_response import OwnershipTransferApiErrorResponse
+from .paged_look import PagedLook
+from .paged_look_item import PagedLookItem
 from .paginated_game_events_response import PaginatedGameEventsResponse
 from .patch_legacy_groups_v1_groups_group_id_notification_preference_response_200 import (
     PatchLegacyGroupsV1GroupsGroupIdNotificationPreferenceResponse200,
@@ -1180,6 +1222,9 @@ from .presence_type import PresenceType
 from .preview import Preview
 from .preview_ad_credit_conversion_request import PreviewAdCreditConversionRequest
 from .preview_assets_model_type_0 import PreviewAssetsModelType0
+from .preview_avatar import PreviewAvatar
+from .preview_avatar_response import PreviewAvatarResponse
+from .preview_look_request import PreviewLookRequest
 from .preview_video import PreviewVideo
 from .price import Price
 from .price_information_struct import PriceInformationStruct
@@ -1221,6 +1266,7 @@ from .publish_draft_request import PublishDraftRequest
 from .publish_draft_response import PublishDraftResponse
 from .publish_status import PublishStatus
 from .publishing_model import PublishingModel
+from .purchase_details_request import PurchaseDetailsRequest
 from .query_benchmark_result import QueryBenchmarkResult
 from .query_breakdown import QueryBreakdown
 from .query_correction_type_0 import QueryCorrectionType0
@@ -4042,6 +4088,7 @@ from .rules_order_delta_payload import RulesOrderDeltaPayload
 from .run_context_type import RunContextType
 from .save_type import SaveType
 from .saves_sort_category import SavesSortCategory
+from .scale import Scale
 from .schedule import Schedule
 from .schedule_experiment_request import ScheduleExperimentRequest
 from .schedule_experiment_response import ScheduleExperimentResponse
@@ -4116,6 +4163,7 @@ from .targeting_dimensions_age_groups_item import TargetingDimensionsAgeGroupsIt
 from .targeting_dimensions_devices_item import TargetingDimensionsDevicesItem
 from .targeting_dimensions_regions_item import TargetingDimensionsRegionsItem
 from .targeting_regions_item import TargetingRegionsItem
+from .tax_id import TaxId
 from .tax_id_type import TaxIdType
 from .test_start_place_override_response import TestStartPlaceOverrideResponse
 from .text_to_speech_service_operation import TextToSpeechServiceOperation
@@ -4123,9 +4171,11 @@ from .text_to_speech_service_operation_metadata import TextToSpeechServiceOperat
 from .text_to_speech_service_operation_response import TextToSpeechServiceOperationResponse
 from .text_to_speech_service_status import TextToSpeechServiceStatus
 from .text_to_speech_service_status_details_item import TextToSpeechServiceStatusDetailsItem
+from .thumbnail_personalization_api_moderation_status import ThumbnailPersonalizationApiModerationStatus
 from .thumbnail_personalized_config import ThumbnailPersonalizedConfig
 from .thumbnail_response import ThumbnailResponse
 from .tile_filter import TileFilter
+from .timed_option_for_hydration import TimedOptionForHydration
 from .transaction_details_response import TransactionDetailsResponse
 from .transaction_record_response import TransactionRecordResponse
 from .transaction_record_response_api_page_response import TransactionRecordResponseApiPageResponse
@@ -4180,6 +4230,7 @@ from .update_experiment_response import UpdateExperimentResponse
 from .update_game_event_request import UpdateGameEventRequest
 from .update_group_invitation_request_model import UpdateGroupInvitationRequestModel
 from .update_instance_metadata import UpdateInstanceMetadata
+from .update_look_request import UpdateLookRequest
 from .update_matchmaking_player_attribute_definition_request import UpdateMatchmakingPlayerAttributeDefinitionRequest
 from .update_matchmaking_player_attribute_definition_response import UpdateMatchmakingPlayerAttributeDefinitionResponse
 from .update_matchmaking_scoring_configuration_request import UpdateMatchmakingScoringConfigurationRequest
@@ -4206,6 +4257,10 @@ from .upload_thumbnails_status_response import UploadThumbnailsStatusResponse
 from .upload_thumbnails_status_response_upload_thumbnail_status_dict import (
     UploadThumbnailsStatusResponseUploadThumbnailStatusDict,
 )
+from .upsert_creator_account_info_request import UpsertCreatorAccountInfoRequest
+from .upsert_creator_account_info_response import UpsertCreatorAccountInfoResponse
+from .upsert_creator_contact_request import UpsertCreatorContactRequest
+from .upsert_creator_contact_response import UpsertCreatorContactResponse
 from .user import User
 from .user_game_vote_request import UserGameVoteRequest
 from .user_game_vote_response import UserGameVoteResponse
@@ -4233,6 +4288,7 @@ from .user_social_network_profiles import UserSocialNetworkProfiles
 from .user_social_network_profiles_visibility import UserSocialNetworkProfilesVisibility
 from .validate_campaign_response import ValidateCampaignResponse
 from .validate_dashboard_document_response import ValidateDashboardDocumentResponse
+from .validation_type import ValidationType
 from .value import Value
 from .variant_meta import VariantMeta
 from .verification_model import VerificationModel
@@ -4309,8 +4365,11 @@ __all__ = (
     "AssetPermissionsError",
     "AssetPermissionsErrorCode",
     "AssetPermissionsErrorResponse",
+    "AssetPosition",
     "AssetPrivacy",
     "AssetQuota",
+    "AssetRotation",
+    "AssetScale",
     "AssetsCreateAssetBody",
     "AssetsCreateAssetBodyAdditionalParametersType0",
     "AssetSubType",
@@ -4331,6 +4390,10 @@ __all__ = (
     "AudioMetadataResult",
     "AudioSearchFiltersType0",
     "AudioType",
+    "AvatarAsset",
+    "AvatarAssetMeta",
+    "AvatarProperties",
+    "AvatarType",
     "BatchGetMemoryStoreHashMapItemsRequest",
     "BatchGetMemoryStoreHashMapItemsResponse",
     "BatchGetStatusRequest",
@@ -4361,6 +4424,10 @@ __all__ = (
     "BillingActivitiesResponse",
     "BillStatus",
     "BillSummary",
+    "BodyColorSet",
+    "BrandPlatformApiCreatorType",
+    "BrandPlatformApiErrorResponse",
+    "BrandPlatformApiTaxIdType",
     "BreakdownFilter",
     "BreakdownFunction",
     "BreakdownValue",
@@ -4396,6 +4463,7 @@ __all__ = (
     "CanUseApiKeysRequest",
     "CanUseApiKeysResponse",
     "Capabilities",
+    "CatalogItemRestriction",
     "Category",
     "CategoryResponse",
     "CategoryType",
@@ -4464,6 +4532,8 @@ __all__ = (
     "CreateExperimentData",
     "CreateExperimentResponse",
     "CreateGameEventRequest",
+    "CreateLookRequest",
+    "CreateLookResponse",
     "CreateMatchmakingPlayerAttributeDefinitionRequest",
     "CreateMatchmakingPlayerAttributeDefinitionResponse",
     "CreateMatchmakingScoringConfigurationRequest",
@@ -4494,12 +4564,17 @@ __all__ = (
     "CreativeRequirementsAcceptedAssetTypesItem",
     "CreativeSource",
     "Creator",
+    "CreatorAccountInfo",
     "CreatorAssetToolingApiAssetType",
     "CreatorAssetToolingApiCreator",
     "CreatorAssetToolingApiErrorCode",
     "CreatorAssetToolingApiOperationError",
     "CreatorAssetToolingApiOperationErrorResponse",
     "CreatorConfigsPublicApiSortOrder",
+    "CreatorContactAddress",
+    "CreatorContactInfo",
+    "CreatorContactType",
+    "CreatorInvoiceReadinessRequirement",
     "CreatorModelV2Type0",
     "CreatorStoreAssetType0",
     "CreatorStoreCapabilitiesModelType0",
@@ -4617,8 +4692,12 @@ __all__ = (
     "DimensionValuesResponse",
     "DiscardExperimentResponse",
     "DiscardMemoryStoreQueueItemsRequest",
+    "Discount",
+    "DiscountInformation",
+    "DisplayProperties",
     "DmaasOperation",
     "DraftHashResponse",
+    "EligibilityCheck",
     "EligibilityRequirement",
     "EligibilityRequirementResult",
     "EntriesGetEntryAsyncResponse200",
@@ -4657,6 +4736,7 @@ __all__ = (
     "ExperimentStatsOperation",
     "ExperimentSummary",
     "ExternalSourceAssetIdentifier",
+    "FailureReason",
     "FeatureAttribute",
     "FeatureAttributes",
     "FeaturingStatus",
@@ -4717,6 +4797,9 @@ __all__ = (
     "GetBenchmarkScorecardResponsePercentileMap",
     "GetCampaignOptionsObjective",
     "GetChannelInformationResponse",
+    "GetCreatorAccountInfoResponse",
+    "GetCreatorContactResponse",
+    "GetCreatorInvoiceReadinessResponse",
     "GetDashboardResponse",
     "GetDeepCopyOperationStatusResponse",
     "GetExperimentOperationStatusResponse",
@@ -4732,6 +4815,8 @@ __all__ = (
     "GetLegacyGroupsV1GroupsGroupIdAuditLogSortOrder",
     "GetLegacyLocalizationTablesV1LocalizationTableTablesTableIdEntriesEntryFormat",
     "GetLiveEventsResponse",
+    "GetLookDetailResponseV2",
+    "GetLooksByCuratorResponse",
     "GetMatchmakingCustomizationFeatureFlagsResponse",
     "GetMatchmakingScoringConfigurationResponse",
     "GetMatchmakingScoringDefaultWeightsResponse",
@@ -4953,6 +5038,7 @@ __all__ = (
     "GroupsApiRobloxWebResponsesRelatedEntityTypeResponseRobloxPlatformAssetsAssetTypeType",
     "GroupsApiRobloxWebResponsesRelatedEntityTypeResponseRobloxPlatformCoreCreatorType",
     "GroupsApiRobloxWebResponsesRelatedEntityTypeResponseRobloxPlatformCoreCreatorTypeType",
+    "HeadShape",
     "Hold",
     "HoldState",
     "HomepageThumbnail",
@@ -5056,6 +5142,15 @@ __all__ = (
     "LiteralValueDto",
     "LogMessage",
     "LogSeverity",
+    "LookApiCreator",
+    "LookApiCreatorType",
+    "LookApiErrorResponse",
+    "LookBundleItem",
+    "LookDetailV2",
+    "LookFavoriteRequest",
+    "LookFavoriteResponse",
+    "LookItemDetailV2",
+    "LookType",
     "LowEndAndroidCrashRateEvidence",
     "LuauExecutionSessionTask",
     "LuauExecutionSessionTaskBinaryInput",
@@ -5122,6 +5217,7 @@ __all__ = (
     "MusicChartType",
     "MyPrivateServersData",
     "MyPrivateServersResponse",
+    "NoPriceStatus",
     "NullValue",
     "NumericRangeFilter",
     "ObjectiveOption",
@@ -5153,6 +5249,8 @@ __all__ = (
     "OutlierData",
     "OwnershipTransferApiErrorCode",
     "OwnershipTransferApiErrorResponse",
+    "PagedLook",
+    "PagedLookItem",
     "PaginatedGameEventsResponse",
     "PatchLegacyGroupsV1GroupsGroupIdNotificationPreferenceResponse200",
     "PatchV1AutoLocalizationTableGamesGameIdIngestionResponse200",
@@ -5252,6 +5350,9 @@ __all__ = (
     "Preview",
     "PreviewAdCreditConversionRequest",
     "PreviewAssetsModelType0",
+    "PreviewAvatar",
+    "PreviewAvatarResponse",
+    "PreviewLookRequest",
     "PreviewVideo",
     "Price",
     "PriceInformationStruct",
@@ -5291,6 +5392,7 @@ __all__ = (
     "PublishDraftResponse",
     "PublishingModel",
     "PublishStatus",
+    "PurchaseDetailsRequest",
     "QueryBenchmarkResult",
     "QueryBreakdown",
     "QueryCorrectionType0",
@@ -6596,6 +6698,7 @@ __all__ = (
     "RunContextType",
     "SavesSortCategory",
     "SaveType",
+    "Scale",
     "Schedule",
     "ScheduleExperimentRequest",
     "ScheduleExperimentResponse",
@@ -6670,6 +6773,7 @@ __all__ = (
     "TargetingDimensionsDevicesItem",
     "TargetingDimensionsRegionsItem",
     "TargetingRegionsItem",
+    "TaxId",
     "TaxIdType",
     "TestStartPlaceOverrideResponse",
     "TextToSpeechServiceOperation",
@@ -6677,9 +6781,11 @@ __all__ = (
     "TextToSpeechServiceOperationResponse",
     "TextToSpeechServiceStatus",
     "TextToSpeechServiceStatusDetailsItem",
+    "ThumbnailPersonalizationApiModerationStatus",
     "ThumbnailPersonalizedConfig",
     "ThumbnailResponse",
     "TileFilter",
+    "TimedOptionForHydration",
     "TransactionDetailsResponse",
     "TransactionRecordResponse",
     "TransactionRecordResponseApiPageResponse",
@@ -6734,6 +6840,7 @@ __all__ = (
     "UpdateGameEventRequest",
     "UpdateGroupInvitationRequestModel",
     "UpdateInstanceMetadata",
+    "UpdateLookRequest",
     "UpdateMatchmakingPlayerAttributeDefinitionRequest",
     "UpdateMatchmakingPlayerAttributeDefinitionResponse",
     "UpdateMatchmakingScoringConfigurationRequest",
@@ -6754,6 +6861,10 @@ __all__ = (
     "UploadThumbnailsStatusResponse",
     "UploadThumbnailsStatusResponseUploadThumbnailStatusDict",
     "UploadThumbnailStatus",
+    "UpsertCreatorAccountInfoRequest",
+    "UpsertCreatorAccountInfoResponse",
+    "UpsertCreatorContactRequest",
+    "UpsertCreatorContactResponse",
     "User",
     "UserGameVoteRequest",
     "UserGameVoteResponse",
@@ -6779,6 +6890,7 @@ __all__ = (
     "UserSocialNetworkProfilesVisibility",
     "ValidateCampaignResponse",
     "ValidateDashboardDocumentResponse",
+    "ValidationType",
     "Value",
     "VariantMeta",
     "VerificationModel",
