@@ -23,7 +23,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 100}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 100}}, 'x-roblox-scopes': [{'name': 'legacy-badge:manage'}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
+{'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 100}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 100}, 'perIp': {'period': 'MINUTE', 'maxInPeriod': 500}}, 'x-roblox-scopes': [{'name': 'legacy-badge:manage'}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-alternative-for': [{'httpMethod': 'POST', 'path': '/legacy-publish/v1/badges/{badgeId}/icon', 'hostname': 'apis.roblox.com'}, {'httpMethod': 'POST', 'path': '/v1/badges/{badgeId}/icon', 'hostname': 'badges.roblox.com'}, {'httpMethod': 'POST', 'path': '/v1/badges/{badgeId}/icons/language-codes/{languageCode}', 'hostname': 'gameinternationalization.roblox.com'}]}
 """
 
 

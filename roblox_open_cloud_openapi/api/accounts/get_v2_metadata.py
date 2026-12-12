@@ -22,7 +22,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response
 
 """
-{'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
+{'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-alternative-for': [{'httpMethod': 'GET', 'path': '/v1/metadata', 'hostname': 'auth.roblox.com'}]}
 """
 
 

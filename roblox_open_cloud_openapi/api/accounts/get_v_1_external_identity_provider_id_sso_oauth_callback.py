@@ -27,11 +27,15 @@ from ...types import UNSET, Response
 """
 
 
+from ...types import Unset
+
+
 def _get_kwargs(
     identity_provider_id: int,
     *,
     code: str,
     state: str,
+    error: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -39,6 +43,8 @@ def _get_kwargs(
     params["code"] = code
 
     params["state"] = state
+
+    params["error"] = error
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -78,6 +84,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     code: str,
     state: str,
+    error: str | Unset = UNSET,
 ) -> Response[Any]:
     """OAuth callback for identity providers that return the authorization code on a GET redirect (Okta,
     Google).
@@ -86,6 +93,7 @@ def sync_detailed(
         identity_provider_id (int):
         code (str):
         state (str):
+        error (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -99,6 +107,7 @@ def sync_detailed(
         identity_provider_id=identity_provider_id,
         code=code,
         state=state,
+        error=error,
     )
 
     response = client.get_httpx_client().request(
@@ -114,6 +123,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     code: str,
     state: str,
+    error: str | Unset = UNSET,
 ) -> Response[Any]:
     """OAuth callback for identity providers that return the authorization code on a GET redirect (Okta,
     Google).
@@ -122,6 +132,7 @@ async def asyncio_detailed(
         identity_provider_id (int):
         code (str):
         state (str):
+        error (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -135,6 +146,7 @@ async def asyncio_detailed(
         identity_provider_id=identity_provider_id,
         code=code,
         state=state,
+        error=error,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)

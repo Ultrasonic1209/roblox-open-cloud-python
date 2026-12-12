@@ -22,7 +22,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-recommended-alternatives': [{'url': 'https://apis.roblox.com/toolbox/v2/assets:search', 'httpMethod': 'POST', 'description': 'This endpoint is being deprecated in favor of using POST which has the same functionality but with better structured data & support for image-based search.'}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': True}, 'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 1000}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 1000}}, 'x-roblox-scopes': [{'name': 'creator-store-product:read'}]}
+{'x-roblox-recommended-alternatives': [{'url': 'https://apis.roblox.com/toolbox/v2/assets:search', 'httpMethod': 'POST', 'description': 'This endpoint is being deprecated in favor of using POST which has the same functionality but with better structured data & support for image-based search.'}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': True}, 'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 1000}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 1000}, 'perIp': {'period': 'MINUTE', 'maxInPeriod': 1000}}, 'x-roblox-scopes': [{'name': 'creator-store-product:read'}]}
 """
 
 import sys

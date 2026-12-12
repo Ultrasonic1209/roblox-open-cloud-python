@@ -46,10 +46,10 @@ class BatchGrantPermissionsRequest:
             * Place - All - Download
               * Universe - CopyFromRcc/UpdateFromRcc
             * Video - Group/User/Universe - Use.
-        requests (list[AssetGrantRequest] | None | Unset): Array of asset grant requests. If populated, 'requests' will
-            override 'assetIds'.
-        asset_ids (list[int] | None | Unset): [Deprecated] The list of asset IDs to grant this permission to. 'requests'
-            will be prioritized over this list.
+        requests (list[AssetGrantRequest] | None | Unset): Array of asset grant requests (up to 50 assets per request).
+            Cannot be provided at the same time as 'assetIds'.
+        asset_ids (list[int] | None | Unset): [Deprecated] Use 'requests' instead. The list of asset IDs to grant this
+            permission to (up to 50 assets per request). Cannot be provided at the same time as 'requests'.
         enable_deep_access_check (bool | Unset): [Do not use] An optional boolean to indicate if a deep access check
             should be done. This is not intended for public use.
     """

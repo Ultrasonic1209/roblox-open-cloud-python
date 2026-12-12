@@ -23,7 +23,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-rate-limits': {'description': 'Messaging Service requests are subject to additional throttling limits described in the [Open Cloud guide for Messaging Service](https://create.roblox.com/docs/cloud/guides/usage-messaging#limits).', 'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 5000}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 5000}}, 'x-roblox-stability': 'STABLE', 'x-roblox-scopes': [{'name': 'universe-messaging-service:publish', 'targetResourceSpecifier': 'universes'}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': True}}
+{'x-roblox-rate-limits': {'description': 'Messaging Service requests are subject to additional throttling limits described in the [Open Cloud guide for Messaging Service](https://create.roblox.com/docs/cloud/guides/usage-messaging#limits).', 'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 5000}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 5000}}, 'x-roblox-stability': 'STABLE', 'x-roblox-scopes': [{'name': 'universe-messaging-service:publish', 'targetResourceSpecifier': 'universes'}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': True}, 'x-roblox-alternative-for': [{'httpMethod': 'POST', 'path': '/messaging-service/v1/universes/{universeId}/topics/{topic}', 'hostname': 'apis.roblox.com'}]}
 """
 
 

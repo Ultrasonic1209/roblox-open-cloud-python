@@ -35,6 +35,8 @@ def _get_kwargs(
     *,
     post_authentication_intent_id: str,
     supports_link_candidate: bool | Unset = False,
+    pioneer_place_id: int | Unset = UNSET,
+    supports_challenge: bool | Unset = False,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -42,6 +44,10 @@ def _get_kwargs(
     params["postAuthenticationIntentId"] = post_authentication_intent_id
 
     params["supportsLinkCandidate"] = supports_link_candidate
+
+    params["pioneerPlaceId"] = pioneer_place_id
+
+    params["supportsChallenge"] = supports_challenge
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -81,17 +87,22 @@ def sync_detailed(
     client: AuthenticatedClient,
     post_authentication_intent_id: str,
     supports_link_candidate: bool | Unset = False,
+    pioneer_place_id: int | Unset = UNSET,
+    supports_challenge: bool | Unset = False,
 ) -> Response[Any]:
     """Signs a user up for Roblox and links the account to the authenticated external provider ID via
     OAuth.
 
-     Stored with the PKCE secrets rather than accepted at the callback, where it would let anyone turn a
-    plain web login into a redirect carrying a live session.
+     The intent and the deep link scheme are stored with the PKCE secrets rather than accepted at the
+    callback,
+    where they would let anyone turn a plain web login into a redirect carrying a live session.
 
     Args:
         identity_provider_id (int):
         post_authentication_intent_id (str):
         supports_link_candidate (bool | Unset):  Default: False.
+        pioneer_place_id (int | Unset):
+        supports_challenge (bool | Unset):  Default: False.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -105,6 +116,8 @@ def sync_detailed(
         identity_provider_id=identity_provider_id,
         post_authentication_intent_id=post_authentication_intent_id,
         supports_link_candidate=supports_link_candidate,
+        pioneer_place_id=pioneer_place_id,
+        supports_challenge=supports_challenge,
     )
 
     response = client.get_httpx_client().request(
@@ -120,17 +133,22 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     post_authentication_intent_id: str,
     supports_link_candidate: bool | Unset = False,
+    pioneer_place_id: int | Unset = UNSET,
+    supports_challenge: bool | Unset = False,
 ) -> Response[Any]:
     """Signs a user up for Roblox and links the account to the authenticated external provider ID via
     OAuth.
 
-     Stored with the PKCE secrets rather than accepted at the callback, where it would let anyone turn a
-    plain web login into a redirect carrying a live session.
+     The intent and the deep link scheme are stored with the PKCE secrets rather than accepted at the
+    callback,
+    where they would let anyone turn a plain web login into a redirect carrying a live session.
 
     Args:
         identity_provider_id (int):
         post_authentication_intent_id (str):
         supports_link_candidate (bool | Unset):  Default: False.
+        pioneer_place_id (int | Unset):
+        supports_challenge (bool | Unset):  Default: False.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -144,6 +162,8 @@ async def asyncio_detailed(
         identity_provider_id=identity_provider_id,
         post_authentication_intent_id=post_authentication_intent_id,
         supports_link_candidate=supports_link_candidate,
+        pioneer_place_id=pioneer_place_id,
+        supports_challenge=supports_challenge,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)

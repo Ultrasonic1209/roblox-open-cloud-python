@@ -22,7 +22,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
+{'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-alternative-for': [{'httpMethod': 'POST', 'path': '/v1/logout', 'hostname': 'auth.roblox.com'}, {'httpMethod': 'POST', 'path': '/v2/logout', 'hostname': 'auth.roblox.com'}]}
 """
 
 

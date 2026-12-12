@@ -111,7 +111,8 @@ def sync_detailed(
     | Unset = UNSET,
 ) -> Response[Any | RobloxWebWebAPIApiEmptyResponseModel]:
     """Finishes account recovery pre-auth passkey registration by validating the recovery session,
-    deactivating the user's password, and completing passkey registration.
+    deactivating the user's password and signing out of all sessions (unless post-recovery),
+    and completing passkey registration.
 
     Args:
         body (RobloxAuthenticationApiModelsRequestFinishARPreAuthPasskeyRegistrationRequest):
@@ -144,7 +145,8 @@ def sync(
     | Unset = UNSET,
 ) -> Any | RobloxWebWebAPIApiEmptyResponseModel | None:
     """Finishes account recovery pre-auth passkey registration by validating the recovery session,
-    deactivating the user's password, and completing passkey registration.
+    deactivating the user's password and signing out of all sessions (unless post-recovery),
+    and completing passkey registration.
 
     Args:
         body (RobloxAuthenticationApiModelsRequestFinishARPreAuthPasskeyRegistrationRequest):
@@ -172,7 +174,8 @@ async def asyncio_detailed(
     | Unset = UNSET,
 ) -> Response[Any | RobloxWebWebAPIApiEmptyResponseModel]:
     """Finishes account recovery pre-auth passkey registration by validating the recovery session,
-    deactivating the user's password, and completing passkey registration.
+    deactivating the user's password and signing out of all sessions (unless post-recovery),
+    and completing passkey registration.
 
     Args:
         body (RobloxAuthenticationApiModelsRequestFinishARPreAuthPasskeyRegistrationRequest):
@@ -203,7 +206,8 @@ async def asyncio(
     | Unset = UNSET,
 ) -> Any | RobloxWebWebAPIApiEmptyResponseModel | None:
     """Finishes account recovery pre-auth passkey registration by validating the recovery session,
-    deactivating the user's password, and completing passkey registration.
+    deactivating the user's password and signing out of all sessions (unless post-recovery),
+    and completing passkey registration.
 
     Args:
         body (RobloxAuthenticationApiModelsRequestFinishARPreAuthPasskeyRegistrationRequest):

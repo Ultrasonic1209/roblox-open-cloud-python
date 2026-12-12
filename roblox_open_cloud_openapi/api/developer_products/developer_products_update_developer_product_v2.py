@@ -23,7 +23,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'SECOND', 'maxInPeriod': 3}, 'perOauth2Authorization': {'period': 'SECOND', 'maxInPeriod': 3}}, 'x-roblox-scopes': [{'name': 'developer-product:write', 'targetResourceSpecifier': 'universes'}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': True}}
+{'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'SECOND', 'maxInPeriod': 3}, 'perOauth2Authorization': {'period': 'SECOND', 'maxInPeriod': 3}, 'perIp': {'period': 'SECOND', 'maxInPeriod': 3}}, 'x-roblox-scopes': [{'name': 'developer-product:write', 'targetResourceSpecifier': 'universes'}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': True}}
 """
 
 

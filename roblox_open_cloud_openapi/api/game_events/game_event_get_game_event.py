@@ -23,7 +23,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 100}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 100}}, 'x-roblox-scopes': [{'name': 'universe.event:read', 'targetResourceSpecifier': ''}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
+{'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 100}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 100}, 'perIp': {'period': 'MINUTE', 'maxInPeriod': 500}}, 'x-roblox-scopes': [{'name': 'universe.event:read'}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
 """
 
 
@@ -70,6 +70,16 @@ def _parse_response(
         response_400 = VirtualEventsApiProblemDetails.from_dict(response.json())
 
         return response_400
+
+    if response.status_code == 401:
+        response_401 = VirtualEventsApiProblemDetails.from_dict(response.json())
+
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = VirtualEventsApiProblemDetails.from_dict(response.json())
+
+        return response_403
 
     if response.status_code == 404:
         response_404 = VirtualEventsApiProblemDetails.from_dict(response.json())

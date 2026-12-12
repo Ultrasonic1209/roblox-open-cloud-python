@@ -29,6 +29,7 @@ class RobloxAuthenticationApiModelsRequestExternalAccessRequest:
             0, 'Xbox' = 1, 'Playstation' = 2, 'Web' = 3, 'Steam' = 4, 'Android' = 5, 'Ios' = 6, 'MacOs' = 7]
         post_authentication_intent_id (str | Unset):
         supports_link_candidate (bool | Unset):
+        supports_challenge (bool | Unset):
         additional_info_payload (RobloxAuthenticationApiModelsRequestExternalAccessRequestAdditionalInfoPayload |
             Unset):
     """
@@ -39,6 +40,7 @@ class RobloxAuthenticationApiModelsRequestExternalAccessRequest:
     ) = UNSET
     post_authentication_intent_id: str | Unset = UNSET
     supports_link_candidate: bool | Unset = UNSET
+    supports_challenge: bool | Unset = UNSET
     additional_info_payload: RobloxAuthenticationApiModelsRequestExternalAccessRequestAdditionalInfoPayload | Unset = (
         UNSET
     )
@@ -53,6 +55,8 @@ class RobloxAuthenticationApiModelsRequestExternalAccessRequest:
         post_authentication_intent_id = self.post_authentication_intent_id
 
         supports_link_candidate = self.supports_link_candidate
+
+        supports_challenge = self.supports_challenge
 
         additional_info_payload: dict[str, Any] | Unset = UNSET
         if not isinstance(self.additional_info_payload, Unset):
@@ -69,6 +73,8 @@ class RobloxAuthenticationApiModelsRequestExternalAccessRequest:
             field_dict["postAuthenticationIntentId"] = post_authentication_intent_id
         if supports_link_candidate is not UNSET:
             field_dict["supportsLinkCandidate"] = supports_link_candidate
+        if supports_challenge is not UNSET:
+            field_dict["supportsChallenge"] = supports_challenge
         if additional_info_payload is not UNSET:
             field_dict["additionalInfoPayload"] = additional_info_payload
 
@@ -100,6 +106,8 @@ class RobloxAuthenticationApiModelsRequestExternalAccessRequest:
 
         supports_link_candidate = d.pop("supportsLinkCandidate", UNSET)
 
+        supports_challenge = d.pop("supportsChallenge", UNSET)
+
         _additional_info_payload = d.pop("additionalInfoPayload", UNSET)
         additional_info_payload: RobloxAuthenticationApiModelsRequestExternalAccessRequestAdditionalInfoPayload | Unset
         if isinstance(_additional_info_payload, Unset):
@@ -116,6 +124,7 @@ class RobloxAuthenticationApiModelsRequestExternalAccessRequest:
             identity_provider_platform_type=identity_provider_platform_type,
             post_authentication_intent_id=post_authentication_intent_id,
             supports_link_candidate=supports_link_candidate,
+            supports_challenge=supports_challenge,
             additional_info_payload=additional_info_payload,
         )
 

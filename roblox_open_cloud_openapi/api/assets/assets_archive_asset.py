@@ -23,7 +23,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response
 
 """
-{'x-roblox-scopes': [{'name': 'asset:write', 'description': "Required for the asset's creator (user or group)."}], 'x-roblox-cloud-api-operation': True, 'x-roblox-cloud-api-operation-name': 'Archive Asset', 'x-roblox-cloud-api-operation-code-samples': [{'language': 'Archive Asset', 'script': "curl --location 'https://apis.roblox.com/assets/v1/assets/{assetid}:archive' \\\n--header 'x-api-key: {apiKey}' \\\n--header 'Content-Type: application/json'"}], 'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 100}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 100}}, 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
+{'x-roblox-scopes': [{'name': 'asset:write', 'description': "Required for the asset's creator (user or group)."}], 'x-roblox-cloud-api-operation': True, 'x-roblox-cloud-api-operation-name': 'Archive Asset', 'x-roblox-cloud-api-operation-code-samples': [{'language': 'Archive Asset', 'script': "curl --location 'https://apis.roblox.com/assets/v1/assets/{assetid}:archive' \\\n--header 'x-api-key: {apiKey}' \\\n--header 'Content-Type: application/json'"}], 'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 100}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 100}, 'perIp': {'period': 'MINUTE', 'maxInPeriod': 100}}, 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
 """
 
 
@@ -97,8 +97,10 @@ def sync_detailed(
 ) -> Response[AssetsUploadApiAsset | AssetsUploadApiStatus]:
     """Archives the asset.
 
-     Archives the asset. Archived assets disappear from the website and are no longer usable or visible
-    in Roblox experiences, but you can [restore](#Assets_RestoreAsset) them.
+     Archives the asset. Only `Audio`, `Decal`, `MeshPart`, and `Video` assets can be archived; other
+    asset types (such as `Image`, `Model`, `Animation`, `Plugin`, and `Place`) cannot be archived and
+    return `400`. Archived assets disappear from the website and are no longer usable or visible in
+    Roblox experiences, but you can [restore](#Assets_RestoreAsset) them.
 
     Args:
         asset_id (int):
@@ -129,8 +131,10 @@ def sync(
 ) -> AssetsUploadApiAsset | AssetsUploadApiStatus | None:
     """Archives the asset.
 
-     Archives the asset. Archived assets disappear from the website and are no longer usable or visible
-    in Roblox experiences, but you can [restore](#Assets_RestoreAsset) them.
+     Archives the asset. Only `Audio`, `Decal`, `MeshPart`, and `Video` assets can be archived; other
+    asset types (such as `Image`, `Model`, `Animation`, `Plugin`, and `Place`) cannot be archived and
+    return `400`. Archived assets disappear from the website and are no longer usable or visible in
+    Roblox experiences, but you can [restore](#Assets_RestoreAsset) them.
 
     Args:
         asset_id (int):
@@ -156,8 +160,10 @@ async def asyncio_detailed(
 ) -> Response[AssetsUploadApiAsset | AssetsUploadApiStatus]:
     """Archives the asset.
 
-     Archives the asset. Archived assets disappear from the website and are no longer usable or visible
-    in Roblox experiences, but you can [restore](#Assets_RestoreAsset) them.
+     Archives the asset. Only `Audio`, `Decal`, `MeshPart`, and `Video` assets can be archived; other
+    asset types (such as `Image`, `Model`, `Animation`, `Plugin`, and `Place`) cannot be archived and
+    return `400`. Archived assets disappear from the website and are no longer usable or visible in
+    Roblox experiences, but you can [restore](#Assets_RestoreAsset) them.
 
     Args:
         asset_id (int):
@@ -186,8 +192,10 @@ async def asyncio(
 ) -> AssetsUploadApiAsset | AssetsUploadApiStatus | None:
     """Archives the asset.
 
-     Archives the asset. Archived assets disappear from the website and are no longer usable or visible
-    in Roblox experiences, but you can [restore](#Assets_RestoreAsset) them.
+     Archives the asset. Only `Audio`, `Decal`, `MeshPart`, and `Video` assets can be archived; other
+    asset types (such as `Image`, `Model`, `Animation`, `Plugin`, and `Place`) cannot be archived and
+    return `400`. Archived assets disappear from the website and are no longer usable or visible in
+    Roblox experiences, but you can [restore](#Assets_RestoreAsset) them.
 
     Args:
         asset_id (int):

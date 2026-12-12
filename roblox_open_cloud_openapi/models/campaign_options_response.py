@@ -52,10 +52,9 @@ class CampaignOptionsResponse:
             objective in Ads Manager. objectiveOptions tells you whether each one is available.
         payment_types (list[CampaignOptionsResponsePaymentTypesItem] | Unset): The payment types a campaign may choose.
             Values can be `CREDIT_CARD`,
-            `ADS_CREDIT`, or `INVOICE`. With universeId, the payment types at least one of
-            billingAccounts can use now; empty when there are none. Without universeId, this
-            is a static menu based on the caller's account type. It does not check card
-            setup, ad credit activation, or balance; supply universeId for that.
+            `ADS_CREDIT`, `INVOICE`, or `FIAT_WALLET`. With universeId, these are the payment types
+            at least one of billingAccounts can use now. Without universeId, the menu reflects
+            account eligibility. Supply universeId to check payment setup and balances.
         targeting_dimensions (TargetingDimensions | Unset):
         video (VideoOptions | Unset):
     """

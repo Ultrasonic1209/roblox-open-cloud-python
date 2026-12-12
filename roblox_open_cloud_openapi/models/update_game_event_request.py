@@ -13,6 +13,7 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.event_media import EventMedia
     from ..models.event_ranked_category import EventRankedCategory
+    from ..models.scheduled_config_entry import ScheduledConfigEntry
 
 
 T = TypeVar("T", bound="UpdateGameEventRequest")
@@ -34,6 +35,7 @@ class UpdateGameEventRequest:
             place_id (int | None | Unset):
             categories (list[EventRankedCategory] | None | Unset):
             thumbnails (list[EventMedia] | None | Unset):
+            scheduled_configs (list[ScheduledConfigEntry] | None | Unset):
             featuring_status (FeaturingStatus | None | Unset):
             tagline (None | str | Unset):
     """
@@ -47,6 +49,7 @@ class UpdateGameEventRequest:
     place_id: int | None | Unset = UNSET
     categories: list[EventRankedCategory] | None | Unset = UNSET
     thumbnails: list[EventMedia] | None | Unset = UNSET
+    scheduled_configs: list[ScheduledConfigEntry] | None | Unset = UNSET
     featuring_status: FeaturingStatus | None | Unset = UNSET
     tagline: None | str | Unset = UNSET
 
@@ -123,6 +126,18 @@ class UpdateGameEventRequest:
         else:
             thumbnails = self.thumbnails
 
+        scheduled_configs: list[dict[str, Any]] | None | Unset
+        if isinstance(self.scheduled_configs, Unset):
+            scheduled_configs = UNSET
+        elif isinstance(self.scheduled_configs, list):
+            scheduled_configs = []
+            for scheduled_configs_type_0_item_data in self.scheduled_configs:
+                scheduled_configs_type_0_item = scheduled_configs_type_0_item_data.to_dict()
+                scheduled_configs.append(scheduled_configs_type_0_item)
+
+        else:
+            scheduled_configs = self.scheduled_configs
+
         featuring_status: None | str | Unset
         if isinstance(self.featuring_status, Unset):
             featuring_status = UNSET
@@ -158,6 +173,8 @@ class UpdateGameEventRequest:
             field_dict["categories"] = categories
         if thumbnails is not UNSET:
             field_dict["thumbnails"] = thumbnails
+        if scheduled_configs is not UNSET:
+            field_dict["scheduledConfigs"] = scheduled_configs
         if featuring_status is not UNSET:
             field_dict["featuringStatus"] = featuring_status
         if tagline is not UNSET:
@@ -169,6 +186,7 @@ class UpdateGameEventRequest:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.event_media import EventMedia  # noqa: PLC0415
         from ..models.event_ranked_category import EventRankedCategory  # noqa: PLC0415
+        from ..models.scheduled_config_entry import ScheduledConfigEntry  # noqa: PLC0415
 
         d = dict(src_dict)
 
@@ -303,6 +321,28 @@ class UpdateGameEventRequest:
 
         thumbnails = _parse_thumbnails(d.pop("thumbnails", UNSET))
 
+        def _parse_scheduled_configs(data: object) -> list[ScheduledConfigEntry] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                scheduled_configs_type_0 = []
+                _scheduled_configs_type_0 = data
+                for scheduled_configs_type_0_item_data in _scheduled_configs_type_0:
+                    scheduled_configs_type_0_item = ScheduledConfigEntry.from_dict(scheduled_configs_type_0_item_data)
+
+                    scheduled_configs_type_0.append(scheduled_configs_type_0_item)
+
+                return scheduled_configs_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[ScheduledConfigEntry] | None | Unset, data)
+
+        scheduled_configs = _parse_scheduled_configs(d.pop("scheduledConfigs", UNSET))
+
         def _parse_featuring_status(data: object) -> FeaturingStatus | None | Unset:
             if data is None:
                 return data
@@ -339,6 +379,7 @@ class UpdateGameEventRequest:
             place_id=place_id,
             categories=categories,
             thumbnails=thumbnails,
+            scheduled_configs=scheduled_configs,
             featuring_status=featuring_status,
             tagline=tagline,
         )

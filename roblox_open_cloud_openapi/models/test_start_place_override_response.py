@@ -16,10 +16,12 @@ class TestStartPlaceOverrideResponse:
     """Response for testing a user's saved start place in a universe.
 
     Attributes:
-        result (StartPlaceOverrideTestResult | Unset): Whether a user's saved start place passed every check, and if
-            not, why.
-        place_id (int | None | Unset): The place id read from the user's data store entry.
-            Null when no place id could be read.
+        result (StartPlaceOverrideTestResult | Unset): Whether the place a user would start in, their saved place or the
+            place for new players, passed every check,
+            and if not, why.
+        place_id (int | None | Unset): The place id read from the user's data store entry, or the place for new players
+            when they have no entry.
+            Null when there is neither.
         saved_value (None | str | Unset): The value read at the configured value path of the user's data store entry, as
             JSON text,
             so a place id saved as text keeps its quotes. Cut to at most 100 characters.

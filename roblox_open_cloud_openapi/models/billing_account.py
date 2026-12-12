@@ -37,8 +37,7 @@ class BillingAccount:
         limits (BillingAccountLimits | Unset):
         organization_id (str | Unset): The identifier of the organization that owns the account.
         outstanding_balance_micros (str | Unset): Unbilled credit card spend in micro-USD, as a decimal string.
-        payment_methods (list[PaymentMethod] | Unset): Masked payment methods on file. Read-only; cards are added and
-            updated in Ads Manager.
+        payment_methods (list[PaymentMethod] | Unset): Masked cards on file. Add or update cards in Ads Manager.
         payment_setup_url (str | Unset): Ads Manager page to add a payment method, buy ad credit, or resolve a failed
             payment. On a READY account
             it is informational: offer it, but do not stop for it. When paymentStatus is ACTION_REQUIRED or PAST_DUE,
@@ -47,12 +46,12 @@ class BillingAccount:
         payment_status (BillingAccountPaymentStatus | Unset): Whether the account can fund a new campaign. Can be
             `READY`, `ACTION_REQUIRED`, `PAST_DUE`, or `DISABLED`.
             READY means at least one payment type in supportedPaymentTypes can fund a campaign. ACTION_REQUIRED
-            means no payment type can. PAST_DUE means a card payment failed or a failed charge is unpaid; create
+            means no payment type can. PAST_DUE means a card payment failed or a failed card charge is unpaid. Create
             succeeds only with a payment type listed in supportedPaymentTypes, which can be empty. DISABLED accounts
             list no payment types.
         payment_status_reason (BillingAccountPaymentStatusReason | Unset): Machine-readable reason for a paymentStatus
             other than READY. NO_PAYMENT_METHOD means that no payment type
-            can fund a campaign: no usable card and no usable ad credit. A group's account can pay only with ad credit,
+            can fund a campaign. A group's account can pay only with ad credit,
             so for a group it means the ad credit balance is below the minimum daily budget; buy ad credit with
             paymentSetupUrl. PROFILE_NOT_VERIFIED means the same, but a card exists and needs verification.
         status (BillingAccountStatus | Unset): The current state of the account. Can be `ACTIVE`, `DISABLED`, or
@@ -61,7 +60,9 @@ class BillingAccount:
             fund a new campaign now. CREDIT_CARD needs a verified card and a daily
             spend limit (limits.maximumDailyBudgetMicros) of at least the minimum daily budget. ADS_CREDIT
             needs activated ad credit with a balance of at least the minimum daily budget. Create also checks that
-            the ad credit balance covers the campaign's daily budget. Group accounts can use only ADS_CREDIT.
+            the ad credit balance covers the campaign's daily budget. FIAT_WALLET needs a personal self-service
+            account with a verified Roblox Wallet ready for payments and the same daily spend limit requirement.
+            Group accounts can use only ADS_CREDIT.
         time_zone (str | Unset): The IANA time zone the account's reporting dates and budget schedules are
             interpreted in. Example: `America/Los_Angeles`.
         type_ (BillingAccountType | Unset): The account category. External advertisers are always SELF_SERVICE; MANAGED

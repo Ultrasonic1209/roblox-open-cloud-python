@@ -8,9 +8,13 @@ class StartPlaceOverrideTestResult(StrEnum):
     FIELDMISSING = "FieldMissing"
     FOUND = "Found"
     INVALID = "Invalid"
+    NEWPLAYERPLACE = "NewPlayerPlace"
+    NEWPLAYERPLACENOTINEXPERIENCE = "NewPlayerPlaceNotInExperience"
+    NEWPLAYERPLACENOTPUBLISHED = "NewPlayerPlaceNotPublished"
     NOOVERRIDECONFIGURED = "NoOverrideConfigured"
     PLACENOTINEXPERIENCE = "PlaceNotInExperience"
     PLACENOTPUBLISHED = "PlaceNotPublished"
+    RETURNINGPLAYERNOSAVEDPLACE = "ReturningPlayerNoSavedPlace"
     USERNOTFOUND = "UserNotFound"
     VALUEPARSEFAILURE = "ValueParseFailure"
 

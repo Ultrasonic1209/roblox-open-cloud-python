@@ -34,10 +34,10 @@ class CreateCampaignRequest:
             `ROBUX_SPEND`. `ENGAGEMENT` is the API value for the Qualify for Kids and Select
             objective in Ads Manager. `ENGAGEMENT` does not support targeting; `ENGAGEMENT` and
             `ROBUX_SPEND` are not available for every experience.
-        payment_type (CreateCampaignRequestPaymentType): How the campaign is paid for. Required. Can be `CREDIT_CARD`,
-            `ADS_CREDIT`, or
-            `INVOICE`, subject to what the billing account supports. A group's billing
-            account accepts only `ADS_CREDIT`.
+        payment_type (CreateCampaignRequestPaymentType): How the campaign is paid for. Required. Choose a value that the
+            billing account
+            supports: `CREDIT_CARD`, `ADS_CREDIT`, `INVOICE`, or `FIAT_WALLET`.
+            Only personal self-service accounts support `FIAT_WALLET`. Group accounts accept only `ADS_CREDIT`.
         schedule (Schedule):
         target_universe_id (str): The identifier of the experience to advertise. Required.
         auto_reload_ad_credit_enabled (bool | Unset): Whether ad credit is reloaded automatically when it runs low.

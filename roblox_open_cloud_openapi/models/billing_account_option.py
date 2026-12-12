@@ -32,16 +32,18 @@ class BillingAccountOption:
             matches supportedPaymentTypes on GET /billing-accounts/{id}: CREDIT_CARD needs a
             verified card and a daily spend limit of at least the minimum daily budget, ADS_CREDIT needs activated ad credit
             with at least the minimum daily
-            budget, and a group's account can use only ADS_CREDIT. `INVOICE` is for a managed account.
+            budget, and FIAT_WALLET needs a personal self-service account with a verified Roblox Wallet
+            ready for payments and the same daily spend limit requirement. Group accounts can use only ADS_CREDIT.
+            INVOICE is for managed accounts.
         status (BillingAccountOptionStatus): The current state of the account. Can be `ACTIVE`, `DISABLED`, or
             `ARCHIVED`.
         type_ (BillingAccountOptionType): The account category. Can be `SELF_SERVICE`, `MANAGED`, or `INTERNAL`.
-        maximum_daily_budget_micros (str | Unset): The maximum daily budget for CREDIT_CARD campaigns in this account,
-            in micro-USD.
-            A non-positive value means no positive CREDIT_CARD budget is allowed.
+        maximum_daily_budget_micros (str | Unset): The maximum daily budget for CREDIT_CARD and FIAT_WALLET campaigns in
+            this account, in micro-USD.
+            A non-positive value means no positive budget is allowed for these payment types.
             For LIFETIME, multiply by the schedule's number of days.
-            Omitted when no verified card bills the account. Returned even when it is too low
-            for CREDIT_CARD to be usable. Does not limit ADS_CREDIT or INVOICE campaigns.
+            Returned when a verified card bills the account or a verified wallet is ready for payments.
+            The cap can be below the minimum daily budget. ADS_CREDIT and INVOICE have separate budget rules.
         payment_setup_url (str | Unset): Ads Manager page to add a payment method, buy ad credit, or resolve a failed
             payment. Informational on a READY account.
             Same as on GET /billing-accounts/{id}. Never collect payment details in chat.

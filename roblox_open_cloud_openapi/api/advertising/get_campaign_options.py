@@ -22,7 +22,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 120}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 120}}, 'x-roblox-scopes': [{'name': 'ad.campaign:read'}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
+{'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 120}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 120}, 'perIp': {'period': 'MINUTE', 'maxInPeriod': 1000}}, 'x-roblox-scopes': [{'name': 'ad.campaign:read'}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
 """
 
 
@@ -120,14 +120,16 @@ def sync_detailed(
     menu that does not check payment setup. A caller without permission to advertise the supplied
     experience gets 403 with reason UNIVERSE_NOT_ADVERTISABLE. It works without a billing account and
     lists in billingAccounts the accounts you can create a campaign for the experience in, each with the
-    payment types it can use now: CREDIT_CARD only for your own account with a verified card, ADS_CREDIT
-    only with activated ad credit of at least the minimum daily budget, and only ADS_CREDIT for a
-    group's account. paymentTypes is then the payment types at least one of those accounts can use, and
-    is empty when there are none. Each account also has paymentStatus, paymentStatusReason, and
-    paymentSetupUrl. Create also checks that the ad credit balance covers the daily budget. Sponsored
-    video tiles follow the billing account's owner: video is present when the request's account or at
-    least one listed billing account allows video, and mutableFields lists video only when a campaign's
-    video can be changed.
+    payment types it can use now: CREDIT_CARD requires your own account with a verified card.
+    FIAT_WALLET requires a personal self-service account with a verified Roblox Wallet ready for
+    payments. Both require a daily spend limit of at least the minimum daily budget. ADS_CREDIT requires
+    activated ad credit of at least the minimum daily budget and is the only payment type for a group's
+    account. paymentTypes is then the payment types at least one of those accounts can use, and is empty
+    when there are none. Each account also has paymentStatus, paymentStatusReason, and paymentSetupUrl.
+    Create also checks that the ad credit balance covers the daily budget. Sponsored video tiles follow
+    the billing account's owner: video is present when the request's account or at least one listed
+    billing account allows video, and mutableFields lists video only when a campaign's video can be
+    changed.
 
     Args:
         universe_id (str | Unset):
@@ -169,14 +171,16 @@ def sync(
     menu that does not check payment setup. A caller without permission to advertise the supplied
     experience gets 403 with reason UNIVERSE_NOT_ADVERTISABLE. It works without a billing account and
     lists in billingAccounts the accounts you can create a campaign for the experience in, each with the
-    payment types it can use now: CREDIT_CARD only for your own account with a verified card, ADS_CREDIT
-    only with activated ad credit of at least the minimum daily budget, and only ADS_CREDIT for a
-    group's account. paymentTypes is then the payment types at least one of those accounts can use, and
-    is empty when there are none. Each account also has paymentStatus, paymentStatusReason, and
-    paymentSetupUrl. Create also checks that the ad credit balance covers the daily budget. Sponsored
-    video tiles follow the billing account's owner: video is present when the request's account or at
-    least one listed billing account allows video, and mutableFields lists video only when a campaign's
-    video can be changed.
+    payment types it can use now: CREDIT_CARD requires your own account with a verified card.
+    FIAT_WALLET requires a personal self-service account with a verified Roblox Wallet ready for
+    payments. Both require a daily spend limit of at least the minimum daily budget. ADS_CREDIT requires
+    activated ad credit of at least the minimum daily budget and is the only payment type for a group's
+    account. paymentTypes is then the payment types at least one of those accounts can use, and is empty
+    when there are none. Each account also has paymentStatus, paymentStatusReason, and paymentSetupUrl.
+    Create also checks that the ad credit balance covers the daily budget. Sponsored video tiles follow
+    the billing account's owner: video is present when the request's account or at least one listed
+    billing account allows video, and mutableFields lists video only when a campaign's video can be
+    changed.
 
     Args:
         universe_id (str | Unset):
@@ -213,14 +217,16 @@ async def asyncio_detailed(
     menu that does not check payment setup. A caller without permission to advertise the supplied
     experience gets 403 with reason UNIVERSE_NOT_ADVERTISABLE. It works without a billing account and
     lists in billingAccounts the accounts you can create a campaign for the experience in, each with the
-    payment types it can use now: CREDIT_CARD only for your own account with a verified card, ADS_CREDIT
-    only with activated ad credit of at least the minimum daily budget, and only ADS_CREDIT for a
-    group's account. paymentTypes is then the payment types at least one of those accounts can use, and
-    is empty when there are none. Each account also has paymentStatus, paymentStatusReason, and
-    paymentSetupUrl. Create also checks that the ad credit balance covers the daily budget. Sponsored
-    video tiles follow the billing account's owner: video is present when the request's account or at
-    least one listed billing account allows video, and mutableFields lists video only when a campaign's
-    video can be changed.
+    payment types it can use now: CREDIT_CARD requires your own account with a verified card.
+    FIAT_WALLET requires a personal self-service account with a verified Roblox Wallet ready for
+    payments. Both require a daily spend limit of at least the minimum daily budget. ADS_CREDIT requires
+    activated ad credit of at least the minimum daily budget and is the only payment type for a group's
+    account. paymentTypes is then the payment types at least one of those accounts can use, and is empty
+    when there are none. Each account also has paymentStatus, paymentStatusReason, and paymentSetupUrl.
+    Create also checks that the ad credit balance covers the daily budget. Sponsored video tiles follow
+    the billing account's owner: video is present when the request's account or at least one listed
+    billing account allows video, and mutableFields lists video only when a campaign's video can be
+    changed.
 
     Args:
         universe_id (str | Unset):
@@ -260,14 +266,16 @@ async def asyncio(
     menu that does not check payment setup. A caller without permission to advertise the supplied
     experience gets 403 with reason UNIVERSE_NOT_ADVERTISABLE. It works without a billing account and
     lists in billingAccounts the accounts you can create a campaign for the experience in, each with the
-    payment types it can use now: CREDIT_CARD only for your own account with a verified card, ADS_CREDIT
-    only with activated ad credit of at least the minimum daily budget, and only ADS_CREDIT for a
-    group's account. paymentTypes is then the payment types at least one of those accounts can use, and
-    is empty when there are none. Each account also has paymentStatus, paymentStatusReason, and
-    paymentSetupUrl. Create also checks that the ad credit balance covers the daily budget. Sponsored
-    video tiles follow the billing account's owner: video is present when the request's account or at
-    least one listed billing account allows video, and mutableFields lists video only when a campaign's
-    video can be changed.
+    payment types it can use now: CREDIT_CARD requires your own account with a verified card.
+    FIAT_WALLET requires a personal self-service account with a verified Roblox Wallet ready for
+    payments. Both require a daily spend limit of at least the minimum daily budget. ADS_CREDIT requires
+    activated ad credit of at least the minimum daily budget and is the only payment type for a group's
+    account. paymentTypes is then the payment types at least one of those accounts can use, and is empty
+    when there are none. Each account also has paymentStatus, paymentStatusReason, and paymentSetupUrl.
+    Create also checks that the ad credit balance covers the daily budget. Sponsored video tiles follow
+    the billing account's owner: video is present when the request's account or at least one listed
+    billing account allows video, and mutableFields lists video only when a campaign's video can be
+    changed.
 
     Args:
         universe_id (str | Unset):

@@ -23,15 +23,9 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-recommended-alternatives': [{'url': 'https://apis.roblox.com/legacy-groups/v1/groups/{groupId}/settings', 'httpMethod': 'PATCH', 'documentationUrl': 'https://create.roblox.com/docs/cloud/reference/features/groups#patch_legacy_groups_v1_groups__groupId__settings'}], 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 100}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 100}}, 'x-roblox-scopes': [{'name': 'legacy-group:manage', 'targetResourceSpecifier': ''}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
+{'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 100}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 100}, 'perIp': {'period': 'MINUTE', 'maxInPeriod': 500}}, 'x-roblox-scopes': [{'name': 'legacy-group:manage', 'targetResourceSpecifier': ''}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-alternative-for': [{'httpMethod': 'PATCH', 'path': '/v1/groups/{groupId}/settings', 'hostname': 'groups.roblox.com'}]}
 """
 
-import sys
-
-if sys.version_info >= (3, 13):
-    from warnings import deprecated
-else:
-    from typing_extensions import deprecated
 
 from ...models.roblox_groups_api_update_group_settings_request import RobloxGroupsApiUpdateGroupSettingsRequest
 from ...models.roblox_web_web_api_api_empty_response_model import RobloxWebWebAPIApiEmptyResponseModel
@@ -105,9 +99,6 @@ def _build_response(
     )
 
 
-@deprecated(
-    "Roblox has deprecated this endpoint. See documentation: https://create.roblox.com/docs/cloud/reference/features/groups#patch_legacy_groups_v1_groups__groupId__settings"
-)
 def sync_detailed(
     group_id: int,
     *,
@@ -143,9 +134,6 @@ def sync_detailed(
     return _build_response(client=client, response=response)
 
 
-@deprecated(
-    "Roblox has deprecated this endpoint. See documentation: https://create.roblox.com/docs/cloud/reference/features/groups#patch_legacy_groups_v1_groups__groupId__settings"
-)
 def sync(
     group_id: int,
     *,
@@ -176,9 +164,6 @@ def sync(
     ).parsed
 
 
-@deprecated(
-    "Roblox has deprecated this endpoint. See documentation: https://create.roblox.com/docs/cloud/reference/features/groups#patch_legacy_groups_v1_groups__groupId__settings"
-)
 async def asyncio_detailed(
     group_id: int,
     *,
@@ -212,9 +197,6 @@ async def asyncio_detailed(
     return _build_response(client=client, response=response)
 
 
-@deprecated(
-    "Roblox has deprecated this endpoint. See documentation: https://create.roblox.com/docs/cloud/reference/features/groups#patch_legacy_groups_v1_groups__groupId__settings"
-)
 async def asyncio(
     group_id: int,
     *,

@@ -23,7 +23,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response
 
 """
-{'x-roblox-scopes': [{'name': 'user.advanced:read', 'description': 'Optionally included to receive identity verification information about the user in the response.'}, {'name': 'user.social:read', 'description': 'Optionally included to receive social network profile information about the user in the response.'}], 'x-roblox-stability': 'STABLE', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 1000}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 10}}, 'x-roblox-engine-usability': {'apiKeyWithHttpService': True}}
+{'x-roblox-scopes': [{'name': 'user.advanced:read', 'description': 'Optionally included to receive identity verification information about the user in the response.'}, {'name': 'user.social:read', 'description': 'Optionally included to receive social network profile information about the user in the response.'}], 'x-roblox-stability': 'STABLE', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 1000}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 10}, 'perIp': {'period': 'MINUTE', 'maxInPeriod': 1000}}, 'x-roblox-engine-usability': {'apiKeyWithHttpService': True}, 'x-roblox-alternative-for': [{'httpMethod': 'GET', 'path': '/v1/users/{userId}', 'hostname': 'users.roblox.com'}]}
 """
 
 

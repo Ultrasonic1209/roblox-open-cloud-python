@@ -23,9 +23,15 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
+{'x-roblox-deprecated': {'deprecatedDate': '2026-11-18T00:00:00.0000000+00:00', 'description': 'Please use GET v4/avatar/users/{userId}'}, 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
 """
 
+import sys
+
+if sys.version_info >= (3, 13):
+    from warnings import deprecated
+else:
+    from typing_extensions import deprecated
 
 from ...models.roblox_api_avatar_models_asset_id_list_model import RobloxApiAvatarModelsAssetIdListModel
 from ...types import Unset
@@ -80,6 +86,9 @@ def _build_response(
     )
 
 
+@deprecated(
+    "Roblox has deprecated this endpoint. See documentation: https://create.roblox.com/docs/cloud/reference/features/assets#avatar_get_v1_users__userId__currently_wearing"
+)
 def sync_detailed(
     user_id: int,
     *,
@@ -87,6 +96,8 @@ def sync_detailed(
     roblox_place_id: int | Unset = UNSET,
 ) -> Response[Any | RobloxApiAvatarModelsAssetIdListModel]:
     """Gets a list of asset ids that the user is currently wearing.
+
+     Please use GET v4/avatar/users/{userId}
 
     Args:
         user_id (int):
@@ -112,6 +123,9 @@ def sync_detailed(
     return _build_response(client=client, response=response)
 
 
+@deprecated(
+    "Roblox has deprecated this endpoint. See documentation: https://create.roblox.com/docs/cloud/reference/features/assets#avatar_get_v1_users__userId__currently_wearing"
+)
 def sync(
     user_id: int,
     *,
@@ -119,6 +133,8 @@ def sync(
     roblox_place_id: int | Unset = UNSET,
 ) -> Any | RobloxApiAvatarModelsAssetIdListModel | None:
     """Gets a list of asset ids that the user is currently wearing.
+
+     Please use GET v4/avatar/users/{userId}
 
     Args:
         user_id (int):
@@ -139,6 +155,9 @@ def sync(
     ).parsed
 
 
+@deprecated(
+    "Roblox has deprecated this endpoint. See documentation: https://create.roblox.com/docs/cloud/reference/features/assets#avatar_get_v1_users__userId__currently_wearing"
+)
 async def asyncio_detailed(
     user_id: int,
     *,
@@ -146,6 +165,8 @@ async def asyncio_detailed(
     roblox_place_id: int | Unset = UNSET,
 ) -> Response[Any | RobloxApiAvatarModelsAssetIdListModel]:
     """Gets a list of asset ids that the user is currently wearing.
+
+     Please use GET v4/avatar/users/{userId}
 
     Args:
         user_id (int):
@@ -169,6 +190,9 @@ async def asyncio_detailed(
     return _build_response(client=client, response=response)
 
 
+@deprecated(
+    "Roblox has deprecated this endpoint. See documentation: https://create.roblox.com/docs/cloud/reference/features/assets#avatar_get_v1_users__userId__currently_wearing"
+)
 async def asyncio(
     user_id: int,
     *,
@@ -176,6 +200,8 @@ async def asyncio(
     roblox_place_id: int | Unset = UNSET,
 ) -> Any | RobloxApiAvatarModelsAssetIdListModel | None:
     """Gets a list of asset ids that the user is currently wearing.
+
+     Please use GET v4/avatar/users/{userId}
 
     Args:
         user_id (int):

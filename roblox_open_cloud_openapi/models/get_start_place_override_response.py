@@ -22,10 +22,13 @@ class GetStartPlaceOverrideResponse:
         data_store_location (DataStoreLocation | Unset): Describes where an attribute value exists in DataStore.
         enabled (bool | None | Unset): Whether game join routes players with the universe's start place override.
             Null when no start place override is configured for the universe.
+        new_player_place_id (int | None | Unset): The place players with no entry under the key start in.
+            Null when none is set or no start place override is configured for the universe.
     """
 
     data_store_location: DataStoreLocation | Unset = UNSET
     enabled: bool | None | Unset = UNSET
+    new_player_place_id: int | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         data_store_location: dict[str, Any] | Unset = UNSET
@@ -38,6 +41,12 @@ class GetStartPlaceOverrideResponse:
         else:
             enabled = self.enabled
 
+        new_player_place_id: int | None | Unset
+        if isinstance(self.new_player_place_id, Unset):
+            new_player_place_id = UNSET
+        else:
+            new_player_place_id = self.new_player_place_id
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update({})
@@ -45,6 +54,8 @@ class GetStartPlaceOverrideResponse:
             field_dict["dataStoreLocation"] = data_store_location
         if enabled is not UNSET:
             field_dict["enabled"] = enabled
+        if new_player_place_id is not UNSET:
+            field_dict["newPlayerPlaceId"] = new_player_place_id
 
         return field_dict
 
@@ -69,9 +80,19 @@ class GetStartPlaceOverrideResponse:
 
         enabled = _parse_enabled(d.pop("enabled", UNSET))
 
+        def _parse_new_player_place_id(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        new_player_place_id = _parse_new_player_place_id(d.pop("newPlayerPlaceId", UNSET))
+
         get_start_place_override_response = cls(
             data_store_location=data_store_location,
             enabled=enabled,
+            new_player_place_id=new_player_place_id,
         )
 
         return get_start_place_override_response

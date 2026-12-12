@@ -23,7 +23,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response
 
 """
-{'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 20}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 20}}, 'x-roblox-scopes': [{'name': 'universe.event:write', 'targetResourceSpecifier': ''}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
+{'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 20}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 20}, 'perIp': {'period': 'MINUTE', 'maxInPeriod': 100}}, 'x-roblox-scopes': [{'name': 'universe.event:write'}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
 """
 
 

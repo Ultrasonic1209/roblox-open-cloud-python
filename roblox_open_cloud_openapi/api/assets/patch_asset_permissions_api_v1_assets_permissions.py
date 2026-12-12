@@ -22,7 +22,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 100}}, 'x-roblox-scopes': [{'name': 'asset-permissions:write', 'targetResourceSpecifier': '', 'firstPartyOAuthOnly': True}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
+{'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 100}, 'perIp': {'period': 'MINUTE', 'maxInPeriod': 500}}, 'x-roblox-scopes': [{'name': 'asset-permissions:write', 'targetResourceSpecifier': '', 'firstPartyOAuthOnly': True}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
 """
 
 
@@ -121,8 +121,9 @@ def sync_detailed(
     | BatchGrantPermissionsRequest
     | Unset = UNSET,
 ) -> Response[AssetPermissionsErrorResponse | BatchGrantPermissionsResponse]:
-    """Grant a subject permission to multiple assets.
+    """Grant a subject permission to multiple assets (up to 50 assets per request).
 
+    Provide either `requests` (recommended) or the deprecated `assetIds`, but not both.
     Authorization is required to grant permissions to the subject and asset IDs in the request.
 
     Args:
@@ -163,8 +164,9 @@ def sync(
     | BatchGrantPermissionsRequest
     | Unset = UNSET,
 ) -> AssetPermissionsErrorResponse | BatchGrantPermissionsResponse | None:
-    """Grant a subject permission to multiple assets.
+    """Grant a subject permission to multiple assets (up to 50 assets per request).
 
+    Provide either `requests` (recommended) or the deprecated `assetIds`, but not both.
     Authorization is required to grant permissions to the subject and asset IDs in the request.
 
     Args:
@@ -200,8 +202,9 @@ async def asyncio_detailed(
     | BatchGrantPermissionsRequest
     | Unset = UNSET,
 ) -> Response[AssetPermissionsErrorResponse | BatchGrantPermissionsResponse]:
-    """Grant a subject permission to multiple assets.
+    """Grant a subject permission to multiple assets (up to 50 assets per request).
 
+    Provide either `requests` (recommended) or the deprecated `assetIds`, but not both.
     Authorization is required to grant permissions to the subject and asset IDs in the request.
 
     Args:
@@ -240,8 +243,9 @@ async def asyncio(
     | BatchGrantPermissionsRequest
     | Unset = UNSET,
 ) -> AssetPermissionsErrorResponse | BatchGrantPermissionsResponse | None:
-    """Grant a subject permission to multiple assets.
+    """Grant a subject permission to multiple assets (up to 50 assets per request).
 
+    Provide either `requests` (recommended) or the deprecated `assetIds`, but not both.
     Authorization is required to grant permissions to the subject and asset IDs in the request.
 
     Args:

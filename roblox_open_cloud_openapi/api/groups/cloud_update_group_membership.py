@@ -23,7 +23,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response
 
 """
-{'x-roblox-engine-usability': {'apiKeyWithHttpService': True}, 'x-roblox-scopes': [{'name': 'group:write', 'targetResourceSpecifier': ''}, {'name': 'group:write'}], 'x-roblox-docs': {'category': 'Users and groups', 'methodProperties': {'scopes': ['group:write']}, 'resource': {'$ref': '#/components/schemas/GroupMembership', 'name': 'GroupMembership'}}, 'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 300}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 90}}}
+{'x-roblox-engine-usability': {'apiKeyWithHttpService': True}, 'x-roblox-scopes': [{'name': 'group:write', 'targetResourceSpecifier': ''}, {'name': 'group:write'}], 'x-roblox-docs': {'category': 'Users and groups', 'methodProperties': {'scopes': ['group:write']}, 'resource': {'$ref': '#/components/schemas/GroupMembership', 'name': 'GroupMembership'}}, 'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 300}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 90}}, 'x-roblox-alternative-for': [{'httpMethod': 'PATCH', 'path': '/v1/groups/{groupId}/users/{userId}', 'hostname': 'groups.roblox.com'}]}
 """
 
 

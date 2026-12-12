@@ -84,6 +84,10 @@ def _parse_response(
         response_409 = cast(Any, None)
         return response_409
 
+    if response.status_code == 429:
+        response_429 = cast(Any, None)
+        return response_429
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -112,7 +116,17 @@ def sync_detailed(
     instead creates a new account, as sign-up does, and signs them in to that. The session comes back
     the
     way the sign-in's intent asks: a cookie for the web redirect, `RBX-Authentication-Ticket` for the
-    app intents.
+    app intents. When the step-up policy asks for a full sign-in to the picked account, a refused or
+    missing
+    step does not use up the token. An account with 2-step verification completes the challenge, after
+    the
+    sign-in or on its own when the policy asks for none. `createNew` has no existing account, so it runs
+    no step-up. Linking from a Roblox Player client in China is refused before anything is written, as
+    login
+    is. `createNew` has no such check, the same as sign-up through `/access`, so where minting the
+    session refuses that client (the intents that return a ticket), it does so after the account is
+    created
+    and linked.
 
     Args:
         body (RobloxAuthenticationApiModelsRequestConfirmLinkCandidateRequest):
@@ -148,7 +162,17 @@ def sync(
     instead creates a new account, as sign-up does, and signs them in to that. The session comes back
     the
     way the sign-in's intent asks: a cookie for the web redirect, `RBX-Authentication-Ticket` for the
-    app intents.
+    app intents. When the step-up policy asks for a full sign-in to the picked account, a refused or
+    missing
+    step does not use up the token. An account with 2-step verification completes the challenge, after
+    the
+    sign-in or on its own when the policy asks for none. `createNew` has no existing account, so it runs
+    no step-up. Linking from a Roblox Player client in China is refused before anything is written, as
+    login
+    is. `createNew` has no such check, the same as sign-up through `/access`, so where minting the
+    session refuses that client (the intents that return a ticket), it does so after the account is
+    created
+    and linked.
 
     Args:
         body (RobloxAuthenticationApiModelsRequestConfirmLinkCandidateRequest):
@@ -179,7 +203,17 @@ async def asyncio_detailed(
     instead creates a new account, as sign-up does, and signs them in to that. The session comes back
     the
     way the sign-in's intent asks: a cookie for the web redirect, `RBX-Authentication-Ticket` for the
-    app intents.
+    app intents. When the step-up policy asks for a full sign-in to the picked account, a refused or
+    missing
+    step does not use up the token. An account with 2-step verification completes the challenge, after
+    the
+    sign-in or on its own when the policy asks for none. `createNew` has no existing account, so it runs
+    no step-up. Linking from a Roblox Player client in China is refused before anything is written, as
+    login
+    is. `createNew` has no such check, the same as sign-up through `/access`, so where minting the
+    session refuses that client (the intents that return a ticket), it does so after the account is
+    created
+    and linked.
 
     Args:
         body (RobloxAuthenticationApiModelsRequestConfirmLinkCandidateRequest):
@@ -213,7 +247,17 @@ async def asyncio(
     instead creates a new account, as sign-up does, and signs them in to that. The session comes back
     the
     way the sign-in's intent asks: a cookie for the web redirect, `RBX-Authentication-Ticket` for the
-    app intents.
+    app intents. When the step-up policy asks for a full sign-in to the picked account, a refused or
+    missing
+    step does not use up the token. An account with 2-step verification completes the challenge, after
+    the
+    sign-in or on its own when the policy asks for none. `createNew` has no existing account, so it runs
+    no step-up. Linking from a Roblox Player client in China is refused before anything is written, as
+    login
+    is. `createNew` has no such check, the same as sign-up through `/access`, so where minting the
+    session refuses that client (the intents that return a ticket), it does so after the account is
+    created
+    and linked.
 
     Args:
         body (RobloxAuthenticationApiModelsRequestConfirmLinkCandidateRequest):

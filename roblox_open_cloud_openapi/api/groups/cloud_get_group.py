@@ -23,7 +23,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response
 
 """
-{'x-roblox-engine-usability': {'apiKeyWithHttpService': True}, 'x-roblox-docs': {'category': 'Users and groups', 'methodProperties': {'scopes': []}, 'resource': {'$ref': '#/components/schemas/Group', 'name': 'Group'}}, 'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 150}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 30}}}
+{'x-roblox-engine-usability': {'apiKeyWithHttpService': True}, 'x-roblox-docs': {'category': 'Users and groups', 'methodProperties': {'scopes': []}, 'resource': {'$ref': '#/components/schemas/Group', 'name': 'Group'}}, 'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 150}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 30}}, 'x-roblox-alternative-for': [{'httpMethod': 'GET', 'path': '/v1/groups/{groupId}', 'hostname': 'groups.roblox.com'}, {'httpMethod': 'GET', 'path': '/v1/groups/{groupId}/social-links', 'hostname': 'groups.roblox.com'}]}
 """
 
 

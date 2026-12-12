@@ -14,6 +14,7 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.category_response import CategoryResponse
     from ..models.host_response import HostResponse
+    from ..models.scheduled_config_response import ScheduledConfigResponse
     from ..models.thumbnail_response import ThumbnailResponse
 
 
@@ -55,6 +56,7 @@ class GameEventResponse:
                 callers.
             create_time (datetime.datetime | None | Unset):
             update_time (datetime.datetime | None | Unset):
+            scheduled_configs (list[ScheduledConfigResponse] | None | Unset):
     """
 
     id: None | str | Unset = UNSET
@@ -78,6 +80,7 @@ class GameEventResponse:
     user_rsvp_status: None | RsvpStatus | Unset = UNSET
     create_time: datetime.datetime | None | Unset = UNSET
     update_time: datetime.datetime | None | Unset = UNSET
+    scheduled_configs: list[ScheduledConfigResponse] | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.host_response import HostResponse  # noqa: PLC0415
@@ -236,6 +239,18 @@ class GameEventResponse:
         else:
             update_time = self.update_time
 
+        scheduled_configs: list[dict[str, Any]] | None | Unset
+        if isinstance(self.scheduled_configs, Unset):
+            scheduled_configs = UNSET
+        elif isinstance(self.scheduled_configs, list):
+            scheduled_configs = []
+            for scheduled_configs_type_0_item_data in self.scheduled_configs:
+                scheduled_configs_type_0_item = scheduled_configs_type_0_item_data.to_dict()
+                scheduled_configs.append(scheduled_configs_type_0_item)
+
+        else:
+            scheduled_configs = self.scheduled_configs
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update({})
@@ -281,6 +296,8 @@ class GameEventResponse:
             field_dict["createTime"] = create_time
         if update_time is not UNSET:
             field_dict["updateTime"] = update_time
+        if scheduled_configs is not UNSET:
+            field_dict["scheduledConfigs"] = scheduled_configs
 
         return field_dict
 
@@ -288,6 +305,7 @@ class GameEventResponse:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.category_response import CategoryResponse  # noqa: PLC0415
         from ..models.host_response import HostResponse  # noqa: PLC0415
+        from ..models.scheduled_config_response import ScheduledConfigResponse  # noqa: PLC0415
         from ..models.thumbnail_response import ThumbnailResponse  # noqa: PLC0415
 
         d = dict(src_dict)
@@ -571,6 +589,30 @@ class GameEventResponse:
 
         update_time = _parse_update_time(d.pop("updateTime", UNSET))
 
+        def _parse_scheduled_configs(data: object) -> list[ScheduledConfigResponse] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                scheduled_configs_type_0 = []
+                _scheduled_configs_type_0 = data
+                for scheduled_configs_type_0_item_data in _scheduled_configs_type_0:
+                    scheduled_configs_type_0_item = ScheduledConfigResponse.from_dict(
+                        scheduled_configs_type_0_item_data
+                    )
+
+                    scheduled_configs_type_0.append(scheduled_configs_type_0_item)
+
+                return scheduled_configs_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[ScheduledConfigResponse] | None | Unset, data)
+
+        scheduled_configs = _parse_scheduled_configs(d.pop("scheduledConfigs", UNSET))
+
         game_event_response = cls(
             id=id,
             title=title,
@@ -593,6 +635,7 @@ class GameEventResponse:
             user_rsvp_status=user_rsvp_status,
             create_time=create_time,
             update_time=update_time,
+            scheduled_configs=scheduled_configs,
         )
 
         return game_event_response

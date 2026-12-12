@@ -23,6 +23,7 @@ class GroupsApiRobloxWebResponsesRelatedEntityTypeResponseRobloxPlatformAssetsAs
     DRESSSKIRTACCESSORY = "DressSkirtAccessory"
     DYNAMICHEAD = "DynamicHead"
     EMOTEANIMATION = "EmoteAnimation"
+    EXPERIENCE = "Experience"
     EYEBROWACCESSORY = "EyebrowAccessory"
     EYELASHACCESSORY = "EyelashAccessory"
     EYEMAKEUP = "EyeMakeup"

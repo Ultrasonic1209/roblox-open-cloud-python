@@ -22,7 +22,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'DAY', 'maxInPeriod': 120}, 'perOauth2Authorization': {'period': 'DAY', 'maxInPeriod': 120}}, 'x-roblox-scopes': [{'name': 'business-account:write'}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
+{'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'DAY', 'maxInPeriod': 120}, 'perOauth2Authorization': {'period': 'DAY', 'maxInPeriod': 120}, 'perIpApiKeyOverride': {'period': 'DAY', 'maxInPeriod': 360}, 'perIpOauth2Override': {'period': 'DAY', 'maxInPeriod': 360}}, 'x-roblox-scopes': [{'name': 'business-account:write'}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
 """
 
 

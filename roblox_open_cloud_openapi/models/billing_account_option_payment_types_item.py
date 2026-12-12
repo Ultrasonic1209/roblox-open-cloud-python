@@ -4,6 +4,7 @@ from enum import StrEnum
 class BillingAccountOptionPaymentTypesItem(StrEnum):
     ADS_CREDIT = "ADS_CREDIT"
     CREDIT_CARD = "CREDIT_CARD"
+    FIAT_WALLET = "FIAT_WALLET"
     INVOICE = "INVOICE"
 
     def __str__(self) -> str:

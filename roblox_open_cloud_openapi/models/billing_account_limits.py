@@ -20,12 +20,12 @@ class BillingAccountLimits:
             amount, accrued charges are billed to the card on file. Applies only to CREDIT_CARD
             spend: ADS_CREDIT spends from the balance, and INVOICE accounts are billed monthly.
             Can be present before a card is on file. Omitted when the account has no threshold.
-        maximum_daily_budget_micros (str | Unset): The maximum daily budget for CREDIT_CARD campaigns in this account,
-            in micro-USD.
-            A non-positive value means no positive CREDIT_CARD budget is allowed.
+        maximum_daily_budget_micros (str | Unset): The maximum daily budget for CREDIT_CARD and FIAT_WALLET campaigns in
+            this account, in micro-USD.
+            A non-positive value means no positive budget is allowed for these payment types.
             For LIFETIME, multiply by the schedule's number of days.
-            Omitted when no verified card bills the account. Returned even when it is too low
-            for CREDIT_CARD to be usable. Does not limit ADS_CREDIT or INVOICE campaigns.
+            Returned when a verified card bills the account or a verified wallet is ready for payments.
+            The cap can be below the minimum daily budget. ADS_CREDIT and INVOICE have separate budget rules.
     """
 
     billing_threshold_micros: str | Unset = UNSET
