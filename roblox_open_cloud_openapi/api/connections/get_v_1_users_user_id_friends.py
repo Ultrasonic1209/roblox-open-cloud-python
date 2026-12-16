@@ -23,7 +23,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-recommended-alternatives': [{'url': 'https://friends.roblox.com/v1/users/{userId}/friends/find', 'httpMethod': 'GET', 'description': 'Paginated version of the same friends list.', 'documentationUrl': 'https://create.roblox.com/docs/cloud/reference/features/friends#friends_get_v1_users__userId__friends_find'}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
+{'x-roblox-recommended-alternatives': [{'url': 'https://friends.roblox.com/v1/users/{userId}/friends/find', 'httpMethod': 'GET', 'description': 'Paginated version of the same friends list.', 'documentationUrl': 'https://create.roblox.com/docs/cloud/reference/features/friends#friends_get_v1_users__userId__friends_find'}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-primary-feature': 'Connections'}
 """
 
 import sys

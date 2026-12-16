@@ -18,15 +18,15 @@ else:
             ) from None
 
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...types import Response
 
 """
-{'x-roblox-engine-usability': {'apiKeyWithHttpService': True}, 'x-roblox-rate-limits': {'description': 'Data stores requests are subject to additional throttling limits described in the [Open Cloud guide for data stores](https://create.roblox.com/docs/cloud/guides/data-stores/throttling).', 'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 60}, 'perIp': {'period': 'MINUTE', 'maxInPeriod': 120}}, 'x-roblox-scopes': [{'name': 'universe-datastores.control:snapshot', 'targetResourceSpecifier': 'universes', 'firstPartyOAuthOnly': True}, {'name': 'universe-datastores.control:snapshot', 'firstPartyOAuthOnly': True}], 'x-roblox-docs': {'category': 'Data and memory stores', 'methodProperties': {'scopes': ['universe-datastores.control:snapshot']}, 'resource': {'$ref': '#/components/schemas/DataStore', 'name': 'DataStore'}}, 'x-roblox-stability': 'STABLE'}
+{'x-roblox-rate-limits': {'description': 'Data stores requests are subject to additional throttling limits described in the [Open Cloud guide for data stores](https://create.roblox.com/docs/cloud/guides/data-stores/throttling).', 'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 60}, 'perIp': {'period': 'MINUTE', 'maxInPeriod': 120}}, 'x-roblox-stability': 'STABLE', 'x-roblox-scopes': [{'name': 'universe-datastores.control:snapshot', 'targetResourceSpecifier': 'universes', 'firstPartyOAuthOnly': True}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': True}, 'x-roblox-primary-feature': 'Data and memory stores'}
 """
 
 
+from ...models.data_stores_google_rpc_status import DataStoresGoogleRpcStatus
 from ...models.snapshot_data_stores_request import SnapshotDataStoresRequest
 from ...models.snapshot_data_stores_response import SnapshotDataStoresResponse
 
@@ -55,21 +55,20 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> SnapshotDataStoresResponse | None:
+) -> DataStoresGoogleRpcStatus | SnapshotDataStoresResponse:
     if response.status_code == 200:
         response_200 = SnapshotDataStoresResponse.from_dict(response.json())
 
         return response_200
 
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+    response_default = DataStoresGoogleRpcStatus.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[SnapshotDataStoresResponse]:
+) -> Response[DataStoresGoogleRpcStatus | SnapshotDataStoresResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -83,7 +82,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: SnapshotDataStoresRequest,
-) -> Response[SnapshotDataStoresResponse]:
+) -> Response[DataStoresGoogleRpcStatus | SnapshotDataStoresResponse]:
     """Snapshot Data Stores
 
      Takes a new snapshot of the data stores in an experience.
@@ -112,7 +111,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[SnapshotDataStoresResponse]
+        Response[DataStoresGoogleRpcStatus | SnapshotDataStoresResponse]
     """
 
     kwargs = _get_kwargs(
@@ -132,7 +131,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: SnapshotDataStoresRequest,
-) -> SnapshotDataStoresResponse | None:
+) -> DataStoresGoogleRpcStatus | SnapshotDataStoresResponse | None:
     """Snapshot Data Stores
 
      Takes a new snapshot of the data stores in an experience.
@@ -161,7 +160,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        SnapshotDataStoresResponse
+        DataStoresGoogleRpcStatus | SnapshotDataStoresResponse
     """
 
     return sync_detailed(
@@ -176,7 +175,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: SnapshotDataStoresRequest,
-) -> Response[SnapshotDataStoresResponse]:
+) -> Response[DataStoresGoogleRpcStatus | SnapshotDataStoresResponse]:
     """Snapshot Data Stores
 
      Takes a new snapshot of the data stores in an experience.
@@ -205,7 +204,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[SnapshotDataStoresResponse]
+        Response[DataStoresGoogleRpcStatus | SnapshotDataStoresResponse]
     """
 
     kwargs = _get_kwargs(
@@ -223,7 +222,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: SnapshotDataStoresRequest,
-) -> SnapshotDataStoresResponse | None:
+) -> DataStoresGoogleRpcStatus | SnapshotDataStoresResponse | None:
     """Snapshot Data Stores
 
      Takes a new snapshot of the data stores in an experience.
@@ -252,7 +251,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        SnapshotDataStoresResponse
+        DataStoresGoogleRpcStatus | SnapshotDataStoresResponse
     """
 
     return (

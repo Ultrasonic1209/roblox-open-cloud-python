@@ -23,7 +23,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-recommended-alternatives': [{'url': 'https://games.roblox.com/v2/groups/{groupId}/gamesV2', 'httpMethod': 'GET', 'documentationUrl': 'https://create.roblox.com/docs/cloud/reference/features/groups#games_get_v2_groups__groupId__gamesV2'}]}
+{'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-primary-feature': 'Groups', 'x-roblox-recommended-alternatives': [{'url': 'https://games.roblox.com/v2/groups/{groupId}/gamesV2', 'httpMethod': 'GET', 'documentationUrl': 'https://create.roblox.com/docs/cloud/reference/features/groups#games_get_v2_groups__groupId__gamesV2'}]}
 """
 
 import sys

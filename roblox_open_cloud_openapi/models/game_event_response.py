@@ -51,7 +51,9 @@ class GameEventResponse:
             categories (list[CategoryResponse] | None | Unset):
             thumbnails (list[ThumbnailResponse] | None | Unset):
             all_thumbnails_created (bool | None | Unset): Whether all requested thumbnails were successfully persisted.
-                Returned on Create/Update.
+                Returned on Create and Update if new thumbnails are requested.
+            categories_updated (bool | None | Unset): Whether all requested categories were updated. Returned on Update if
+                new categories are requested.
             user_rsvp_status (None | RsvpStatus | Unset): Authenticated caller's RSVP status. Omitted for unauthenticated
                 callers.
             create_time (datetime.datetime | None | Unset):
@@ -77,6 +79,7 @@ class GameEventResponse:
     categories: list[CategoryResponse] | None | Unset = UNSET
     thumbnails: list[ThumbnailResponse] | None | Unset = UNSET
     all_thumbnails_created: bool | None | Unset = UNSET
+    categories_updated: bool | None | Unset = UNSET
     user_rsvp_status: None | RsvpStatus | Unset = UNSET
     create_time: datetime.datetime | None | Unset = UNSET
     update_time: datetime.datetime | None | Unset = UNSET
@@ -215,6 +218,12 @@ class GameEventResponse:
         else:
             all_thumbnails_created = self.all_thumbnails_created
 
+        categories_updated: bool | None | Unset
+        if isinstance(self.categories_updated, Unset):
+            categories_updated = UNSET
+        else:
+            categories_updated = self.categories_updated
+
         user_rsvp_status: None | str | Unset
         if isinstance(self.user_rsvp_status, Unset):
             user_rsvp_status = UNSET
@@ -290,6 +299,8 @@ class GameEventResponse:
             field_dict["thumbnails"] = thumbnails
         if all_thumbnails_created is not UNSET:
             field_dict["allThumbnailsCreated"] = all_thumbnails_created
+        if categories_updated is not UNSET:
+            field_dict["categoriesUpdated"] = categories_updated
         if user_rsvp_status is not UNSET:
             field_dict["userRsvpStatus"] = user_rsvp_status
         if create_time is not UNSET:
@@ -538,6 +549,15 @@ class GameEventResponse:
 
         all_thumbnails_created = _parse_all_thumbnails_created(d.pop("allThumbnailsCreated", UNSET))
 
+        def _parse_categories_updated(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        categories_updated = _parse_categories_updated(d.pop("categoriesUpdated", UNSET))
+
         def _parse_user_rsvp_status(data: object) -> None | RsvpStatus | Unset:
             if data is None:
                 return data
@@ -632,6 +652,7 @@ class GameEventResponse:
             categories=categories,
             thumbnails=thumbnails,
             all_thumbnails_created=all_thumbnails_created,
+            categories_updated=categories_updated,
             user_rsvp_status=user_rsvp_status,
             create_time=create_time,
             update_time=update_time,

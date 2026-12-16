@@ -22,7 +22,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-recommended-alternatives': [{'url': 'https://apis.roblox.com/server-management/v1/universes/{universeId}/restarts:forecast', 'httpMethod': 'GET', 'description': 'Forecast a server restart using the universe ID in the URL instead of the request body.', 'documentationUrl': 'https://create.roblox.com/docs/cloud/reference/features/observability#Restarts_ForecastRestart'}], 'x-roblox-stability': 'BETA', 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
+{'x-roblox-recommended-alternatives': [{'url': 'https://apis.roblox.com/server-management/v1/universes/{universeId}/restarts:forecast', 'httpMethod': 'GET', 'description': 'Forecast a server restart using the universe ID in the URL instead of the request body.', 'documentationUrl': 'https://create.roblox.com/docs/cloud/reference/features/observability#Restarts_ForecastRestart'}], 'x-roblox-stability': 'BETA', 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-primary-feature': 'Matchmaking'}
 """
 
 import sys

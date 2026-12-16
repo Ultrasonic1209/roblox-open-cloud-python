@@ -18,16 +18,16 @@ else:
             ) from None
 
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...types import Response
 
 """
-{'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-rate-limits': {'description': 'Data stores requests are subject to additional throttling limits described in the [Open Cloud guide for data stores](https://create.roblox.com/docs/cloud/guides/data-stores/throttling).', 'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 1000000}}, 'x-roblox-scopes': [{'name': 'universe-datastores.control:delete', 'targetResourceSpecifier': 'universes', 'firstPartyOAuthOnly': True}, {'name': 'universe-datastores.control:delete', 'firstPartyOAuthOnly': True}], 'x-roblox-docs': {'category': 'Data and memory stores', 'methodProperties': {'scopes': ['universe-datastores.control:delete']}, 'resource': {'$ref': '#/components/schemas/DataStore', 'name': 'DataStore'}}, 'x-roblox-stability': 'BETA'}
+{'x-roblox-rate-limits': {'description': 'Data stores requests are subject to additional throttling limits described in the [Open Cloud guide for data stores](https://create.roblox.com/docs/cloud/guides/data-stores/throttling).', 'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 1000000}}, 'x-roblox-stability': 'BETA', 'x-roblox-scopes': [{'name': 'universe-datastores.control:delete', 'targetResourceSpecifier': 'universes', 'firstPartyOAuthOnly': True}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-primary-feature': 'Data and memory stores'}
 """
 
 
-from ...models.data_store import DataStore
+from ...models.data_stores_data_store import DataStoresDataStore
+from ...models.data_stores_google_rpc_status import DataStoresGoogleRpcStatus
 from ...models.undelete_data_store_request import UndeleteDataStoreRequest
 
 
@@ -55,19 +55,22 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> DataStore | None:
+def _parse_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> DataStoresDataStore | DataStoresGoogleRpcStatus:
     if response.status_code == 200:
-        response_200 = DataStore.from_dict(response.json())
+        response_200 = DataStoresDataStore.from_dict(response.json())
 
         return response_200
 
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+    response_default = DataStoresGoogleRpcStatus.from_dict(response.json())
+
+    return response_default
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[DataStore]:
+def _build_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[DataStoresDataStore | DataStoresGoogleRpcStatus]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -82,7 +85,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: UndeleteDataStoreRequest,
-) -> Response[DataStore]:
+) -> Response[DataStoresDataStore | DataStoresGoogleRpcStatus]:
     """Undelete Data Store
 
      Restore the data store
@@ -97,7 +100,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[DataStore]
+        Response[DataStoresDataStore | DataStoresGoogleRpcStatus]
     """
 
     kwargs = _get_kwargs(
@@ -119,7 +122,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: UndeleteDataStoreRequest,
-) -> DataStore | None:
+) -> DataStoresDataStore | DataStoresGoogleRpcStatus | None:
     """Undelete Data Store
 
      Restore the data store
@@ -134,7 +137,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        DataStore
+        DataStoresDataStore | DataStoresGoogleRpcStatus
     """
 
     return sync_detailed(
@@ -151,7 +154,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: UndeleteDataStoreRequest,
-) -> Response[DataStore]:
+) -> Response[DataStoresDataStore | DataStoresGoogleRpcStatus]:
     """Undelete Data Store
 
      Restore the data store
@@ -166,7 +169,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[DataStore]
+        Response[DataStoresDataStore | DataStoresGoogleRpcStatus]
     """
 
     kwargs = _get_kwargs(
@@ -186,7 +189,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: UndeleteDataStoreRequest,
-) -> DataStore | None:
+) -> DataStoresDataStore | DataStoresGoogleRpcStatus | None:
     """Undelete Data Store
 
      Restore the data store
@@ -201,7 +204,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        DataStore
+        DataStoresDataStore | DataStoresGoogleRpcStatus
     """
 
     return (

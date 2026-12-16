@@ -71,7 +71,8 @@ class RobloxItemConfigurationApiCheckItemConfigurationAccessResponse:
             'ResaleNotAllowedByLicense' = 147, 'ImmediateOnSaleNotAllowedForPendingAgreement' = 148,
             'OnSaleTimeOutsideAgreementWindow' = 149, 'OffSaleTimeOutsideAgreementWindow' = 150,
             'OffSaleTimeRequiredForAgreement' = 151, 'FailedToGetApproval' = 152, 'LicenseApprovalRequired' = 153,
-            'LicenseApprovalPending' = 154, 'LicenseApprovalRejected' = 155, 'LicenseApprovalMetadataMismatch' = 156]
+            'LicenseApprovalPending' = 154, 'LicenseApprovalRejected' = 155, 'LicenseApprovalMetadataMismatch' = 156,
+            'NameContainsReservedKeyword' = 157]
     """
 
     is_allowed: bool | Unset = UNSET

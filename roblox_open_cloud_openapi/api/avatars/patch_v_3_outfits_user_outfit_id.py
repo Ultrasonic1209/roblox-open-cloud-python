@@ -23,7 +23,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-deprecated': {'deprecatedDate': '2026-09-21T00:00:00.0000000+00:00', 'description': 'Please use PATCH v4/outfits/{outfitId}'}, 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-alternative-for': [{'httpMethod': 'PATCH', 'path': '/v2/outfits/{userOutfitId}', 'hostname': 'avatar.roblox.com'}, {'httpMethod': 'POST', 'path': '/v2/outfits/{userOutfitId}/update', 'hostname': 'avatar.roblox.com'}]}
+{'x-roblox-deprecated': {'deprecatedDate': '2026-09-21T00:00:00.0000000+00:00', 'description': 'Please use PATCH v4/outfits/{outfitId}'}, 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-primary-feature': 'Avatars', 'x-roblox-alternative-for': [{'httpMethod': 'PATCH', 'path': '/v2/outfits/{userOutfitId}', 'hostname': 'avatar.roblox.com'}, {'httpMethod': 'POST', 'path': '/v2/outfits/{userOutfitId}/update', 'hostname': 'avatar.roblox.com'}]}
 """
 
 import sys

@@ -20,6 +20,8 @@ class PrivateServerUpdatePermissionsRequest:
         friends_allowed (bool | None | Unset): Friend access
         users_to_add (list[int] | None | Unset): Users to add
         users_to_remove (list[int] | None | Unset): Users to remove
+        group_ids_to_add (list[int] | None | Unset): Ids of the groups to share the server with
+        group_ids_to_remove (list[int] | None | Unset): Ids of the groups to stop sharing the server with
     """
 
     clan_allowed: bool | None | Unset = UNSET
@@ -27,6 +29,8 @@ class PrivateServerUpdatePermissionsRequest:
     friends_allowed: bool | None | Unset = UNSET
     users_to_add: list[int] | None | Unset = UNSET
     users_to_remove: list[int] | None | Unset = UNSET
+    group_ids_to_add: list[int] | None | Unset = UNSET
+    group_ids_to_remove: list[int] | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         clan_allowed: bool | None | Unset
@@ -65,6 +69,24 @@ class PrivateServerUpdatePermissionsRequest:
         else:
             users_to_remove = self.users_to_remove
 
+        group_ids_to_add: list[int] | None | Unset
+        if isinstance(self.group_ids_to_add, Unset):
+            group_ids_to_add = UNSET
+        elif isinstance(self.group_ids_to_add, list):
+            group_ids_to_add = self.group_ids_to_add
+
+        else:
+            group_ids_to_add = self.group_ids_to_add
+
+        group_ids_to_remove: list[int] | None | Unset
+        if isinstance(self.group_ids_to_remove, Unset):
+            group_ids_to_remove = UNSET
+        elif isinstance(self.group_ids_to_remove, list):
+            group_ids_to_remove = self.group_ids_to_remove
+
+        else:
+            group_ids_to_remove = self.group_ids_to_remove
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update({})
@@ -78,6 +100,10 @@ class PrivateServerUpdatePermissionsRequest:
             field_dict["usersToAdd"] = users_to_add
         if users_to_remove is not UNSET:
             field_dict["usersToRemove"] = users_to_remove
+        if group_ids_to_add is not UNSET:
+            field_dict["groupIdsToAdd"] = group_ids_to_add
+        if group_ids_to_remove is not UNSET:
+            field_dict["groupIdsToRemove"] = group_ids_to_remove
 
         return field_dict
 
@@ -146,12 +172,48 @@ class PrivateServerUpdatePermissionsRequest:
 
         users_to_remove = _parse_users_to_remove(d.pop("usersToRemove", UNSET))
 
+        def _parse_group_ids_to_add(data: object) -> list[int] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                group_ids_to_add_type_0 = cast(list[int], data)
+
+                return group_ids_to_add_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[int] | None | Unset, data)
+
+        group_ids_to_add = _parse_group_ids_to_add(d.pop("groupIdsToAdd", UNSET))
+
+        def _parse_group_ids_to_remove(data: object) -> list[int] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                group_ids_to_remove_type_0 = cast(list[int], data)
+
+                return group_ids_to_remove_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[int] | None | Unset, data)
+
+        group_ids_to_remove = _parse_group_ids_to_remove(d.pop("groupIdsToRemove", UNSET))
+
         private_server_update_permissions_request = cls(
             clan_allowed=clan_allowed,
             enemy_clan_id=enemy_clan_id,
             friends_allowed=friends_allowed,
             users_to_add=users_to_add,
             users_to_remove=users_to_remove,
+            group_ids_to_add=group_ids_to_add,
+            group_ids_to_remove=group_ids_to_remove,
         )
 
         return private_server_update_permissions_request

@@ -22,7 +22,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response
 
 """
-{'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-alternative-for': [{'httpMethod': 'POST', 'path': '/v1/revert/invalidate-tickets', 'hostname': 'auth.roblox.com'}]}
+{'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-primary-feature': 'Accounts', 'x-roblox-alternative-for': [{'httpMethod': 'POST', 'path': '/v1/revert/invalidate-tickets', 'hostname': 'auth.roblox.com'}]}
 """
 
 

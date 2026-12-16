@@ -22,7 +22,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-deprecated': {'deprecatedDate': '2026-09-21T00:00:00.0000000+00:00', 'description': 'Please use GET v4/avatar'}, 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-alternative-for': [{'httpMethod': 'GET', 'path': '/v1/avatar', 'hostname': 'avatar.roblox.com'}]}
+{'x-roblox-deprecated': {'deprecatedDate': '2026-09-21T00:00:00.0000000+00:00', 'description': 'Please use GET v4/avatar'}, 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-primary-feature': 'Avatars', 'x-roblox-alternative-for': [{'httpMethod': 'GET', 'path': '/v1/avatar', 'hostname': 'avatar.roblox.com'}]}
 """
 
 import sys

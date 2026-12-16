@@ -23,7 +23,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response
 
 """
-{'x-roblox-engine-usability': {'apiKeyWithHttpService': True}, 'x-roblox-scopes': [{'description': 'Required to view permissions in non-guest roles.', 'name': 'group:read'}], 'x-roblox-docs': {'category': 'Users and groups', 'methodProperties': {'scopes': []}, 'resource': {'$ref': '#/components/schemas/GroupRole', 'name': 'GroupRole'}}, 'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 300}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 90}}, 'x-roblox-alternative-for': [{'httpMethod': 'GET', 'path': '/v1/groups/{groupId}/membership', 'hostname': 'groups.roblox.com'}]}
+{'x-roblox-engine-usability': {'apiKeyWithHttpService': True}, 'x-roblox-scopes': [{'description': 'Required to view permissions in non-guest roles.', 'name': 'group:read'}], 'x-roblox-docs': {'category': 'Users and groups', 'methodProperties': {'scopes': []}, 'resource': {'$ref': '#/components/schemas/GroupRole', 'name': 'GroupRole'}}, 'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 300}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 90}}, 'x-roblox-primary-feature': 'Groups', 'x-roblox-alternative-for': [{'httpMethod': 'GET', 'path': '/v1/groups/{groupId}/membership', 'hostname': 'groups.roblox.com'}]}
 """
 
 

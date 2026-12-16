@@ -21,8 +21,8 @@ class OrderedDataStoreEntry:
             Format:
             `universes/{universe_id}/ordered-data-
             stores/{ordered_data_store_id}/scopes/{ordered_data_store_scope_id}/entries/{ordered_data_store_entry_id}`
-            Example: universes/123/ordered-data-stores/some-ordered-data-store-id/scopes/some-ordered-data-store-scope-
-            id/entries/some-ordered-data-store-entry-id.
+            Example: universes/123/ordered-data-stores/some-ordered-data-store/scopes/some-ordered-data-store-
+            scope/entries/some-ordered-data-store-entry.
         value (float | Unset): The value of the entry.
 
             Always rounded to the nearest integer.

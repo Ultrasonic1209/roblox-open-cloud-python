@@ -54,8 +54,15 @@ class DataStoreEntry:
             fields, and may be sent on update and delete requests (and potentially
             on certain custom methods) to ensure the client has an up-to-date
             value before proceeding.
-        value (Any | Unset): Represents a dynamically typed value which can be either null, a number, a string, a
-            boolean, a recursive struct value, or a list of values.
+        value (Any | Unset): The value of the entry.
+
+            When a stored value contains a non-finite Luau number that JSON can't
+            represent, Open Cloud responses replace the number with a tagged JSON
+            object:
+
+            * Positive infinity: `{"m": null, "t": "numeric", "v": "inf"}`
+            * Negative infinity: `{"m": null, "t": "numeric", "v": "-inf"}`
+            * NaN: `{"m": null, "t": "numeric", "v": "nan"}`
         id (str | Unset): The resource ID of the entry.
 
             This matches the last segment of the resource path, and is provided
@@ -63,7 +70,7 @@ class DataStoreEntry:
         users (list[str] | Unset): Users associated with the entry.
 
             Each value must be a user resource path in the format `users/{user_id}`,
-            not a bare user ID. Example: users/123.
+            not a bare user ID.
         attributes (DataStoreEntryAttributes | Unset): An arbitrary set of attributes associated with the entry.
     """
 

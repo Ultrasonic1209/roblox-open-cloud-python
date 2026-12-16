@@ -23,7 +23,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response
 
 """
-{'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-recommended-alternatives': [{'url': 'https://games.roblox.com/v2/games/{universeId}/media', 'httpMethod': 'GET', 'documentationUrl': 'https://create.roblox.com/docs/cloud/reference/features/thumbnails#games_get_v2_games__universeId__media'}]}
+{'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-primary-feature': 'Thumbnails', 'x-roblox-recommended-alternatives': [{'url': 'https://games.roblox.com/v2/games/{universeId}/media', 'httpMethod': 'GET', 'documentationUrl': 'https://create.roblox.com/docs/cloud/reference/features/thumbnails#games_get_v2_games__universeId__media'}]}
 """
 
 import sys

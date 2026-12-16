@@ -23,7 +23,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'SECOND', 'maxInPeriod': 10}, 'perOauth2Authorization': {'period': 'SECOND', 'maxInPeriod': 10}, 'perIp': {'period': 'SECOND', 'maxInPeriod': 20}}, 'x-roblox-scopes': [{'name': 'game-pass:read', 'targetResourceSpecifier': 'universes'}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': True}, 'x-roblox-alternative-for': [{'httpMethod': 'GET', 'path': '/v1/games/{universeId}/game-passes', 'hostname': 'games.roblox.com'}]}
+{'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'SECOND', 'maxInPeriod': 10}, 'perOauth2Authorization': {'period': 'SECOND', 'maxInPeriod': 10}, 'perIp': {'period': 'SECOND', 'maxInPeriod': 20}}, 'x-roblox-scopes': [{'name': 'game-pass:read', 'targetResourceSpecifier': 'universes'}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': True}, 'x-roblox-primary-feature': 'Game passes', 'x-roblox-alternative-for': [{'httpMethod': 'GET', 'path': '/v1/games/{universeId}/game-passes', 'hostname': 'games.roblox.com'}]}
 """
 
 

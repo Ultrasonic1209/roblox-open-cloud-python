@@ -23,7 +23,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response
 
 """
-{'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'SECOND', 'maxInPeriod': 10}, 'perOauth2Authorization': {'period': 'SECOND', 'maxInPeriod': 10}, 'perIp': {'period': 'SECOND', 'maxInPeriod': 20}}, 'x-roblox-scopes': [{'name': 'game-pass:read', 'targetResourceSpecifier': 'universes'}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': True}}
+{'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'SECOND', 'maxInPeriod': 10}, 'perOauth2Authorization': {'period': 'SECOND', 'maxInPeriod': 10}, 'perIp': {'period': 'SECOND', 'maxInPeriod': 20}}, 'x-roblox-scopes': [{'name': 'game-pass:read', 'targetResourceSpecifier': 'universes'}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': True}, 'x-roblox-primary-feature': 'Game passes'}
 """
 
 

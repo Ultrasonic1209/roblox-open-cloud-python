@@ -9,7 +9,7 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.data_store import DataStore
+    from ..models.data_stores_data_store import DataStoresDataStore
 
 
 T = TypeVar("T", bound="ListDataStoresResponse")
@@ -20,12 +20,12 @@ class ListDataStoresResponse:
     """A list of DataStores in the parent collection.
 
     Attributes:
-        data_stores (list[DataStore] | Unset): The DataStores from the specified Universe.
+        data_stores (list[DataStoresDataStore] | Unset): The DataStores from the specified Universe.
         next_page_token (str | Unset): A token that you can send as a `pageToken` parameter to retrieve the next
             page. If this field is omitted, there are no subsequent pages.
     """
 
-    data_stores: list[DataStore] | Unset = UNSET
+    data_stores: list[DataStoresDataStore] | Unset = UNSET
     next_page_token: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -51,15 +51,15 @@ class ListDataStoresResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.data_store import DataStore  # noqa: PLC0415
+        from ..models.data_stores_data_store import DataStoresDataStore  # noqa: PLC0415
 
         d = dict(src_dict)
         _data_stores = d.pop("dataStores", UNSET)
-        data_stores: list[DataStore] | Unset = UNSET
+        data_stores: list[DataStoresDataStore] | Unset = UNSET
         if _data_stores is not UNSET:
             data_stores = []
             for data_stores_item_data in _data_stores:
-                data_stores_item = DataStore.from_dict(data_stores_item_data)
+                data_stores_item = DataStoresDataStore.from_dict(data_stores_item_data)
 
                 data_stores.append(data_stores_item)
 

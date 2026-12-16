@@ -18,15 +18,15 @@ else:
             ) from None
 
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-engine-usability': {'apiKeyWithHttpService': True}, 'x-roblox-rate-limits': {'description': 'Ordered data stores requests are subject to additional throttling limits described in the [Open Cloud guide for data stores](https://create.roblox.com/docs/cloud/guides/data-stores/throttling).', 'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 1000000}}, 'x-roblox-scopes': [{'name': 'universe.ordered-data-store.scope.entry:read', 'targetResourceSpecifier': 'universes', 'firstPartyOAuthOnly': True}, {'name': 'universe.ordered-data-store.scope.entry:read', 'firstPartyOAuthOnly': True}], 'x-roblox-docs': {'category': 'Data and memory stores', 'methodProperties': {'scopes': ['universe.ordered-data-store.scope.entry:read']}, 'resource': {'$ref': '#/components/schemas/OrderedDataStoreEntry', 'name': 'OrderedDataStoreEntry'}}, 'x-roblox-stability': 'STABLE', 'x-roblox-alternative-for': [{'httpMethod': 'GET', 'path': '/ordered-data-stores/v1/universes/{universeId}/orderedDataStores/{orderedDataStore}/scopes/{scope}/entries', 'hostname': 'apis.roblox.com'}]}
+{'x-roblox-rate-limits': {'description': 'Ordered data stores requests are subject to additional throttling limits described in the [Open Cloud guide for data stores](https://create.roblox.com/docs/cloud/guides/data-stores/throttling).', 'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 1000000}}, 'x-roblox-stability': 'STABLE', 'x-roblox-scopes': [{'name': 'universe.ordered-data-store.scope.entry:read', 'targetResourceSpecifier': 'universes', 'firstPartyOAuthOnly': True}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': True}, 'x-roblox-primary-feature': 'Data and memory stores', 'x-roblox-alternative-for': [{'httpMethod': 'GET', 'path': '/ordered-data-stores/v1/universes/{universeId}/orderedDataStores/{orderedDataStore}/scopes/{scope}/entries', 'hostname': 'apis.roblox.com'}]}
 """
 
 
+from ...models.data_stores_google_rpc_status import DataStoresGoogleRpcStatus
 from ...models.list_ordered_data_store_entries_response import ListOrderedDataStoreEntriesResponse
 from ...types import Unset
 
@@ -69,21 +69,20 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> ListOrderedDataStoreEntriesResponse | None:
+) -> DataStoresGoogleRpcStatus | ListOrderedDataStoreEntriesResponse:
     if response.status_code == 200:
         response_200 = ListOrderedDataStoreEntriesResponse.from_dict(response.json())
 
         return response_200
 
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+    response_default = DataStoresGoogleRpcStatus.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[ListOrderedDataStoreEntriesResponse]:
+) -> Response[DataStoresGoogleRpcStatus | ListOrderedDataStoreEntriesResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -102,7 +101,7 @@ def sync_detailed(
     page_token: str | Unset = UNSET,
     order_by: str | Unset = UNSET,
     filter_: str | Unset = UNSET,
-) -> Response[ListOrderedDataStoreEntriesResponse]:
+) -> Response[DataStoresGoogleRpcStatus | ListOrderedDataStoreEntriesResponse]:
     """List Ordered Data Store Entries
 
      Returns a list of entries from an ordered data store.
@@ -121,7 +120,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ListOrderedDataStoreEntriesResponse]
+        Response[DataStoresGoogleRpcStatus | ListOrderedDataStoreEntriesResponse]
     """
 
     kwargs = _get_kwargs(
@@ -151,7 +150,7 @@ def sync(
     page_token: str | Unset = UNSET,
     order_by: str | Unset = UNSET,
     filter_: str | Unset = UNSET,
-) -> ListOrderedDataStoreEntriesResponse | None:
+) -> DataStoresGoogleRpcStatus | ListOrderedDataStoreEntriesResponse | None:
     """List Ordered Data Store Entries
 
      Returns a list of entries from an ordered data store.
@@ -170,7 +169,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ListOrderedDataStoreEntriesResponse
+        DataStoresGoogleRpcStatus | ListOrderedDataStoreEntriesResponse
     """
 
     return sync_detailed(
@@ -195,7 +194,7 @@ async def asyncio_detailed(
     page_token: str | Unset = UNSET,
     order_by: str | Unset = UNSET,
     filter_: str | Unset = UNSET,
-) -> Response[ListOrderedDataStoreEntriesResponse]:
+) -> Response[DataStoresGoogleRpcStatus | ListOrderedDataStoreEntriesResponse]:
     """List Ordered Data Store Entries
 
      Returns a list of entries from an ordered data store.
@@ -214,7 +213,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ListOrderedDataStoreEntriesResponse]
+        Response[DataStoresGoogleRpcStatus | ListOrderedDataStoreEntriesResponse]
     """
 
     kwargs = _get_kwargs(
@@ -242,7 +241,7 @@ async def asyncio(
     page_token: str | Unset = UNSET,
     order_by: str | Unset = UNSET,
     filter_: str | Unset = UNSET,
-) -> ListOrderedDataStoreEntriesResponse | None:
+) -> DataStoresGoogleRpcStatus | ListOrderedDataStoreEntriesResponse | None:
     """List Ordered Data Store Entries
 
      Returns a list of entries from an ordered data store.
@@ -261,7 +260,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ListOrderedDataStoreEntriesResponse
+        DataStoresGoogleRpcStatus | ListOrderedDataStoreEntriesResponse
     """
 
     return (

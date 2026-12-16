@@ -23,7 +23,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-recommended-alternatives': [{'url': 'https://apis.roblox.com/cloud/v2/users/{userId}/inventory-items', 'httpMethod': 'GET', 'description': 'Use filter=badgeIds with comma-separated badge IDs and read badgeDetails.badgeId and addTime. Only awarded matches return, so join results by badge ID.', 'documentationUrl': 'https://create.roblox.com/docs/cloud/reference/features/inventories#Cloud_ListInventoryItems'}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
+{'x-roblox-recommended-alternatives': [{'url': 'https://apis.roblox.com/cloud/v2/users/{userId}/inventory-items', 'httpMethod': 'GET', 'description': 'Use filter=badgeIds with comma-separated badge IDs and read badgeDetails.badgeId and addTime. Only awarded matches return, so join results by badge ID.', 'documentationUrl': 'https://create.roblox.com/docs/cloud/reference/features/inventories#Cloud_ListInventoryItems'}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-primary-feature': 'Badges'}
 """
 
 import sys

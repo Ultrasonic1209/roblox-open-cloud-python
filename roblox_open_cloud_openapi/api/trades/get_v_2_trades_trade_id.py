@@ -23,7 +23,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response
 
 """
-{'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-alternative-for': [{'httpMethod': 'GET', 'path': '/v1/trades/{tradeId}', 'hostname': 'trades.roblox.com'}]}
+{'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-primary-feature': 'Trades', 'x-roblox-alternative-for': [{'httpMethod': 'GET', 'path': '/v1/trades/{tradeId}', 'hostname': 'trades.roblox.com'}]}
 """
 
 

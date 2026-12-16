@@ -21,7 +21,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 6000}}, 'x-roblox-scopes': [{'name': 'asset.audio:read', 'firstPartyOAuthOnly': True}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
+{'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 6000}}, 'x-roblox-scopes': [{'name': 'asset.audio:read', 'firstPartyOAuthOnly': True}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-primary-feature': 'Assets'}
 """
 
 
@@ -83,7 +83,8 @@ def sync_detailed(
     client: AuthenticatedClient,
     asset_ids: list[int] | Unset = UNSET,
 ) -> Response[GetAudioMetadataResponse | Status]:
-    """
+    """Gets audio metadata for the given asset ids.
+
     Args:
         asset_ids (list[int] | Unset):
 
@@ -111,7 +112,8 @@ def sync(
     client: AuthenticatedClient,
     asset_ids: list[int] | Unset = UNSET,
 ) -> GetAudioMetadataResponse | Status | None:
-    """
+    """Gets audio metadata for the given asset ids.
+
     Args:
         asset_ids (list[int] | Unset):
 
@@ -134,7 +136,8 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     asset_ids: list[int] | Unset = UNSET,
 ) -> Response[GetAudioMetadataResponse | Status]:
-    """
+    """Gets audio metadata for the given asset ids.
+
     Args:
         asset_ids (list[int] | Unset):
 
@@ -160,7 +163,8 @@ async def asyncio(
     client: AuthenticatedClient,
     asset_ids: list[int] | Unset = UNSET,
 ) -> GetAudioMetadataResponse | Status | None:
-    """
+    """Gets audio metadata for the given asset ids.
+
     Args:
         asset_ids (list[int] | Unset):
 

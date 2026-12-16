@@ -23,7 +23,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-alternative-for': [{'httpMethod': 'PATCH', 'path': '/v1/universes/{universeId}/configuration', 'hostname': 'develop.roblox.com'}]}
+{'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-primary-feature': 'Universes', 'x-roblox-alternative-for': [{'httpMethod': 'PATCH', 'path': '/v1/universes/{universeId}/configuration', 'hostname': 'develop.roblox.com'}]}
 """
 
 

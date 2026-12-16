@@ -18,13 +18,16 @@ else:
             ) from None
 
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...types import Response
 
 """
-{'x-roblox-engine-usability': {'apiKeyWithHttpService': True}, 'x-roblox-rate-limits': {'description': 'Data stores requests are subject to additional throttling limits described in the [Open Cloud guide for data stores](https://create.roblox.com/docs/cloud/guides/data-stores/throttling).', 'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 1000000}}, 'x-roblox-scopes': [{'name': 'universe-datastores.objects:delete'}], 'x-roblox-docs': {'category': 'Data and memory stores', 'methodProperties': {'scopes': ['universe-datastores.objects:delete']}, 'resource': {'$ref': '#/components/schemas/DataStoreEntry', 'name': 'DataStoreEntry'}}, 'x-roblox-stability': 'STABLE', 'x-roblox-alternative-for': [{'httpMethod': 'DELETE', 'path': '/datastores/v1/universes/{universeId}/standard-datastores/datastore/entries/entry', 'hostname': 'apis.roblox.com'}]}
+{'x-roblox-scopes': [{'name': 'universe-datastores.objects:delete', 'description': 'Required for the data store.'}], 'x-roblox-rate-limits': {'description': 'Data stores requests are subject to additional throttling limits described in the [Open Cloud guide for data stores](https://create.roblox.com/docs/cloud/guides/data-stores/throttling).', 'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 1000000}}, 'x-roblox-stability': 'STABLE', 'x-roblox-engine-usability': {'apiKeyWithHttpService': True}, 'x-roblox-primary-feature': 'Data and memory stores', 'x-roblox-alternative-for': [{'httpMethod': 'DELETE', 'path': '/datastores/v1/universes/{universeId}/standard-datastores/datastore/entries/entry', 'hostname': 'apis.roblox.com'}]}
 """
+
+
+from ...models.data_stores_google_rpc_status import DataStoresGoogleRpcStatus
+from ...models.google_protobuf_well_known_types_empty import GoogleProtobufWellKnownTypesEmpty
 
 
 def _get_kwargs(
@@ -47,17 +50,22 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | None:
+def _parse_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> DataStoresGoogleRpcStatus | GoogleProtobufWellKnownTypesEmpty:
     if response.status_code == 200:
-        return None
+        response_200 = GoogleProtobufWellKnownTypesEmpty.from_dict(response.json())
 
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+        return response_200
+
+    response_default = DataStoresGoogleRpcStatus.from_dict(response.json())
+
+    return response_default
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any]:
+def _build_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[DataStoresGoogleRpcStatus | GoogleProtobufWellKnownTypesEmpty]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -73,7 +81,7 @@ def sync_detailed(
     entry_id: str,
     *,
     client: AuthenticatedClient,
-) -> Response[Any]:
+) -> Response[DataStoresGoogleRpcStatus | GoogleProtobufWellKnownTypesEmpty]:
     """Delete Data Store Entry
 
      Marks the specified entry for deletion.
@@ -95,7 +103,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any]
+        Response[DataStoresGoogleRpcStatus | GoogleProtobufWellKnownTypesEmpty]
     """
 
     kwargs = _get_kwargs(
@@ -112,14 +120,14 @@ def sync_detailed(
     return _build_response(client=client, response=response)
 
 
-async def asyncio_detailed(
+def sync(
     universe_id: str,
     data_store_id: str,
     scope_id: str,
     entry_id: str,
     *,
     client: AuthenticatedClient,
-) -> Response[Any]:
+) -> DataStoresGoogleRpcStatus | GoogleProtobufWellKnownTypesEmpty | None:
     """Delete Data Store Entry
 
      Marks the specified entry for deletion.
@@ -141,7 +149,48 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any]
+        DataStoresGoogleRpcStatus | GoogleProtobufWellKnownTypesEmpty
+    """
+
+    return sync_detailed(
+        universe_id=universe_id,
+        data_store_id=data_store_id,
+        scope_id=scope_id,
+        entry_id=entry_id,
+        client=client,
+    ).parsed
+
+
+async def asyncio_detailed(
+    universe_id: str,
+    data_store_id: str,
+    scope_id: str,
+    entry_id: str,
+    *,
+    client: AuthenticatedClient,
+) -> Response[DataStoresGoogleRpcStatus | GoogleProtobufWellKnownTypesEmpty]:
+    """Delete Data Store Entry
+
+     Marks the specified entry for deletion.
+
+    Entries are not be deleted immediately; instead, the `state` field will
+    be set to `DELETED`. Permanent deletion occurs after 30 days.
+
+    On success, returns 200 OK. If the entry doesn't exist, returns
+    404 Not Found.
+
+    Args:
+        universe_id (str):
+        data_store_id (str):
+        scope_id (str):
+        entry_id (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[DataStoresGoogleRpcStatus | GoogleProtobufWellKnownTypesEmpty]
     """
 
     kwargs = _get_kwargs(
@@ -154,3 +203,46 @@ async def asyncio_detailed(
     response = await client.get_async_httpx_client().request(**kwargs)
 
     return _build_response(client=client, response=response)
+
+
+async def asyncio(
+    universe_id: str,
+    data_store_id: str,
+    scope_id: str,
+    entry_id: str,
+    *,
+    client: AuthenticatedClient,
+) -> DataStoresGoogleRpcStatus | GoogleProtobufWellKnownTypesEmpty | None:
+    """Delete Data Store Entry
+
+     Marks the specified entry for deletion.
+
+    Entries are not be deleted immediately; instead, the `state` field will
+    be set to `DELETED`. Permanent deletion occurs after 30 days.
+
+    On success, returns 200 OK. If the entry doesn't exist, returns
+    404 Not Found.
+
+    Args:
+        universe_id (str):
+        data_store_id (str):
+        scope_id (str):
+        entry_id (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        DataStoresGoogleRpcStatus | GoogleProtobufWellKnownTypesEmpty
+    """
+
+    return (
+        await asyncio_detailed(
+            universe_id=universe_id,
+            data_store_id=data_store_id,
+            scope_id=scope_id,
+            entry_id=entry_id,
+            client=client,
+        )
+    ).parsed

@@ -29,7 +29,7 @@ class IncrementDataStoreEntryRequest:
                 Each value must be a user resource path in the format `users/{user_id}`,
                 not a bare user ID.
 
-                If this is not provided, existing user IDs are cleared. Example: users/123.
+                If this is not provided, existing user IDs are cleared.
             attributes (IncrementDataStoreEntryRequestAttributes | Unset): An arbitrary set of attributes associated with
                 the entry.
 

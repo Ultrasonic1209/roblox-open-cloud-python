@@ -2,136 +2,82 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from io import BytesIO
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
-from attrs import field as _attrs_field
 
-from ..models.data_store_state import DataStoreState
-from ..types import UNSET, Unset
+from ..types import UNSET, File, FileTypes, Unset
 
 T = TypeVar("T", bound="DataStore")
 
 
 @_attrs_define
 class DataStore:
-    """Represents a data store.
+    """The data store object with its name and created time.
 
     Attributes:
-        path (str | Unset): The resource path of the data store.
-
-            Format: `universes/{universe_id}/data-stores/{data_store_id}` Example: universes/123/data-stores/some-data-
-            store.
-        create_time (datetime.datetime | Unset): The timestamp when the data store was created. Example:
-            2023-07-05T12:34:56Z.
-        expire_time (datetime.datetime | Unset): The timestamp when the data store will expire (or did expire).
-
-            This field is set when the data store is soft-deleted and indicates
-            when it will be permanently removed. Example: 2023-07-05T12:34:56Z.
-        state (DataStoreState | Unset): The state of the data store.
-
-            Possible values:
-
-              | Value | Description |
-              | --- | --- |
-              | STATE_UNSPECIFIED | The default value. This value is used if the state is omitted. |
-              | ACTIVE | The data store is active. |
-              | DELETED | The data store is deleted.  After the expiration time passes, it will be permanently deleted. |
-            Example: STATE_UNSPECIFIED.
-        id (str | Unset): The ID of the data store. Matches the last segment of the path.
+        name (File | Unset): The name of your data store.
+        created_time (datetime.datetime | None | Unset): The timestamp of when the data store was created in the ISO
+            time format.
     """
 
-    path: str | Unset = UNSET
-    create_time: datetime.datetime | Unset = UNSET
-    expire_time: datetime.datetime | Unset = UNSET
-    state: DataStoreState | Unset = UNSET
-    id: str | Unset = UNSET
-    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+    name: File | Unset = UNSET
+    created_time: datetime.datetime | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
-        path = self.path
+        name: FileTypes | Unset = UNSET
+        if not isinstance(self.name, Unset):
+            name = self.name.to_tuple()
 
-        create_time: str | Unset = UNSET
-        if not isinstance(self.create_time, Unset):
-            create_time = self.create_time.isoformat()
-
-        expire_time: str | Unset = UNSET
-        if not isinstance(self.expire_time, Unset):
-            expire_time = self.expire_time.isoformat()
-
-        state: str | Unset = UNSET
-        if not isinstance(self.state, Unset):
-            state = self.state.value
-
-        id = self.id
+        created_time: None | str | Unset
+        if isinstance(self.created_time, Unset):
+            created_time = UNSET
+        elif isinstance(self.created_time, datetime.datetime):
+            created_time = self.created_time.isoformat()
+        else:
+            created_time = self.created_time
 
         field_dict: dict[str, Any] = {}
-        field_dict.update(self.additional_properties)
+
         field_dict.update({})
-        if path is not UNSET:
-            field_dict["path"] = path
-        if create_time is not UNSET:
-            field_dict["createTime"] = create_time
-        if expire_time is not UNSET:
-            field_dict["expireTime"] = expire_time
-        if state is not UNSET:
-            field_dict["state"] = state
-        if id is not UNSET:
-            field_dict["id"] = id
+        if name is not UNSET:
+            field_dict["name"] = name
+        if created_time is not UNSET:
+            field_dict["createdTime"] = created_time
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        path = d.pop("path", UNSET)
-
-        _create_time = d.pop("createTime", UNSET)
-        create_time: datetime.datetime | Unset
-        if isinstance(_create_time, Unset):
-            create_time = UNSET
+        _name = d.pop("name", UNSET)
+        name: File | Unset
+        if isinstance(_name, Unset):
+            name = UNSET
         else:
-            create_time = datetime.datetime.fromisoformat(_create_time)
+            name = File(payload=BytesIO(_name))
 
-        _expire_time = d.pop("expireTime", UNSET)
-        expire_time: datetime.datetime | Unset
-        if isinstance(_expire_time, Unset):
-            expire_time = UNSET
-        else:
-            expire_time = datetime.datetime.fromisoformat(_expire_time)
+        def _parse_created_time(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                created_time_type_0 = datetime.datetime.fromisoformat(data)
 
-        _state = d.pop("state", UNSET)
-        state: DataStoreState | Unset
-        if isinstance(_state, Unset):
-            state = UNSET
-        else:
-            state = DataStoreState(_state)
+                return created_time_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
 
-        id = d.pop("id", UNSET)
+        created_time = _parse_created_time(d.pop("createdTime", UNSET))
 
         data_store = cls(
-            path=path,
-            create_time=create_time,
-            expire_time=expire_time,
-            state=state,
-            id=id,
+            name=name,
+            created_time=created_time,
         )
 
-        data_store.additional_properties = d
         return data_store
-
-    @property
-    def additional_keys(self) -> list[str]:
-        return list(self.additional_properties.keys())
-
-    def __getitem__(self, key: str) -> Any:
-        return self.additional_properties[key]
-
-    def __setitem__(self, key: str, value: Any) -> None:
-        self.additional_properties[key] = value
-
-    def __delitem__(self, key: str) -> None:
-        del self.additional_properties[key]
-
-    def __contains__(self, key: str) -> bool:
-        return key in self.additional_properties

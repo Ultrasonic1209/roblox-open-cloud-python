@@ -9,7 +9,7 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.ocv1_data_stores_data_store import OCV1DataStoresDataStore
+    from ..models.data_store import DataStore
 
 
 T = TypeVar("T", bound="DatastoresListDatastoresAsyncResponse200")
@@ -46,11 +46,11 @@ class DatastoresListDatastoresAsyncResponse200:
             }
 
     Attributes:
-        data (list[OCV1DataStoresDataStore] | Unset): An array of data stores in the target experience.
+        data (list[DataStore] | Unset): An array of data stores in the target experience.
         next_page_cursor (None | str | Unset): Indicates that there is more data available in the requested result set.
     """
 
-    data: list[OCV1DataStoresDataStore] | Unset = UNSET
+    data: list[DataStore] | Unset = UNSET
     next_page_cursor: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -80,15 +80,15 @@ class DatastoresListDatastoresAsyncResponse200:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.ocv1_data_stores_data_store import OCV1DataStoresDataStore  # noqa: PLC0415
+        from ..models.data_store import DataStore  # noqa: PLC0415
 
         d = dict(src_dict)
         _data = d.pop("data", UNSET)
-        data: list[OCV1DataStoresDataStore] | Unset = UNSET
+        data: list[DataStore] | Unset = UNSET
         if _data is not UNSET:
             data = []
             for data_item_data in _data:
-                data_item = OCV1DataStoresDataStore.from_dict(data_item_data)
+                data_item = DataStore.from_dict(data_item_data)
 
                 data.append(data_item)
 

@@ -18,17 +18,16 @@ else:
             ) from None
 
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-engine-usability': {'apiKeyWithHttpService': True}, 'x-roblox-rate-limits': {'description': 'Data stores requests are subject to additional throttling limits described in the [Open Cloud guide for data stores](https://create.roblox.com/docs/cloud/guides/data-stores/throttling).', 'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 1000000}}, 'x-roblox-scopes': [{'name': 'universe-datastores.objects:create'}], 'x-roblox-docs': {'category': 'Data and memory stores', 'methodProperties': {'scopes': ['universe-datastores.objects:create']}, 'resource': {'$ref': '#/components/schemas/DataStoreEntry', 'name': 'DataStoreEntry'}}, 'x-roblox-stability': 'STABLE'}
+{'x-roblox-scopes': [{'name': 'universe-datastores.objects:create', 'description': 'Required for the data store.'}, {'name': 'universe-datastores.control:create', 'description': "Also required when the data store doesn't exist yet and the entry creates it."}], 'x-roblox-rate-limits': {'description': 'Data stores requests are subject to additional throttling limits described in the [Open Cloud guide for data stores](https://create.roblox.com/docs/cloud/guides/data-stores/throttling).', 'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 1000000}}, 'x-roblox-stability': 'STABLE', 'x-roblox-engine-usability': {'apiKeyWithHttpService': True}, 'x-roblox-primary-feature': 'Data and memory stores'}
 """
 
 
 from ...models.data_store_entry import DataStoreEntry
-from ...types import Unset
+from ...models.data_stores_google_rpc_status import DataStoresGoogleRpcStatus
 
 
 def _get_kwargs(
@@ -36,7 +35,7 @@ def _get_kwargs(
     data_store_id: str,
     *,
     body: DataStoreEntry,
-    id: str | Unset = UNSET,
+    id: str,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -63,19 +62,22 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> DataStoreEntry | None:
+def _parse_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> DataStoreEntry | DataStoresGoogleRpcStatus:
     if response.status_code == 200:
         response_200 = DataStoreEntry.from_dict(response.json())
 
         return response_200
 
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+    response_default = DataStoresGoogleRpcStatus.from_dict(response.json())
+
+    return response_default
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[DataStoreEntry]:
+def _build_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[DataStoreEntry | DataStoresGoogleRpcStatus]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -90,8 +92,8 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: DataStoreEntry,
-    id: str | Unset = UNSET,
-) -> Response[DataStoreEntry]:
+    id: str,
+) -> Response[DataStoreEntry | DataStoresGoogleRpcStatus]:
     """Create Data Store Entry
 
      Creates an entry with the provided ID and value.
@@ -101,7 +103,7 @@ def sync_detailed(
     Args:
         universe_id (str):
         data_store_id (str):
-        id (str | Unset):
+        id (str):
         body (DataStoreEntry): A key-value entry in a data store.
 
     Raises:
@@ -109,7 +111,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[DataStoreEntry]
+        Response[DataStoreEntry | DataStoresGoogleRpcStatus]
     """
 
     kwargs = _get_kwargs(
@@ -132,8 +134,8 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: DataStoreEntry,
-    id: str | Unset = UNSET,
-) -> DataStoreEntry | None:
+    id: str,
+) -> DataStoreEntry | DataStoresGoogleRpcStatus | None:
     """Create Data Store Entry
 
      Creates an entry with the provided ID and value.
@@ -143,7 +145,7 @@ def sync(
     Args:
         universe_id (str):
         data_store_id (str):
-        id (str | Unset):
+        id (str):
         body (DataStoreEntry): A key-value entry in a data store.
 
     Raises:
@@ -151,7 +153,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        DataStoreEntry
+        DataStoreEntry | DataStoresGoogleRpcStatus
     """
 
     return sync_detailed(
@@ -169,8 +171,8 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: DataStoreEntry,
-    id: str | Unset = UNSET,
-) -> Response[DataStoreEntry]:
+    id: str,
+) -> Response[DataStoreEntry | DataStoresGoogleRpcStatus]:
     """Create Data Store Entry
 
      Creates an entry with the provided ID and value.
@@ -180,7 +182,7 @@ async def asyncio_detailed(
     Args:
         universe_id (str):
         data_store_id (str):
-        id (str | Unset):
+        id (str):
         body (DataStoreEntry): A key-value entry in a data store.
 
     Raises:
@@ -188,7 +190,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[DataStoreEntry]
+        Response[DataStoreEntry | DataStoresGoogleRpcStatus]
     """
 
     kwargs = _get_kwargs(
@@ -209,8 +211,8 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: DataStoreEntry,
-    id: str | Unset = UNSET,
-) -> DataStoreEntry | None:
+    id: str,
+) -> DataStoreEntry | DataStoresGoogleRpcStatus | None:
     """Create Data Store Entry
 
      Creates an entry with the provided ID and value.
@@ -220,7 +222,7 @@ async def asyncio(
     Args:
         universe_id (str):
         data_store_id (str):
-        id (str | Unset):
+        id (str):
         body (DataStoreEntry): A key-value entry in a data store.
 
     Raises:
@@ -228,7 +230,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        DataStoreEntry
+        DataStoreEntry | DataStoresGoogleRpcStatus
     """
 
     return (

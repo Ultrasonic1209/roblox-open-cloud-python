@@ -23,7 +23,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response
 
 """
-{'x-roblox-scopes': [{'name': 'universe:write', 'description': 'Required for the universe in the path.'}, {'name': 'asset:read', 'description': 'Required.'}, {'name': 'asset:write', 'description': 'Required.'}], 'x-long-running-operation-parameters': {'metadata': {'$ref': '#/components/schemas/GenerateSpeechAssetMetadata'}, 'response': {'$ref': '#/components/schemas/GenerateSpeechAssetResponse'}}, 'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'SECOND', 'maxInPeriod': 4}, 'perOauth2Authorization': {'period': 'SECOND', 'maxInPeriod': 4}, 'perIp': {'period': 'SECOND', 'maxInPeriod': 4}}, 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}}
+{'x-roblox-scopes': [{'name': 'universe:write', 'description': 'Required for the universe in the path.'}, {'name': 'asset:read', 'description': 'Required.'}, {'name': 'asset:write', 'description': 'Required.'}], 'x-long-running-operation-parameters': {'metadata': {'$ref': '#/components/schemas/GenerateSpeechAssetMetadata'}, 'response': {'$ref': '#/components/schemas/GenerateSpeechAssetResponse'}}, 'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'SECOND', 'maxInPeriod': 4}, 'perOauth2Authorization': {'period': 'SECOND', 'maxInPeriod': 4}, 'perIp': {'period': 'SECOND', 'maxInPeriod': 4}}, 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-primary-feature': 'Assets'}
 """
 
 

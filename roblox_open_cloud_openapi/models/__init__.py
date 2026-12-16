@@ -141,6 +141,8 @@ from .benchmark_query import BenchmarkQuery
 from .benchmark_type import BenchmarkType
 from .benchmark_type_data import BenchmarkTypeData
 from .benchmark_type_data_percentile_map import BenchmarkTypeDataPercentileMap
+from .beta_feature_dto import BetaFeatureDto
+from .beta_feature_metadata_dto import BetaFeatureMetadataDto
 from .bill_details_response import BillDetailsResponse
 from .bill_status import BillStatus
 from .bill_summary import BillSummary
@@ -307,6 +309,7 @@ from .consumer_usage import ConsumerUsage
 from .content_message import ContentMessage
 from .core_content_transaction_api_error_response import CoreContentTransactionApiErrorResponse
 from .core_content_transaction_api_timestamp import CoreContentTransactionApiTimestamp
+from .create_beta_feature_request import CreateBetaFeatureRequest
 from .create_campaign_request import CreateCampaignRequest
 from .create_campaign_request_objective import CreateCampaignRequestObjective
 from .create_campaign_request_payment_type import CreateCampaignRequestPaymentType
@@ -337,10 +340,12 @@ from .create_matchmaking_server_attribute_definition_response import CreateMatch
 from .create_memory_store_queue_item_request import CreateMemoryStoreQueueItemRequest
 from .create_notification_string_request import CreateNotificationStringRequest
 from .create_notification_string_response import CreateNotificationStringResponse
+from .create_or_update_beta_feature_metadata_request import CreateOrUpdateBetaFeatureMetadataRequest
 from .create_payment_profile_response import CreatePaymentProfileResponse
 from .create_place_operation_request import CreatePlaceOperationRequest
 from .create_place_operation_response import CreatePlaceOperationResponse
 from .create_place_version_operation_response import CreatePlaceVersionOperationResponse
+from .create_plugin_metadata_request import CreatePluginMetadataRequest
 from .create_private_server_request import CreatePrivateServerRequest
 from .create_review_request import CreateReviewRequest
 from .create_save_request_type_0 import CreateSaveRequestType0
@@ -466,7 +471,10 @@ from .data_store_entry import DataStoreEntry
 from .data_store_entry_attributes import DataStoreEntryAttributes
 from .data_store_entry_state import DataStoreEntryState
 from .data_store_location import DataStoreLocation
-from .data_store_state import DataStoreState
+from .data_stores_data_store import DataStoresDataStore
+from .data_stores_data_store_state import DataStoresDataStoreState
+from .data_stores_google_protobuf_well_known_types_any import DataStoresGoogleProtobufWellKnownTypesAny
+from .data_stores_google_rpc_status import DataStoresGoogleRpcStatus
 from .datastores_list_datastores_async_response_200 import DatastoresListDatastoresAsyncResponse200
 from .decimal_type_0 import DecimalType0
 from .decline_group_join_request_request import DeclineGroupJoinRequestRequest
@@ -474,6 +482,7 @@ from .deep_copied_asset import DeepCopiedAsset
 from .default_grid_type_0 import DefaultGridType0
 from .default_icon_insight import DefaultIconInsight
 from .default_thumbnail_insight import DefaultThumbnailInsight
+from .delete_beta_features_request import DeleteBetaFeaturesRequest
 from .delete_custom_matchmaking_signal_response import DeleteCustomMatchmakingSignalResponse
 from .delete_dashboard_response import DeleteDashboardResponse
 from .delete_draft_request import DeleteDraftRequest
@@ -583,6 +592,8 @@ from .game_update_status import GameUpdateStatus
 from .game_update_status_place_update_statuses_type_0 import GameUpdateStatusPlaceUpdateStatusesType0
 from .game_vote_response import GameVoteResponse
 from .game_vote_response_api_array_response import GameVoteResponseApiArrayResponse
+from .generate_material_operation_response import GenerateMaterialOperationResponse
+from .generate_material_request import GenerateMaterialRequest
 from .generate_metrics_summary_request import GenerateMetricsSummaryRequest
 from .generate_metrics_summary_response import GenerateMetricsSummaryResponse
 from .generate_mock_server_signal_values_response import GenerateMockServerSignalValuesResponse
@@ -592,6 +603,7 @@ from .generate_speech_asset_request_generated_speech_style import GenerateSpeech
 from .generate_speech_asset_response import GenerateSpeechAssetResponse
 from .generate_user_thumbnail_metadata import GenerateUserThumbnailMetadata
 from .generate_user_thumbnail_response import GenerateUserThumbnailResponse
+from .generated_material import GeneratedMaterial
 from .generic_currency_response import GenericCurrencyResponse
 from .generic_signal_chart import GenericSignalChart
 from .generic_signal_data import GenericSignalData
@@ -614,6 +626,8 @@ from .get_experiment_operation_status_response import GetExperimentOperationStat
 from .get_experiment_response import GetExperimentResponse
 from .get_experiment_stats_response import GetExperimentStatsResponse
 from .get_feeds_response import GetFeedsResponse
+from .get_generate_material_operation_response import GetGenerateMaterialOperationResponse
+from .get_generate_material_request import GetGenerateMaterialRequest
 from .get_insight_response import GetInsightResponse
 from .get_insights_response import GetInsightsResponse
 from .get_instance_metadata import GetInstanceMetadata
@@ -652,6 +666,8 @@ from .get_session_places_with_versions_response import GetSessionPlacesWithVersi
 from .get_start_place_override_response import GetStartPlaceOverrideResponse
 from .get_status_request import GetStatusRequest
 from .get_update_status_response import GetUpdateStatusResponse
+from .get_upload_material_async_request import GetUploadMaterialAsyncRequest
+from .get_upload_material_async_response import GetUploadMaterialAsyncResponse
 from .get_v1_asset_to_category_response_200 import GetV1AssetToCategoryResponse200
 from .get_v1_asset_to_subcategory_response_200 import GetV1AssetToSubcategoryResponse200
 from .get_v1_asset_types_asset_type_agents_action_type import GetV1AssetTypesAssetTypeAgentsActionType
@@ -983,6 +999,8 @@ from .launch_update_request_place_id_to_versions_type_0 import LaunchUpdateReque
 from .launch_update_response import LaunchUpdateResponse
 from .link_type import LinkType
 from .list_advertisable_universes_response import ListAdvertisableUniversesResponse
+from .list_all_beta_features_response import ListAllBetaFeaturesResponse
+from .list_all_plugin_metadata_response import ListAllPluginMetadataResponse
 from .list_asset_quotas_response import ListAssetQuotasResponse
 from .list_asset_versions_response import ListAssetVersionsResponse
 from .list_billing_accounts_response import ListBillingAccountsResponse
@@ -1030,6 +1048,7 @@ from .list_place_matchmaking_scoring_configurations_response_place_scoring_confi
 from .list_restart_statuses_response import ListRestartStatusesResponse
 from .list_restart_statuses_response_restart_statuses_type_0 import ListRestartStatusesResponseRestartStatusesType0
 from .list_revisions_response import ListRevisionsResponse
+from .list_scheduled_notifications_response import ListScheduledNotificationsResponse
 from .list_value import ListValue
 from .literal_value_dto import LiteralValueDto
 from .log_message import LogMessage
@@ -1084,6 +1103,7 @@ from .matchmaking_server_attribute_definition import MatchmakingServerAttributeD
 from .matchmaking_signal_curve_type import MatchmakingSignalCurveType
 from .matchmaking_signal_type import MatchmakingSignalType
 from .matchmaking_signal_weight_configuration import MatchmakingSignalWeightConfiguration
+from .material_generation_service_operation_status import MaterialGenerationServiceOperationStatus
 from .mde_operation import MdeOperation
 from .mde_result import MdeResult
 from .memory_store_flush_operation import MemoryStoreFlushOperation
@@ -1123,7 +1143,6 @@ from .object_mesh_summary_type_0 import ObjectMeshSummaryType0
 from .objective_option import ObjectiveOption
 from .objective_option_audience_types_item import ObjectiveOptionAudienceTypesItem
 from .objective_option_objective import ObjectiveOptionObjective
-from .ocv1_data_stores_data_store import OCV1DataStoresDataStore
 from .onboarding_funnel_data import OnboardingFunnelData
 from .open_cloud_error_of_custom_dashboard_error import OpenCloudErrorOfCustomDashboardError
 from .open_cloud_error_of_custom_dashboard_error_details import OpenCloudErrorOfCustomDashboardErrorDetails
@@ -1230,6 +1249,12 @@ from .player_feedback_example_section import PlayerFeedbackExampleSection
 from .player_feedback_examples import PlayerFeedbackExamples
 from .player_generated_reviews_service_error_response import PlayerGeneratedReviewsServiceErrorResponse
 from .player_numerical_signal_configuration import PlayerNumericalSignalConfiguration
+from .plugin_metadata_dto import PluginMetadataDto
+from .plugin_permission_response import PluginPermissionResponse
+from .plugin_permission_response_collection import PluginPermissionResponseCollection
+from .plugin_permission_response_collection_paginated_response import (
+    PluginPermissionResponseCollectionPaginatedResponse,
+)
 from .plugin_response import PluginResponse
 from .plugin_response_api_list_response import PluginResponseApiListResponse
 from .post_legacy_badges_v1_universes_universe_id_badges_body import PostLegacyBadgesV1UniversesUniverseIdBadgesBody
@@ -1298,6 +1323,7 @@ from .price import Price
 from .price_information_struct import PriceInformationStruct
 from .pricing_feature import PricingFeature
 from .pricing_model import PricingModel
+from .private_server_group_response import PrivateServerGroupResponse
 from .private_server_invite_response_type import PrivateServerInviteResponseType
 from .private_server_permissions_response import PrivateServerPermissionsResponse
 from .private_server_player_response import PrivateServerPlayerResponse
@@ -2167,18 +2193,6 @@ from .roblox_authentication_api_models_request_external_access_request_additiona
 from .roblox_authentication_api_models_request_external_access_request_identity_provider_platform_type import (
     RobloxAuthenticationApiModelsRequestExternalAccessRequestIdentityProviderPlatformType,
 )
-from .roblox_authentication_api_models_request_external_login_and_link_request import (
-    RobloxAuthenticationApiModelsRequestExternalLoginAndLinkRequest,
-)
-from .roblox_authentication_api_models_request_external_login_and_link_request_additional_info_payload import (
-    RobloxAuthenticationApiModelsRequestExternalLoginAndLinkRequestAdditionalInfoPayload,
-)
-from .roblox_authentication_api_models_request_external_login_and_link_request_ctype import (
-    RobloxAuthenticationApiModelsRequestExternalLoginAndLinkRequestCtype,
-)
-from .roblox_authentication_api_models_request_external_login_and_link_request_identity_provider_platform_type import (
-    RobloxAuthenticationApiModelsRequestExternalLoginAndLinkRequestIdentityProviderPlatformType,
-)
 from .roblox_authentication_api_models_request_external_login_request import (
     RobloxAuthenticationApiModelsRequestExternalLoginRequest,
 )
@@ -2187,24 +2201,6 @@ from .roblox_authentication_api_models_request_external_login_request_additional
 )
 from .roblox_authentication_api_models_request_external_login_request_identity_provider import (
     RobloxAuthenticationApiModelsRequestExternalLoginRequestIdentityProvider,
-)
-from .roblox_authentication_api_models_request_external_signup_request import (
-    RobloxAuthenticationApiModelsRequestExternalSignupRequest,
-)
-from .roblox_authentication_api_models_request_external_signup_request_additional_info_payload import (
-    RobloxAuthenticationApiModelsRequestExternalSignupRequestAdditionalInfoPayload,
-)
-from .roblox_authentication_api_models_request_external_signup_request_identity_provider_platform_type import (
-    RobloxAuthenticationApiModelsRequestExternalSignupRequestIdentityProviderPlatformType,
-)
-from .roblox_authentication_api_models_request_external_unlink_request import (
-    RobloxAuthenticationApiModelsRequestExternalUnlinkRequest,
-)
-from .roblox_authentication_api_models_request_external_unlink_request_additional_info_payload import (
-    RobloxAuthenticationApiModelsRequestExternalUnlinkRequestAdditionalInfoPayload,
-)
-from .roblox_authentication_api_models_request_external_unlink_request_identity_provider_platform_type import (
-    RobloxAuthenticationApiModelsRequestExternalUnlinkRequestIdentityProviderPlatformType,
 )
 from .roblox_authentication_api_models_request_finish_ar_pre_auth_passkey_registration_request import (
     RobloxAuthenticationApiModelsRequestFinishARPreAuthPasskeyRegistrationRequest,
@@ -2318,9 +2314,6 @@ from .roblox_authentication_api_models_signup_request_signup_type import (
     RobloxAuthenticationApiModelsSignupRequestSignupType,
 )
 from .roblox_authentication_api_models_signup_response import RobloxAuthenticationApiModelsSignupResponse
-from .roblox_authentication_api_models_social_authentication_disconnect_request import (
-    RobloxAuthenticationApiModelsSocialAuthenticationDisconnectRequest,
-)
 from .roblox_authentication_api_models_social_providers_response import (
     RobloxAuthenticationApiModelsSocialProvidersResponse,
 )
@@ -4187,6 +4180,11 @@ from .schedule_experiment_request import ScheduleExperimentRequest
 from .schedule_experiment_response import ScheduleExperimentResponse
 from .scheduled_config_entry import ScheduledConfigEntry
 from .scheduled_config_response import ScheduledConfigResponse
+from .scheduled_notification_join_experience import ScheduledNotificationJoinExperience
+from .scheduled_notification_parameter_value import ScheduledNotificationParameterValue
+from .scheduled_notification_payload import ScheduledNotificationPayload
+from .scheduled_notification_payload_parameters_type_0 import ScheduledNotificationPayloadParametersType0
+from .scheduled_notification_resource import ScheduledNotificationResource
 from .search_audio_type_model import SearchAudioTypeModel
 from .search_category_type import SearchCategoryType
 from .search_creator_store_assets_request_type_0 import SearchCreatorStoreAssetsRequestType0
@@ -4261,6 +4259,8 @@ from .targeting_regions_item import TargetingRegionsItem
 from .tax_id import TaxId
 from .tax_id_type import TaxIdType
 from .test_start_place_override_response import TestStartPlaceOverrideResponse
+from .text_to_image_public_error import TextToImagePublicError
+from .text_to_image_public_error_code import TextToImagePublicErrorCode
 from .text_to_speech_service_operation import TextToSpeechServiceOperation
 from .text_to_speech_service_operation_metadata import TextToSpeechServiceOperationMetadata
 from .text_to_speech_service_operation_response import TextToSpeechServiceOperationResponse
@@ -4318,6 +4318,7 @@ from .universe_transaction_status_response import UniverseTransactionStatusRespo
 from .universe_visibility import UniverseVisibility
 from .update_account_request import UpdateAccountRequest
 from .update_account_response import UpdateAccountResponse
+from .update_beta_feature_request import UpdateBetaFeatureRequest
 from .update_budget import UpdateBudget
 from .update_campaign_ad_request import UpdateCampaignAdRequest
 from .update_campaign_ad_request_status import UpdateCampaignAdRequestStatus
@@ -4351,9 +4352,12 @@ from .update_matchmaking_server_attribute_definition_response import UpdateMatch
 from .update_notification_string_request import UpdateNotificationStringRequest
 from .update_place_version_notes_request import UpdatePlaceVersionNotesRequest
 from .update_place_version_notes_response import UpdatePlaceVersionNotesResponse
+from .update_plugin_metadata_request import UpdatePluginMetadataRequest
 from .update_schedule import UpdateSchedule
 from .update_thumbnail_personalization_request import UpdateThumbnailPersonalizationRequest
 from .update_universe_regex_http_request import UpdateUniverseRegexHttpRequest
+from .upload_material_async_request import UploadMaterialAsyncRequest
+from .upload_material_async_response import UploadMaterialAsyncResponse
 from .upload_status import UploadStatus
 from .upload_thumbnail_status import UploadThumbnailStatus
 from .upload_thumbnails_response import UploadThumbnailsResponse
@@ -4370,6 +4374,7 @@ from .user import User
 from .user_game_vote_request import UserGameVoteRequest
 from .user_game_vote_response import UserGameVoteResponse
 from .user_notification import UserNotification
+from .user_notification_opt_in_response import UserNotificationOptInResponse
 from .user_notification_payload import UserNotificationPayload
 from .user_notification_payload_analytics_data import UserNotificationPayloadAnalyticsData
 from .user_notification_payload_join_experience import UserNotificationPayloadJoinExperience
@@ -4503,6 +4508,8 @@ __all__ = (
     "BenchmarkType",
     "BenchmarkTypeData",
     "BenchmarkTypeDataPercentileMap",
+    "BetaFeatureDto",
+    "BetaFeatureMetadataDto",
     "BillDetailsResponse",
     "BillingAccount",
     "BillingAccountLimits",
@@ -4645,6 +4652,7 @@ __all__ = (
     "ContentMessage",
     "CoreContentTransactionApiErrorResponse",
     "CoreContentTransactionApiTimestamp",
+    "CreateBetaFeatureRequest",
     "CreateCampaignRequest",
     "CreateCampaignRequestObjective",
     "CreateCampaignRequestPaymentType",
@@ -4671,10 +4679,12 @@ __all__ = (
     "CreateMemoryStoreQueueItemRequest",
     "CreateNotificationStringRequest",
     "CreateNotificationStringResponse",
+    "CreateOrUpdateBetaFeatureMetadataRequest",
     "CreatePaymentProfileResponse",
     "CreatePlaceOperationRequest",
     "CreatePlaceOperationResponse",
     "CreatePlaceVersionOperationResponse",
+    "CreatePluginMetadataRequest",
     "CreatePrivateServerRequest",
     "CreateReviewRequest",
     "CreateSaveRequestType0",
@@ -4792,14 +4802,18 @@ __all__ = (
     "DataStoreEntryAttributes",
     "DataStoreEntryState",
     "DataStoreLocation",
+    "DataStoresDataStore",
+    "DataStoresDataStoreState",
+    "DataStoresGoogleProtobufWellKnownTypesAny",
+    "DataStoresGoogleRpcStatus",
     "DatastoresListDatastoresAsyncResponse200",
-    "DataStoreState",
     "DecimalType0",
     "DeclineGroupJoinRequestRequest",
     "DeepCopiedAsset",
     "DefaultGridType0",
     "DefaultIconInsight",
     "DefaultThumbnailInsight",
+    "DeleteBetaFeaturesRequest",
     "DeleteCustomMatchmakingSignalResponse",
     "DeleteDashboardResponse",
     "DeleteDraftRequest",
@@ -4907,6 +4921,9 @@ __all__ = (
     "GameUpdateStatusPlaceUpdateStatusesType0",
     "GameVoteResponse",
     "GameVoteResponseApiArrayResponse",
+    "GeneratedMaterial",
+    "GenerateMaterialOperationResponse",
+    "GenerateMaterialRequest",
     "GenerateMetricsSummaryRequest",
     "GenerateMetricsSummaryResponse",
     "GenerateMockServerSignalValuesResponse",
@@ -4938,6 +4955,8 @@ __all__ = (
     "GetExperimentResponse",
     "GetExperimentStatsResponse",
     "GetFeedsResponse",
+    "GetGenerateMaterialOperationResponse",
+    "GetGenerateMaterialRequest",
     "GetInsightResponse",
     "GetInsightsResponse",
     "GetInstanceMetadata",
@@ -4968,6 +4987,8 @@ __all__ = (
     "GetStartPlaceOverrideResponse",
     "GetStatusRequest",
     "GetUpdateStatusResponse",
+    "GetUploadMaterialAsyncRequest",
+    "GetUploadMaterialAsyncResponse",
     "GetV1AssetsAssetIdBundlesLimit",
     "GetV1AssetsAssetIdBundlesSortOrder",
     "GetV1AssetsFormat",
@@ -5227,6 +5248,8 @@ __all__ = (
     "LaunchUpdateResponse",
     "LinkType",
     "ListAdvertisableUniversesResponse",
+    "ListAllBetaFeaturesResponse",
+    "ListAllPluginMetadataResponse",
     "ListAssetQuotasResponse",
     "ListAssetVersionsResponse",
     "ListBillingAccountsResponse",
@@ -5272,6 +5295,7 @@ __all__ = (
     "ListRestartStatusesResponse",
     "ListRestartStatusesResponseRestartStatusesType0",
     "ListRevisionsResponse",
+    "ListScheduledNotificationsResponse",
     "ListValue",
     "LiteralValueDto",
     "LogMessage",
@@ -5324,6 +5348,7 @@ __all__ = (
     "MatchmakingSignalCurveType",
     "MatchmakingSignalType",
     "MatchmakingSignalWeightConfiguration",
+    "MaterialGenerationServiceOperationStatus",
     "MdeOperation",
     "MdeResult",
     "MemoryStoreFlushOperation",
@@ -5361,7 +5386,6 @@ __all__ = (
     "ObjectiveOptionAudienceTypesItem",
     "ObjectiveOptionObjective",
     "ObjectMeshSummaryType0",
-    "OCV1DataStoresDataStore",
     "OnboardingFunnelData",
     "OpenCloudErrorOfCustomDashboardError",
     "OpenCloudErrorOfCustomDashboardErrorDetails",
@@ -5456,6 +5480,10 @@ __all__ = (
     "PlaySession",
     "PlaySessionQueryRequest",
     "PlaySessionQueryResponse",
+    "PluginMetadataDto",
+    "PluginPermissionResponse",
+    "PluginPermissionResponseCollection",
+    "PluginPermissionResponseCollectionPaginatedResponse",
     "PluginResponse",
     "PluginResponseApiListResponse",
     "PostLegacyBadgesV1UniversesUniverseIdBadgesBody",
@@ -5496,6 +5524,7 @@ __all__ = (
     "PriceInformationStruct",
     "PricingFeature",
     "PricingModel",
+    "PrivateServerGroupResponse",
     "PrivateServerInviteResponseType",
     "PrivateServerPermissionsResponse",
     "PrivateServerPlayerResponse",
@@ -5937,19 +5966,9 @@ __all__ = (
     "RobloxAuthenticationApiModelsRequestExternalAccessRequest",
     "RobloxAuthenticationApiModelsRequestExternalAccessRequestAdditionalInfoPayload",
     "RobloxAuthenticationApiModelsRequestExternalAccessRequestIdentityProviderPlatformType",
-    "RobloxAuthenticationApiModelsRequestExternalLoginAndLinkRequest",
-    "RobloxAuthenticationApiModelsRequestExternalLoginAndLinkRequestAdditionalInfoPayload",
-    "RobloxAuthenticationApiModelsRequestExternalLoginAndLinkRequestCtype",
-    "RobloxAuthenticationApiModelsRequestExternalLoginAndLinkRequestIdentityProviderPlatformType",
     "RobloxAuthenticationApiModelsRequestExternalLoginRequest",
     "RobloxAuthenticationApiModelsRequestExternalLoginRequestAdditionalData",
     "RobloxAuthenticationApiModelsRequestExternalLoginRequestIdentityProvider",
-    "RobloxAuthenticationApiModelsRequestExternalSignupRequest",
-    "RobloxAuthenticationApiModelsRequestExternalSignupRequestAdditionalInfoPayload",
-    "RobloxAuthenticationApiModelsRequestExternalSignupRequestIdentityProviderPlatformType",
-    "RobloxAuthenticationApiModelsRequestExternalUnlinkRequest",
-    "RobloxAuthenticationApiModelsRequestExternalUnlinkRequestAdditionalInfoPayload",
-    "RobloxAuthenticationApiModelsRequestExternalUnlinkRequestIdentityProviderPlatformType",
     "RobloxAuthenticationApiModelsRequestFinishARPreAuthPasskeyRegistrationRequest",
     "RobloxAuthenticationApiModelsRequestFinishPasskeyRegistrationRequest",
     "RobloxAuthenticationApiModelsRequestIdentityVerificationLoginRequest",
@@ -5990,7 +6009,6 @@ __all__ = (
     "RobloxAuthenticationApiModelsSignupRequestGender",
     "RobloxAuthenticationApiModelsSignupRequestSignupType",
     "RobloxAuthenticationApiModelsSignupResponse",
-    "RobloxAuthenticationApiModelsSocialAuthenticationDisconnectRequest",
     "RobloxAuthenticationApiModelsSocialProvidersResponse",
     "RobloxAuthenticationApiModelsTwoStepVerificationSentResponse",
     "RobloxAuthenticationApiModelsTwoStepVerificationSentResponseMediaType",
@@ -6851,6 +6869,11 @@ __all__ = (
     "Schedule",
     "ScheduledConfigEntry",
     "ScheduledConfigResponse",
+    "ScheduledNotificationJoinExperience",
+    "ScheduledNotificationParameterValue",
+    "ScheduledNotificationPayload",
+    "ScheduledNotificationPayloadParametersType0",
+    "ScheduledNotificationResource",
     "ScheduleExperimentRequest",
     "ScheduleExperimentResponse",
     "SearchAudioTypeModel",
@@ -6927,6 +6950,8 @@ __all__ = (
     "TaxId",
     "TaxIdType",
     "TestStartPlaceOverrideResponse",
+    "TextToImagePublicError",
+    "TextToImagePublicErrorCode",
     "TextToSpeechServiceOperation",
     "TextToSpeechServiceOperationMetadata",
     "TextToSpeechServiceOperationResponse",
@@ -6984,6 +7009,7 @@ __all__ = (
     "UniverseVisibility",
     "UpdateAccountRequest",
     "UpdateAccountResponse",
+    "UpdateBetaFeatureRequest",
     "UpdateBudget",
     "UpdateCampaignAdRequest",
     "UpdateCampaignAdRequestStatus",
@@ -7013,9 +7039,12 @@ __all__ = (
     "UpdateNotificationStringRequest",
     "UpdatePlaceVersionNotesRequest",
     "UpdatePlaceVersionNotesResponse",
+    "UpdatePluginMetadataRequest",
     "UpdateSchedule",
     "UpdateThumbnailPersonalizationRequest",
     "UpdateUniverseRegexHttpRequest",
+    "UploadMaterialAsyncRequest",
+    "UploadMaterialAsyncResponse",
     "UploadStatus",
     "UploadThumbnailsResponse",
     "UploadThumbnailsResponseFileToOperationIdDict",
@@ -7030,6 +7059,7 @@ __all__ = (
     "UserGameVoteRequest",
     "UserGameVoteResponse",
     "UserNotification",
+    "UserNotificationOptInResponse",
     "UserNotificationPayload",
     "UserNotificationPayloadAnalyticsData",
     "UserNotificationPayloadJoinExperience",

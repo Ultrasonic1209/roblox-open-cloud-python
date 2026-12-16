@@ -18,15 +18,15 @@ else:
             ) from None
 
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-engine-usability': {'apiKeyWithHttpService': True}, 'x-roblox-rate-limits': {'description': 'Data stores requests are subject to additional throttling limits described in the [Open Cloud guide for data stores](https://create.roblox.com/docs/cloud/guides/data-stores/throttling).', 'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 1000000}}, 'x-roblox-scopes': [{'name': 'universe-datastores.control:list', 'targetResourceSpecifier': 'universes', 'firstPartyOAuthOnly': True}, {'name': 'universe-datastores.control:list', 'firstPartyOAuthOnly': True}], 'x-roblox-docs': {'category': 'Data and memory stores', 'methodProperties': {'scopes': ['universe-datastores.control:list']}, 'resource': {'$ref': '#/components/schemas/DataStore', 'name': 'DataStore'}}, 'x-roblox-stability': 'STABLE', 'x-roblox-alternative-for': [{'httpMethod': 'GET', 'path': '/datastores/v1/universes/{universeId}/standard-datastores', 'hostname': 'apis.roblox.com'}]}
+{'x-roblox-rate-limits': {'description': 'Data stores requests are subject to additional throttling limits described in the [Open Cloud guide for data stores](https://create.roblox.com/docs/cloud/guides/data-stores/throttling).', 'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 1000000}}, 'x-roblox-stability': 'STABLE', 'x-roblox-scopes': [{'name': 'universe-datastores.control:list', 'targetResourceSpecifier': 'universes', 'firstPartyOAuthOnly': True}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': True}, 'x-roblox-primary-feature': 'Data and memory stores', 'x-roblox-alternative-for': [{'httpMethod': 'GET', 'path': '/datastores/v1/universes/{universeId}/standard-datastores', 'hostname': 'apis.roblox.com'}]}
 """
 
 
+from ...models.data_stores_google_rpc_status import DataStoresGoogleRpcStatus
 from ...models.list_data_stores_response import ListDataStoresResponse
 from ...types import Unset
 
@@ -63,21 +63,22 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> ListDataStoresResponse | None:
+def _parse_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> DataStoresGoogleRpcStatus | ListDataStoresResponse:
     if response.status_code == 200:
         response_200 = ListDataStoresResponse.from_dict(response.json())
 
         return response_200
 
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+    response_default = DataStoresGoogleRpcStatus.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[ListDataStoresResponse]:
+) -> Response[DataStoresGoogleRpcStatus | ListDataStoresResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -94,7 +95,7 @@ def sync_detailed(
     page_token: str | Unset = UNSET,
     filter_: str | Unset = UNSET,
     show_deleted: bool | Unset = UNSET,
-) -> Response[ListDataStoresResponse]:
+) -> Response[DataStoresGoogleRpcStatus | ListDataStoresResponse]:
     """List Data Stores
 
      Returns a list of data stores.
@@ -110,14 +111,14 @@ def sync_detailed(
         max_page_size (int | Unset):
         page_token (str | Unset):
         filter_ (str | Unset):
-        show_deleted (bool | Unset):  Example: True.
+        show_deleted (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ListDataStoresResponse]
+        Response[DataStoresGoogleRpcStatus | ListDataStoresResponse]
     """
 
     kwargs = _get_kwargs(
@@ -143,7 +144,7 @@ def sync(
     page_token: str | Unset = UNSET,
     filter_: str | Unset = UNSET,
     show_deleted: bool | Unset = UNSET,
-) -> ListDataStoresResponse | None:
+) -> DataStoresGoogleRpcStatus | ListDataStoresResponse | None:
     """List Data Stores
 
      Returns a list of data stores.
@@ -159,14 +160,14 @@ def sync(
         max_page_size (int | Unset):
         page_token (str | Unset):
         filter_ (str | Unset):
-        show_deleted (bool | Unset):  Example: True.
+        show_deleted (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ListDataStoresResponse
+        DataStoresGoogleRpcStatus | ListDataStoresResponse
     """
 
     return sync_detailed(
@@ -187,7 +188,7 @@ async def asyncio_detailed(
     page_token: str | Unset = UNSET,
     filter_: str | Unset = UNSET,
     show_deleted: bool | Unset = UNSET,
-) -> Response[ListDataStoresResponse]:
+) -> Response[DataStoresGoogleRpcStatus | ListDataStoresResponse]:
     """List Data Stores
 
      Returns a list of data stores.
@@ -203,14 +204,14 @@ async def asyncio_detailed(
         max_page_size (int | Unset):
         page_token (str | Unset):
         filter_ (str | Unset):
-        show_deleted (bool | Unset):  Example: True.
+        show_deleted (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ListDataStoresResponse]
+        Response[DataStoresGoogleRpcStatus | ListDataStoresResponse]
     """
 
     kwargs = _get_kwargs(
@@ -234,7 +235,7 @@ async def asyncio(
     page_token: str | Unset = UNSET,
     filter_: str | Unset = UNSET,
     show_deleted: bool | Unset = UNSET,
-) -> ListDataStoresResponse | None:
+) -> DataStoresGoogleRpcStatus | ListDataStoresResponse | None:
     """List Data Stores
 
      Returns a list of data stores.
@@ -250,14 +251,14 @@ async def asyncio(
         max_page_size (int | Unset):
         page_token (str | Unset):
         filter_ (str | Unset):
-        show_deleted (bool | Unset):  Example: True.
+        show_deleted (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ListDataStoresResponse
+        DataStoresGoogleRpcStatus | ListDataStoresResponse
     """
 
     return (

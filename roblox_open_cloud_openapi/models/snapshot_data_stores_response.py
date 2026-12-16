@@ -19,7 +19,7 @@ class SnapshotDataStoresResponse:
 
         Attributes:
             new_snapshot_taken (bool | Unset): Whether a new snapshot was taken by this operation.
-                (Only one snapshot can be taken per experience per UTC day.) Example: True.
+                (Only one snapshot can be taken per experience per UTC day.)
             latest_snapshot_time (datetime.datetime | Unset): The time of the latest snapshot after the operation
                 (regardless of
                 whether a new snapshot was created). This time is always returned in UTC. Example: 2023-07-05T12:34:56Z.

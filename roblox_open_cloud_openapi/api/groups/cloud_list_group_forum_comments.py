@@ -23,7 +23,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-scopes': [{'name': 'group-forum:read', 'targetResourceSpecifier': ''}, {'name': 'group-forum:read'}], 'x-roblox-docs': {'category': 'Users and groups', 'methodProperties': {'scopes': ['group-forum:read']}, 'resource': {'$ref': '#/components/schemas/GroupForumComment', 'name': 'GroupForumComment'}}, 'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 150}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 30}}}
+{'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-scopes': [{'name': 'group-forum:read', 'targetResourceSpecifier': ''}, {'name': 'group-forum:read'}], 'x-roblox-docs': {'category': 'Users and groups', 'methodProperties': {'scopes': ['group-forum:read']}, 'resource': {'$ref': '#/components/schemas/GroupForumComment', 'name': 'GroupForumComment'}}, 'x-roblox-stability': 'BETA', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 150}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 30}}, 'x-roblox-primary-feature': 'Groups'}
 """
 
 
