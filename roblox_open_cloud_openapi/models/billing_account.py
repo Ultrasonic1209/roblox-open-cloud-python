@@ -27,7 +27,8 @@ T = TypeVar("T", bound="BillingAccount")
 class BillingAccount:
     """
     Attributes:
-        ad_credit_balance_micros (str | Unset): Available ad credit balance in micro-USD, as a decimal string.
+        ad_credit_balance_micros (str | Unset): Ad credit balance in micro-USD, as a decimal string. A negative balance
+            reduces the credit available from your next purchase.
         create_time (datetime.datetime | Unset): The time the account was created, as an RFC 3339 UTC timestamp.
         creator (AdsManagementApiCreator | Unset):
         display_name (str | Unset): The human-readable name of the account.

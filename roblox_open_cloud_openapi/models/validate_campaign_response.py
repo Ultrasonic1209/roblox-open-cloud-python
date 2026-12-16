@@ -24,7 +24,8 @@ class ValidateCampaignResponse:
             Empty when valid.
         valid (bool): Whether CreateCampaign would accept this request.
         warnings (list[Reason]): Non-blocking notes about the request.
-        resolved_billing_account_id (str | Unset): The billing account the campaign would be created in.
+        resolved_billing_account_id (str | Unset): The billing account the campaign would be created in. Omitted when
+            targetUniverseId isn't owned by the group that owns the billing account.
     """
 
     errors: list[PublicError]

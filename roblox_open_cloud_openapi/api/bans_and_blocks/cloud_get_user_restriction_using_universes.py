@@ -23,11 +23,11 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response
 
 """
-{'x-roblox-engine-usability': {'apiKeyWithHttpService': True}, 'x-roblox-rate-limits': {'description': 'User Restrictions are subject to the additional rate limits, applied per universe\n\n* Get User Restriction: 50 req/s\n* List User Restrictions: 50 req/s\n* Update User Restrictions: 10 req/s\n* List User Restriction Logs: 50 req/s\n\nAdditionally, we impose the following rate limit for the same user within a universe:\n\n* Update User Restriction: 2 req/min\n\nFor example, Update User Restriction may not be called for user 123 more than twice every minute.', 'perApiKeyOwner': {'period': 'SECOND', 'maxInPeriod': 150}, 'perOauth2Authorization': {'period': 'SECOND', 'maxInPeriod': 30}}, 'x-roblox-scopes': [{'name': 'universe.user-restriction:read', 'targetResourceSpecifier': 'universes'}, {'name': 'universe.user-restriction:read'}], 'x-roblox-docs': {'category': 'Users and groups', 'methodProperties': {'scopes': ['universe.user-restriction:read']}, 'resource': {'$ref': '#/components/schemas/UserRestriction', 'name': 'UserRestriction'}}, 'x-roblox-stability': 'BETA'}
+{'x-roblox-rate-limits': {'description': 'User Restrictions are subject to the additional rate limits, applied per universe\n\n* Get User Restriction: 50 req/s\n* List User Restrictions: 50 req/s\n* Update User Restrictions: 10 req/s\n* List User Restriction Logs: 50 req/s\n\nAdditionally, we impose the following rate limit for the same user within a universe:\n\n* Update User Restriction: 10 req/5 min\n\nFor example, Update User Restriction may not be called for user 123 more than ten times every five minutes.\nThis is distinct from a rate limit of one call per 30 seconds, since it allows for occasional bursts of activity.', 'perApiKeyOwner': {'period': 'SECOND', 'maxInPeriod': 150}, 'perOauth2Authorization': {'period': 'SECOND', 'maxInPeriod': 30}}, 'x-roblox-stability': 'BETA', 'x-roblox-scopes': [{'name': 'universe.user-restriction:read', 'targetResourceSpecifier': 'universes'}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': True}}
 """
 
 
-from ...models.user_restriction import UserRestriction
+from ...models.roblox_open_cloud_cloud_v2_user_restriction import RobloxOpenCloudCloudV2UserRestriction
 
 
 def _get_kwargs(
@@ -46,9 +46,11 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> UserRestriction | None:
+def _parse_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> RobloxOpenCloudCloudV2UserRestriction | None:
     if response.status_code == 200:
-        response_200 = UserRestriction.from_dict(response.json())
+        response_200 = RobloxOpenCloudCloudV2UserRestriction.from_dict(response.json())
 
         return response_200
 
@@ -58,7 +60,9 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[UserRestriction]:
+def _build_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[RobloxOpenCloudCloudV2UserRestriction]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -72,7 +76,7 @@ def sync_detailed(
     user_restriction_id: str,
     *,
     client: AuthenticatedClient,
-) -> Response[UserRestriction]:
+) -> Response[RobloxOpenCloudCloudV2UserRestriction]:
     """Get User Restriction
 
      Get the user restriction.
@@ -86,7 +90,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[UserRestriction]
+        Response[RobloxOpenCloudCloudV2UserRestriction]
     """
 
     kwargs = _get_kwargs(
@@ -106,7 +110,7 @@ def sync(
     user_restriction_id: str,
     *,
     client: AuthenticatedClient,
-) -> UserRestriction | None:
+) -> RobloxOpenCloudCloudV2UserRestriction | None:
     """Get User Restriction
 
      Get the user restriction.
@@ -120,7 +124,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        UserRestriction
+        RobloxOpenCloudCloudV2UserRestriction
     """
 
     return sync_detailed(
@@ -135,7 +139,7 @@ async def asyncio_detailed(
     user_restriction_id: str,
     *,
     client: AuthenticatedClient,
-) -> Response[UserRestriction]:
+) -> Response[RobloxOpenCloudCloudV2UserRestriction]:
     """Get User Restriction
 
      Get the user restriction.
@@ -149,7 +153,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[UserRestriction]
+        Response[RobloxOpenCloudCloudV2UserRestriction]
     """
 
     kwargs = _get_kwargs(
@@ -167,7 +171,7 @@ async def asyncio(
     user_restriction_id: str,
     *,
     client: AuthenticatedClient,
-) -> UserRestriction | None:
+) -> RobloxOpenCloudCloudV2UserRestriction | None:
     """Get User Restriction
 
      Get the user restriction.
@@ -181,7 +185,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        UserRestriction
+        RobloxOpenCloudCloudV2UserRestriction
     """
 
     return (

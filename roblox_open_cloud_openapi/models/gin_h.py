@@ -6,13 +6,11 @@ from typing import Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-T = TypeVar("T", bound="UserRestrictionLogModeratorGameServerScript")
+T = TypeVar("T", bound="GinH")
 
 
 @_attrs_define
-class UserRestrictionLogModeratorGameServerScript:
-    """Represents a user-written Lua script executed on game server."""
-
+class GinH:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -25,10 +23,10 @@ class UserRestrictionLogModeratorGameServerScript:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        user_restriction_log_moderator_game_server_script = cls()
+        gin_h = cls()
 
-        user_restriction_log_moderator_game_server_script.additional_properties = d
-        return user_restriction_log_moderator_game_server_script
+        gin_h.additional_properties = d
+        return gin_h
 
     @property
     def additional_keys(self) -> list[str]:

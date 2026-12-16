@@ -5,59 +5,63 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
-from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.user_restriction_log_moderator import UserRestrictionLogModerator
-    from ..models.user_restriction_log_restriction_type import UserRestrictionLogRestrictionType
+    from ..models.roblox_open_cloud_cloud_v2_user_restriction_log_types_moderator import (
+        RobloxOpenCloudCloudV2UserRestrictionLogTypesModerator,
+    )
+    from ..models.roblox_open_cloud_cloud_v2_user_restriction_log_types_restriction_type import (
+        RobloxOpenCloudCloudV2UserRestrictionLogTypesRestrictionType,
+    )
 
 
-T = TypeVar("T", bound="UserRestrictionLog")
+T = TypeVar("T", bound="RobloxOpenCloudCloudV2UserRestrictionLog")
 
 
 @_attrs_define
-class UserRestrictionLog:
+class RobloxOpenCloudCloudV2UserRestrictionLog:
     """An entity capturing a state change on a type of restriction.
 
     Attributes:
-        user (str | Unset): The user to which this restriction update is applied. Example: users/156.
+        user (str | Unset): The user to which this restriction update is applied.
         place (str | Unset): The place in which a user restriction was explicitly updated.
             This field is empty if the log captures a state change applied on the
-            universe level. Example: places/456.
-        moderator (UserRestrictionLogModerator | Unset): An entity capturing the author of a state change.
-        create_time (datetime.datetime | Unset): When the change happened. Example: 2023-07-05T12:34:56Z.
+            universe level.
+        moderator (RobloxOpenCloudCloudV2UserRestrictionLogTypesModerator | Unset): An entity capturing the author of a
+            state change.
+        create_time (datetime.datetime | Unset): When the change happened.
         active (bool | Unset): Whether the restriction was active after the action
-            represented by this log. Example: True.
-        start_time (datetime.datetime | Unset): The start time of the restriction. Example: 2023-07-05T12:34:56Z.
+            represented by this log.
+        start_time (datetime.datetime | Unset): The start time of the restriction.
         duration (str | Unset): The duration of the restriction.
 
-            If not specified, the restriction is permanent. Example: 3s.
+            If not specified, the restriction is permanent.
         private_reason (str | Unset): The reason the restriction was created.
 
-            This field *is not* displayed to the user. Example: some private reason.
+            This field *is not* displayed to the user.
         display_reason (str | Unset): The user-facing reason the restriction was created.
 
-            This field *is* displayed to the user. Example: some display reason.
-        restriction_type (UserRestrictionLogRestrictionType | Unset): The type of restriction.
+            This field *is* displayed to the user.
+        restriction_type (RobloxOpenCloudCloudV2UserRestrictionLogTypesRestrictionType | Unset): The type of
+            restriction.
         exclude_alt_accounts (bool | Unset): When true, the restriction will not be be propagated to alt accounts.
 
-            Defaults to false. Example: True.
+            Defaults to false.
     """
 
     user: str | Unset = UNSET
     place: str | Unset = UNSET
-    moderator: UserRestrictionLogModerator | Unset = UNSET
+    moderator: RobloxOpenCloudCloudV2UserRestrictionLogTypesModerator | Unset = UNSET
     create_time: datetime.datetime | Unset = UNSET
     active: bool | Unset = UNSET
     start_time: datetime.datetime | Unset = UNSET
     duration: str | Unset = UNSET
     private_reason: str | Unset = UNSET
     display_reason: str | Unset = UNSET
-    restriction_type: UserRestrictionLogRestrictionType | Unset = UNSET
+    restriction_type: RobloxOpenCloudCloudV2UserRestrictionLogTypesRestrictionType | Unset = UNSET
     exclude_alt_accounts: bool | Unset = UNSET
-    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         user = self.user
@@ -91,7 +95,7 @@ class UserRestrictionLog:
         exclude_alt_accounts = self.exclude_alt_accounts
 
         field_dict: dict[str, Any] = {}
-        field_dict.update(self.additional_properties)
+
         field_dict.update({})
         if user is not UNSET:
             field_dict["user"] = user
@@ -120,8 +124,12 @@ class UserRestrictionLog:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.user_restriction_log_moderator import UserRestrictionLogModerator  # noqa: PLC0415
-        from ..models.user_restriction_log_restriction_type import UserRestrictionLogRestrictionType  # noqa: PLC0415
+        from ..models.roblox_open_cloud_cloud_v2_user_restriction_log_types_moderator import (
+            RobloxOpenCloudCloudV2UserRestrictionLogTypesModerator,  # noqa: PLC0415
+        )
+        from ..models.roblox_open_cloud_cloud_v2_user_restriction_log_types_restriction_type import (
+            RobloxOpenCloudCloudV2UserRestrictionLogTypesRestrictionType,  # noqa: PLC0415
+        )
 
         d = dict(src_dict)
         user = d.pop("user", UNSET)
@@ -129,11 +137,11 @@ class UserRestrictionLog:
         place = d.pop("place", UNSET)
 
         _moderator = d.pop("moderator", UNSET)
-        moderator: UserRestrictionLogModerator | Unset
+        moderator: RobloxOpenCloudCloudV2UserRestrictionLogTypesModerator | Unset
         if isinstance(_moderator, Unset):
             moderator = UNSET
         else:
-            moderator = UserRestrictionLogModerator.from_dict(_moderator)
+            moderator = RobloxOpenCloudCloudV2UserRestrictionLogTypesModerator.from_dict(_moderator)
 
         _create_time = d.pop("createTime", UNSET)
         create_time: datetime.datetime | Unset
@@ -158,15 +166,15 @@ class UserRestrictionLog:
         display_reason = d.pop("displayReason", UNSET)
 
         _restriction_type = d.pop("restrictionType", UNSET)
-        restriction_type: UserRestrictionLogRestrictionType | Unset
+        restriction_type: RobloxOpenCloudCloudV2UserRestrictionLogTypesRestrictionType | Unset
         if isinstance(_restriction_type, Unset):
             restriction_type = UNSET
         else:
-            restriction_type = UserRestrictionLogRestrictionType.from_dict(_restriction_type)
+            restriction_type = RobloxOpenCloudCloudV2UserRestrictionLogTypesRestrictionType.from_dict(_restriction_type)
 
         exclude_alt_accounts = d.pop("excludeAltAccounts", UNSET)
 
-        user_restriction_log = cls(
+        roblox_open_cloud_cloud_v2_user_restriction_log = cls(
             user=user,
             place=place,
             moderator=moderator,
@@ -180,21 +188,4 @@ class UserRestrictionLog:
             exclude_alt_accounts=exclude_alt_accounts,
         )
 
-        user_restriction_log.additional_properties = d
-        return user_restriction_log
-
-    @property
-    def additional_keys(self) -> list[str]:
-        return list(self.additional_properties.keys())
-
-    def __getitem__(self, key: str) -> Any:
-        return self.additional_properties[key]
-
-    def __setitem__(self, key: str, value: Any) -> None:
-        self.additional_properties[key] = value
-
-    def __delitem__(self, key: str) -> None:
-        del self.additional_properties[key]
-
-    def __contains__(self, key: str) -> bool:
-        return key in self.additional_properties
+        return roblox_open_cloud_cloud_v2_user_restriction_log

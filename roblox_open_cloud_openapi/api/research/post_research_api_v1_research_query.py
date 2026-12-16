@@ -43,7 +43,7 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "post",
-        "url": "/vlop-api/v1/research/query",
+        "url": "/research-api/v1/research/query",
     }
 
     _kwargs["json"] = body.to_dict()

@@ -36,7 +36,7 @@ def _get_kwargs() -> dict[str, Any]:
 
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": "/vlop-api/v1/researcher/roles",
+        "url": "/research-api/v1/researcher/roles",
     }
 
     return _kwargs

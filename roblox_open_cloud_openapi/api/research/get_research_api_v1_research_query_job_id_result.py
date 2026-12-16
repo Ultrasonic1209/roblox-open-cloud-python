@@ -28,8 +28,8 @@ from ...types import Response
 
 
 from ...models.internal_controller_http_controller_error_body import InternalControllerHttpControllerErrorBody
-from ...models.internal_controller_http_controller_query_status_response import (
-    InternalControllerHttpControllerQueryStatusResponse,
+from ...models.internal_controller_http_controller_query_result_response import (
+    InternalControllerHttpControllerQueryResultResponse,
 )
 
 
@@ -39,7 +39,7 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": "/vlop-api/v1/research/query/{job_id}".format(
+        "url": "/research-api/v1/research/query/{job_id}/result".format(
             job_id=quote(str(job_id), safe=""),
         ),
     }
@@ -49,9 +49,9 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> InternalControllerHttpControllerErrorBody | InternalControllerHttpControllerQueryStatusResponse | None:
+) -> InternalControllerHttpControllerErrorBody | InternalControllerHttpControllerQueryResultResponse | None:
     if response.status_code == 200:
-        response_200 = InternalControllerHttpControllerQueryStatusResponse.from_dict(response.json())
+        response_200 = InternalControllerHttpControllerQueryResultResponse.from_dict(response.json())
 
         return response_200
 
@@ -85,6 +85,11 @@ def _parse_response(
 
         return response_502
 
+    if response.status_code == 503:
+        response_503 = InternalControllerHttpControllerErrorBody.from_dict(response.json())
+
+        return response_503
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -93,7 +98,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[InternalControllerHttpControllerErrorBody | InternalControllerHttpControllerQueryStatusResponse]:
+) -> Response[InternalControllerHttpControllerErrorBody | InternalControllerHttpControllerQueryResultResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -106,10 +111,14 @@ def sync_detailed(
     job_id: str,
     *,
     client: AuthenticatedClient,
-) -> Response[InternalControllerHttpControllerErrorBody | InternalControllerHttpControllerQueryStatusResponse]:
-    """Get a researcher query's status
+) -> Response[InternalControllerHttpControllerErrorBody | InternalControllerHttpControllerQueryResultResponse]:
+    """Get a researcher query's result
 
-     Returns the current lifecycle state of a query job. The caller must hold an active qualified
+     Returns presigned download links for a completed query job. The output is split across several
+    files, so all of them must be fetched to have the complete extract; the links expire (see
+    url_expires_at) and can be re-requested from this endpoint until the result stops being downloadable
+    (see expires_at). While the job is still SUBMITTED or RUNNING (or ended without a result) it returns
+    the current state and no links, so the client can poll. The caller must hold an active qualified
     researcher (QR) role grant, and only the researcher who submitted the job may read it.
 
     Args:
@@ -120,7 +129,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[InternalControllerHttpControllerErrorBody | InternalControllerHttpControllerQueryStatusResponse]
+        Response[InternalControllerHttpControllerErrorBody | InternalControllerHttpControllerQueryResultResponse]
     """
 
     kwargs = _get_kwargs(
@@ -138,10 +147,14 @@ def sync(
     job_id: str,
     *,
     client: AuthenticatedClient,
-) -> InternalControllerHttpControllerErrorBody | InternalControllerHttpControllerQueryStatusResponse | None:
-    """Get a researcher query's status
+) -> InternalControllerHttpControllerErrorBody | InternalControllerHttpControllerQueryResultResponse | None:
+    """Get a researcher query's result
 
-     Returns the current lifecycle state of a query job. The caller must hold an active qualified
+     Returns presigned download links for a completed query job. The output is split across several
+    files, so all of them must be fetched to have the complete extract; the links expire (see
+    url_expires_at) and can be re-requested from this endpoint until the result stops being downloadable
+    (see expires_at). While the job is still SUBMITTED or RUNNING (or ended without a result) it returns
+    the current state and no links, so the client can poll. The caller must hold an active qualified
     researcher (QR) role grant, and only the researcher who submitted the job may read it.
 
     Args:
@@ -152,7 +165,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        InternalControllerHttpControllerErrorBody | InternalControllerHttpControllerQueryStatusResponse
+        InternalControllerHttpControllerErrorBody | InternalControllerHttpControllerQueryResultResponse
     """
 
     return sync_detailed(
@@ -165,10 +178,14 @@ async def asyncio_detailed(
     job_id: str,
     *,
     client: AuthenticatedClient,
-) -> Response[InternalControllerHttpControllerErrorBody | InternalControllerHttpControllerQueryStatusResponse]:
-    """Get a researcher query's status
+) -> Response[InternalControllerHttpControllerErrorBody | InternalControllerHttpControllerQueryResultResponse]:
+    """Get a researcher query's result
 
-     Returns the current lifecycle state of a query job. The caller must hold an active qualified
+     Returns presigned download links for a completed query job. The output is split across several
+    files, so all of them must be fetched to have the complete extract; the links expire (see
+    url_expires_at) and can be re-requested from this endpoint until the result stops being downloadable
+    (see expires_at). While the job is still SUBMITTED or RUNNING (or ended without a result) it returns
+    the current state and no links, so the client can poll. The caller must hold an active qualified
     researcher (QR) role grant, and only the researcher who submitted the job may read it.
 
     Args:
@@ -179,7 +196,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[InternalControllerHttpControllerErrorBody | InternalControllerHttpControllerQueryStatusResponse]
+        Response[InternalControllerHttpControllerErrorBody | InternalControllerHttpControllerQueryResultResponse]
     """
 
     kwargs = _get_kwargs(
@@ -195,10 +212,14 @@ async def asyncio(
     job_id: str,
     *,
     client: AuthenticatedClient,
-) -> InternalControllerHttpControllerErrorBody | InternalControllerHttpControllerQueryStatusResponse | None:
-    """Get a researcher query's status
+) -> InternalControllerHttpControllerErrorBody | InternalControllerHttpControllerQueryResultResponse | None:
+    """Get a researcher query's result
 
-     Returns the current lifecycle state of a query job. The caller must hold an active qualified
+     Returns presigned download links for a completed query job. The output is split across several
+    files, so all of them must be fetched to have the complete extract; the links expire (see
+    url_expires_at) and can be re-requested from this endpoint until the result stops being downloadable
+    (see expires_at). While the job is still SUBMITTED or RUNNING (or ended without a result) it returns
+    the current state and no links, so the client can poll. The caller must hold an active qualified
     researcher (QR) role grant, and only the researcher who submitted the job may read it.
 
     Args:
@@ -209,7 +230,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        InternalControllerHttpControllerErrorBody | InternalControllerHttpControllerQueryStatusResponse
+        InternalControllerHttpControllerErrorBody | InternalControllerHttpControllerQueryResultResponse
     """
 
     return (

@@ -5,15 +5,14 @@ from collections.abc import Mapping
 from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
-from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
-T = TypeVar("T", bound="UserRestrictionGameJoinRestriction")
+T = TypeVar("T", bound="RobloxOpenCloudCloudV2UserRestrictionTypesGameJoinRestriction")
 
 
 @_attrs_define
-class UserRestrictionGameJoinRestriction:
+class RobloxOpenCloudCloudV2UserRestrictionTypesGameJoinRestriction:
     """A restriction means the affected user will not be able to join the parent
     universe or place, and will be kicked if currently joined.
 
@@ -22,29 +21,29 @@ class UserRestrictionGameJoinRestriction:
                 is not restricted to begin with.
 
                 If this is set to true at the experience level, this becomes true
-                automatically at the place level for all places in the experience. Example: True.
-            start_time (datetime.datetime | Unset): The start time of the restriction. Example: 2023-07-05T12:34:56Z.
+                automatically at the place level for all places in the experience.
+            start_time (datetime.datetime | Unset): The start time of the restriction.
             duration (str | Unset): The duration of the restriction.
 
                 If not specified, the restriction is permanent. If specified, the range
                 must be from 1 second to 315,576,000,000 seconds, inclusive. Durations
-                with sub-second precision are not permitted. Example: 3s.
+                with sub-second precision are not permitted.
             private_reason (str | Unset): The reason the restriction was created.
 
-                This field *is not* displayed to the user. 1,000 character maximum. Example: some private reason.
+                This field *is not* displayed to the user. 1,000 character maximum.
             display_reason (str | Unset): The user-facing reason the restriction was created.
 
-                This field *is* displayed to the user. 400 character maximum. Example: some display reason.
+                This field *is* displayed to the user. 400 character maximum.
             exclude_alt_accounts (bool | Unset): When true, the restriction will not be be propagated to alt accounts.
 
-                Defaults to false. Example: True.
+                Defaults to false.
             inherited (bool | Unset): This is true when the restriction doesn't directly apply to the parent
                 resource, but to some other ancestor resource.
 
                 For example, if a user restriction exists on universes/123, then any
                 places within that universe from which the user was not explicitly
                 restricted will have an inherited restriction and this field will be
-                `true`. Example: True.
+                `true`.
     """
 
     active: bool | Unset = UNSET
@@ -54,7 +53,6 @@ class UserRestrictionGameJoinRestriction:
     display_reason: str | Unset = UNSET
     exclude_alt_accounts: bool | Unset = UNSET
     inherited: bool | Unset = UNSET
-    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         active = self.active
@@ -74,7 +72,7 @@ class UserRestrictionGameJoinRestriction:
         inherited = self.inherited
 
         field_dict: dict[str, Any] = {}
-        field_dict.update(self.additional_properties)
+
         field_dict.update({})
         if active is not UNSET:
             field_dict["active"] = active
@@ -115,7 +113,7 @@ class UserRestrictionGameJoinRestriction:
 
         inherited = d.pop("inherited", UNSET)
 
-        user_restriction_game_join_restriction = cls(
+        roblox_open_cloud_cloud_v2_user_restriction_types_game_join_restriction = cls(
             active=active,
             start_time=start_time,
             duration=duration,
@@ -125,21 +123,4 @@ class UserRestrictionGameJoinRestriction:
             inherited=inherited,
         )
 
-        user_restriction_game_join_restriction.additional_properties = d
-        return user_restriction_game_join_restriction
-
-    @property
-    def additional_keys(self) -> list[str]:
-        return list(self.additional_properties.keys())
-
-    def __getitem__(self, key: str) -> Any:
-        return self.additional_properties[key]
-
-    def __setitem__(self, key: str, value: Any) -> None:
-        self.additional_properties[key] = value
-
-    def __delitem__(self, key: str) -> None:
-        del self.additional_properties[key]
-
-    def __contains__(self, key: str) -> bool:
-        return key in self.additional_properties
+        return roblox_open_cloud_cloud_v2_user_restriction_types_game_join_restriction

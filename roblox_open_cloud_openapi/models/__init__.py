@@ -201,6 +201,10 @@ from .catalog_item_restriction import CatalogItemRestriction
 from .category import Category
 from .category_response import CategoryResponse
 from .category_type import CategoryType
+from .changelog_link import ChangelogLink
+from .changelog_post import ChangelogPost
+from .changelog_posts_response import ChangelogPostsResponse
+from .changelog_source import ChangelogSource
 from .channel_content_preference import ChannelContentPreference
 from .channel_id import ChannelId
 from .channel_preference_request import ChannelPreferenceRequest
@@ -301,6 +305,8 @@ from .consumer_configuration_request import ConsumerConfigurationRequest
 from .consumer_configuration_response import ConsumerConfigurationResponse
 from .consumer_usage import ConsumerUsage
 from .content_message import ContentMessage
+from .core_content_transaction_api_error_response import CoreContentTransactionApiErrorResponse
+from .core_content_transaction_api_timestamp import CoreContentTransactionApiTimestamp
 from .create_campaign_request import CreateCampaignRequest
 from .create_campaign_request_objective import CreateCampaignRequestObjective
 from .create_campaign_request_payment_type import CreateCampaignRequestPaymentType
@@ -342,6 +348,7 @@ from .create_thumbnail_personalization_request import CreateThumbnailPersonaliza
 from .create_universe_operation_request import CreateUniverseOperationRequest
 from .create_universe_operation_response import CreateUniverseOperationResponse
 from .create_universe_regex_http_request import CreateUniverseRegexHttpRequest
+from .create_universe_transaction_response import CreateUniverseTransactionResponse
 from .creation_context import CreationContext
 from .creative import Creative
 from .creative_asset_type import CreativeAssetType
@@ -480,6 +487,7 @@ from .delete_v1_collections_items_item_type_item_target_id_item_type import (
     DeleteV1CollectionsItemsItemTypeItemTargetIdItemType,
 )
 from .deployment_strategy import DeploymentStrategy
+from .deposit_request import DepositRequest
 from .developer_product_config_v2 import DeveloperProductConfigV2
 from .developer_products_create_developer_product_v2_body import DeveloperProductsCreateDeveloperProductV2Body
 from .developer_products_update_developer_product_v2_body import DeveloperProductsUpdateDeveloperProductV2Body
@@ -506,6 +514,7 @@ from .entry import Entry
 from .entry_version import EntryVersion
 from .error import Error
 from .error_code import ErrorCode
+from .error_code_enum import ErrorCodeEnum
 from .error_envelope import ErrorEnvelope
 from .error_info import ErrorInfo
 from .error_info_metadata_type_0 import ErrorInfoMetadataType0
@@ -873,6 +882,7 @@ from .get_v4_avatar_selection_types_item import GetV4AvatarSelectionTypesItem
 from .get_v4_avatar_users_user_id_selection_types_item import GetV4AvatarUsersUserIdSelectionTypesItem
 from .get_v4_outfits_outfit_id_details_selection_types_item import GetV4OutfitsOutfitIdDetailsSelectionTypesItem
 from .get_vote_response_type_0 import GetVoteResponseType0
+from .gin_h import GinH
 from .google_protobuf_any import GoogleProtobufAny
 from .google_protobuf_well_known_types_any import GoogleProtobufWellKnownTypesAny
 from .google_protobuf_well_known_types_empty import GoogleProtobufWellKnownTypesEmpty
@@ -925,7 +935,11 @@ from .insight_type import InsightType
 from .instance import Instance
 from .instance_counts_type_0 import InstanceCountsType0
 from .int_64_exclusive_start_key_cursor import Int64ExclusiveStartKeyCursor
+from .internal_controller_http_controller_crash_dump_list_item import InternalControllerHttpControllerCrashDumpListItem
 from .internal_controller_http_controller_error_body import InternalControllerHttpControllerErrorBody
+from .internal_controller_http_controller_list_crash_dumps_response import (
+    InternalControllerHttpControllerListCrashDumpsResponse,
+)
 from .internal_controller_http_controller_query_result_data import InternalControllerHttpControllerQueryResultData
 from .internal_controller_http_controller_query_result_response import (
     InternalControllerHttpControllerQueryResultResponse,
@@ -1016,8 +1030,6 @@ from .list_place_matchmaking_scoring_configurations_response_place_scoring_confi
 from .list_restart_statuses_response import ListRestartStatusesResponse
 from .list_restart_statuses_response_restart_statuses_type_0 import ListRestartStatusesResponseRestartStatusesType0
 from .list_revisions_response import ListRevisionsResponse
-from .list_user_restriction_logs_response import ListUserRestrictionLogsResponse
-from .list_user_restrictions_response import ListUserRestrictionsResponse
 from .list_value import ListValue
 from .literal_value_dto import LiteralValueDto
 from .log_message import LogMessage
@@ -1080,6 +1092,7 @@ from .memory_store_queue_item import MemoryStoreQueueItem
 from .memory_store_sorted_map_item import MemoryStoreSortedMapItem
 from .message_reaction import MessageReaction
 from .metadata import Metadata
+from .metadata_response import MetadataResponse
 from .metric_granularity import MetricGranularity
 from .metric_value import MetricValue
 from .metrics_summary_evidence import MetricsSummaryEvidence
@@ -3648,8 +3661,31 @@ from .roblox_marketplace_topic_discovery_topic_discovery_service_v1_beta_1_error
     RobloxMarketplaceTopicDiscoveryTopicDiscoveryServiceV1Beta1Error,
 )
 from .roblox_open_cloud_cloud_v2_asset_type import RobloxOpenCloudCloudV2AssetType
+from .roblox_open_cloud_cloud_v2_list_user_restriction_logs_response import (
+    RobloxOpenCloudCloudV2ListUserRestrictionLogsResponse,
+)
+from .roblox_open_cloud_cloud_v2_list_user_restrictions_response import (
+    RobloxOpenCloudCloudV2ListUserRestrictionsResponse,
+)
 from .roblox_open_cloud_cloud_v2_publish_universe_message_request import (
     RobloxOpenCloudCloudV2PublishUniverseMessageRequest,
+)
+from .roblox_open_cloud_cloud_v2_user_restriction import RobloxOpenCloudCloudV2UserRestriction
+from .roblox_open_cloud_cloud_v2_user_restriction_log import RobloxOpenCloudCloudV2UserRestrictionLog
+from .roblox_open_cloud_cloud_v2_user_restriction_log_types_moderator import (
+    RobloxOpenCloudCloudV2UserRestrictionLogTypesModerator,
+)
+from .roblox_open_cloud_cloud_v2_user_restriction_log_types_moderator_types_game_server_script import (
+    RobloxOpenCloudCloudV2UserRestrictionLogTypesModeratorTypesGameServerScript,
+)
+from .roblox_open_cloud_cloud_v2_user_restriction_log_types_restriction_type import (
+    RobloxOpenCloudCloudV2UserRestrictionLogTypesRestrictionType,
+)
+from .roblox_open_cloud_cloud_v2_user_restriction_log_types_restriction_type_types_game_join_restriction import (
+    RobloxOpenCloudCloudV2UserRestrictionLogTypesRestrictionTypeTypesGameJoinRestriction,
+)
+from .roblox_open_cloud_cloud_v2_user_restriction_types_game_join_restriction import (
+    RobloxOpenCloudCloudV2UserRestrictionTypesGameJoinRestriction,
 )
 from .roblox_opencloud_scopeconfiguration_v2_operation import RobloxOpencloudScopeconfigurationV2Operation
 from .roblox_opencloud_scopeconfiguration_v2_product import RobloxOpencloudScopeconfigurationV2Product
@@ -4247,9 +4283,11 @@ from .transaction_records_api_sort_order import TransactionRecordsApiSortOrder
 from .transaction_response import TransactionResponse
 from .transaction_response_api_page_response import TransactionResponseApiPageResponse
 from .transaction_status import TransactionStatus
+from .transaction_status_enum import TransactionStatusEnum
 from .transaction_totals_response import TransactionTotalsResponse
 from .transaction_type import TransactionType
 from .transaction_used_types_response import TransactionUsedTypesResponse
+from .transaction_variant_enum import TransactionVariantEnum
 from .transfer_get_group_eligibility_response_200 import TransferGetGroupEligibilityResponse200
 from .translate_text_request import TranslateTextRequest
 from .translate_text_response import TranslateTextResponse
@@ -4276,6 +4314,7 @@ from .universe_regex_http_response import UniverseRegexHttpResponse
 from .universe_regex_mutation_http_response import UniverseRegexMutationHttpResponse
 from .universe_session_metadata_service_place import UniverseSessionMetadataServicePlace
 from .universe_social_link import UniverseSocialLink
+from .universe_transaction_status_response import UniverseTransactionStatusResponse
 from .universe_visibility import UniverseVisibility
 from .update_account_request import UpdateAccountRequest
 from .update_account_response import UpdateAccountResponse
@@ -4341,15 +4380,6 @@ from .user_notification_source import UserNotificationSource
 from .user_presence import UserPresence
 from .user_presence_request import UserPresenceRequest
 from .user_presences_response import UserPresencesResponse
-from .user_restriction import UserRestriction
-from .user_restriction_game_join_restriction import UserRestrictionGameJoinRestriction
-from .user_restriction_log import UserRestrictionLog
-from .user_restriction_log_moderator import UserRestrictionLogModerator
-from .user_restriction_log_moderator_game_server_script import UserRestrictionLogModeratorGameServerScript
-from .user_restriction_log_restriction_type import UserRestrictionLogRestrictionType
-from .user_restriction_log_restriction_type_game_join_restriction import (
-    UserRestrictionLogRestrictionTypeGameJoinRestriction,
-)
 from .user_social_network_profiles import UserSocialNetworkProfiles
 from .user_social_network_profiles_visibility import UserSocialNetworkProfilesVisibility
 from .validate_campaign_response import ValidateCampaignResponse
@@ -4533,6 +4563,10 @@ __all__ = (
     "Category",
     "CategoryResponse",
     "CategoryType",
+    "ChangelogLink",
+    "ChangelogPost",
+    "ChangelogPostsResponse",
+    "ChangelogSource",
     "ChannelContentPreference",
     "ChannelId",
     "ChannelPreferenceRequest",
@@ -4609,6 +4643,8 @@ __all__ = (
     "ConsumerConfigurationResponse",
     "ConsumerUsage",
     "ContentMessage",
+    "CoreContentTransactionApiErrorResponse",
+    "CoreContentTransactionApiTimestamp",
     "CreateCampaignRequest",
     "CreateCampaignRequestObjective",
     "CreateCampaignRequestPaymentType",
@@ -4646,6 +4682,7 @@ __all__ = (
     "CreateUniverseOperationRequest",
     "CreateUniverseOperationResponse",
     "CreateUniverseRegexHttpRequest",
+    "CreateUniverseTransactionResponse",
     "CreationContext",
     "Creative",
     "CreativeAssetType",
@@ -4774,6 +4811,7 @@ __all__ = (
     "DeleteStartPlaceOverrideResponse",
     "DeleteV1CollectionsItemsItemTypeItemTargetIdItemType",
     "DeploymentStrategy",
+    "DepositRequest",
     "DeveloperProductConfigV2",
     "DeveloperProductsCreateDeveloperProductV2Body",
     "DeveloperProductsUpdateDeveloperProductV2Body",
@@ -4800,6 +4838,7 @@ __all__ = (
     "EntryVersion",
     "Error",
     "ErrorCode",
+    "ErrorCodeEnum",
     "ErrorEnvelope",
     "ErrorInfo",
     "ErrorInfoMetadataType0",
@@ -5111,6 +5150,7 @@ __all__ = (
     "GetV4AvatarUsersUserIdSelectionTypesItem",
     "GetV4OutfitsOutfitIdDetailsSelectionTypesItem",
     "GetVoteResponseType0",
+    "GinH",
     "GoogleProtobufAny",
     "GoogleProtobufWellKnownTypesAny",
     "GoogleProtobufWellKnownTypesEmpty",
@@ -5153,7 +5193,9 @@ __all__ = (
     "Instance",
     "InstanceCountsType0",
     "Int64ExclusiveStartKeyCursor",
+    "InternalControllerHttpControllerCrashDumpListItem",
     "InternalControllerHttpControllerErrorBody",
+    "InternalControllerHttpControllerListCrashDumpsResponse",
     "InternalControllerHttpControllerQueryResultData",
     "InternalControllerHttpControllerQueryResultResponse",
     "InternalControllerHttpControllerQueryStatusData",
@@ -5230,8 +5272,6 @@ __all__ = (
     "ListRestartStatusesResponse",
     "ListRestartStatusesResponseRestartStatusesType0",
     "ListRevisionsResponse",
-    "ListUserRestrictionLogsResponse",
-    "ListUserRestrictionsResponse",
     "ListValue",
     "LiteralValueDto",
     "LogMessage",
@@ -5292,6 +5332,7 @@ __all__ = (
     "MemoryStoreSortedMapItem",
     "MessageReaction",
     "Metadata",
+    "MetadataResponse",
     "MetricGranularity",
     "MetricsSummaryEvidence",
     "MetricsSummaryInput",
@@ -6558,7 +6599,16 @@ __all__ = (
     "RobloxMarketplaceTopicDiscoveryTopicDiscoveryServiceV1Beta1AvatarItemItemType",
     "RobloxMarketplaceTopicDiscoveryTopicDiscoveryServiceV1Beta1Error",
     "RobloxOpenCloudCloudV2AssetType",
+    "RobloxOpenCloudCloudV2ListUserRestrictionLogsResponse",
+    "RobloxOpenCloudCloudV2ListUserRestrictionsResponse",
     "RobloxOpenCloudCloudV2PublishUniverseMessageRequest",
+    "RobloxOpenCloudCloudV2UserRestriction",
+    "RobloxOpenCloudCloudV2UserRestrictionLog",
+    "RobloxOpenCloudCloudV2UserRestrictionLogTypesModerator",
+    "RobloxOpenCloudCloudV2UserRestrictionLogTypesModeratorTypesGameServerScript",
+    "RobloxOpenCloudCloudV2UserRestrictionLogTypesRestrictionType",
+    "RobloxOpenCloudCloudV2UserRestrictionLogTypesRestrictionTypeTypesGameJoinRestriction",
+    "RobloxOpenCloudCloudV2UserRestrictionTypesGameJoinRestriction",
     "RobloxOpencloudScopeconfigurationV2Operation",
     "RobloxOpencloudScopeconfigurationV2Product",
     "RobloxOpencloudScopeconfigurationV2RiskLevel",
@@ -6899,9 +6949,11 @@ __all__ = (
     "TransactionResponse",
     "TransactionResponseApiPageResponse",
     "TransactionStatus",
+    "TransactionStatusEnum",
     "TransactionTotalsResponse",
     "TransactionType",
     "TransactionUsedTypesResponse",
+    "TransactionVariantEnum",
     "TransferGetGroupEligibilityResponse200",
     "TranslateTextRequest",
     "TranslateTextResponse",
@@ -6928,6 +6980,7 @@ __all__ = (
     "UniverseRegexMutationHttpResponse",
     "UniverseSessionMetadataServicePlace",
     "UniverseSocialLink",
+    "UniverseTransactionStatusResponse",
     "UniverseVisibility",
     "UpdateAccountRequest",
     "UpdateAccountResponse",
@@ -6987,13 +7040,6 @@ __all__ = (
     "UserPresence",
     "UserPresenceRequest",
     "UserPresencesResponse",
-    "UserRestriction",
-    "UserRestrictionGameJoinRestriction",
-    "UserRestrictionLog",
-    "UserRestrictionLogModerator",
-    "UserRestrictionLogModeratorGameServerScript",
-    "UserRestrictionLogRestrictionType",
-    "UserRestrictionLogRestrictionTypeGameJoinRestriction",
     "UserSocialNetworkProfiles",
     "UserSocialNetworkProfilesVisibility",
     "ValidateCampaignResponse",
