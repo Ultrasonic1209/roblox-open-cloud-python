@@ -16,8 +16,7 @@ class RobloxGroupsApiModelsRequestCreateRoleSetRequest:
 
     Attributes:
         name (str | Unset): The name of the role. Required. It must be unique in the group.
-        description (str | Unset): Deprecated. The description of the role. Responses may return it empty, and updates
-            may be ignored.
+        description (str | Unset): Deprecated. The description of the role. Responses may return it empty.
         rank (int | Unset): The rank of the role, from 1 to 255. Experiences can read it with GetRankInGroup. It does
             not set the position of the role in the role list.
         using_group_funds (bool | Unset): Ignored. Creating a role is free.

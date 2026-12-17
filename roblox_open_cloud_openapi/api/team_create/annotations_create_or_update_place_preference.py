@@ -22,7 +22,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 1000}}, 'x-roblox-scopes': [{'name': 'universe.place:write', 'targetResourceSpecifier': ''}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-primary-feature': 'Team Create'}
+{'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 1000}}, 'x-roblox-scopes': [{'name': 'universe.place:write'}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-primary-feature': 'Team Create'}
 """
 
 
@@ -116,7 +116,8 @@ def sync_detailed(
     | PlacePreferenceRequest
     | Unset = UNSET,
 ) -> Response[OperationErrorResponse | PlacePreferenceResponse]:
-    """
+    """Creates or updates the authenticated user's annotation notification preference for a place.
+
     Args:
         body (PlacePreferenceRequest | Unset): Request format for POST /v1/place-preference
         body (PlacePreferenceRequest | Unset): Request format for POST /v1/place-preference
@@ -151,7 +152,8 @@ def sync(
     | PlacePreferenceRequest
     | Unset = UNSET,
 ) -> OperationErrorResponse | PlacePreferenceResponse | None:
-    """
+    """Creates or updates the authenticated user's annotation notification preference for a place.
+
     Args:
         body (PlacePreferenceRequest | Unset): Request format for POST /v1/place-preference
         body (PlacePreferenceRequest | Unset): Request format for POST /v1/place-preference
@@ -181,7 +183,8 @@ async def asyncio_detailed(
     | PlacePreferenceRequest
     | Unset = UNSET,
 ) -> Response[OperationErrorResponse | PlacePreferenceResponse]:
-    """
+    """Creates or updates the authenticated user's annotation notification preference for a place.
+
     Args:
         body (PlacePreferenceRequest | Unset): Request format for POST /v1/place-preference
         body (PlacePreferenceRequest | Unset): Request format for POST /v1/place-preference
@@ -214,7 +217,8 @@ async def asyncio(
     | PlacePreferenceRequest
     | Unset = UNSET,
 ) -> OperationErrorResponse | PlacePreferenceResponse | None:
-    """
+    """Creates or updates the authenticated user's annotation notification preference for a place.
+
     Args:
         body (PlacePreferenceRequest | Unset): Request format for POST /v1/place-preference
         body (PlacePreferenceRequest | Unset): Request format for POST /v1/place-preference

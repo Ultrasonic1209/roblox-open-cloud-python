@@ -39,7 +39,7 @@ from ...models.roblox_web_web_api_models_api_array_response_roblox_badges_api_ba
 
 
 def _get_kwargs(
-    user_id: int,
+    user_id: str,
     *,
     badge_ids: list[int],
 ) -> dict[str, Any]:
@@ -100,7 +100,7 @@ def _build_response(
     "Roblox has deprecated this endpoint. See documentation: https://create.roblox.com/docs/cloud/reference/features/badges#badges_get_v3_users__userId__badges_awarded_dates"
 )
 def sync_detailed(
-    user_id: int,
+    user_id: str,
     *,
     client: AuthenticatedClient,
     badge_ids: list[int],
@@ -110,7 +110,10 @@ def sync_detailed(
      Batch form of awarded-date lookup with a maximum number of badge ids per request.
 
     Args:
-        user_id (int):
+        user_id (str): A scoped Roblox user identifier of the form
+            `U{codecVersion}.{base64UrlId}`, where `base64UrlId` is the unpadded base64url encoding of
+            17 bytes (1-byte domain type, 8-byte domain ID, 8-byte effective user ID). Example:
+            U1.AQAAAAAAAAcaAAAAAAAAAAE.
         badge_ids (list[int]):
 
     Raises:
@@ -137,7 +140,7 @@ def sync_detailed(
     "Roblox has deprecated this endpoint. See documentation: https://create.roblox.com/docs/cloud/reference/features/badges#badges_get_v3_users__userId__badges_awarded_dates"
 )
 def sync(
-    user_id: int,
+    user_id: str,
     *,
     client: AuthenticatedClient,
     badge_ids: list[int],
@@ -147,7 +150,10 @@ def sync(
      Batch form of awarded-date lookup with a maximum number of badge ids per request.
 
     Args:
-        user_id (int):
+        user_id (str): A scoped Roblox user identifier of the form
+            `U{codecVersion}.{base64UrlId}`, where `base64UrlId` is the unpadded base64url encoding of
+            17 bytes (1-byte domain type, 8-byte domain ID, 8-byte effective user ID). Example:
+            U1.AQAAAAAAAAcaAAAAAAAAAAE.
         badge_ids (list[int]):
 
     Raises:
@@ -169,7 +175,7 @@ def sync(
     "Roblox has deprecated this endpoint. See documentation: https://create.roblox.com/docs/cloud/reference/features/badges#badges_get_v3_users__userId__badges_awarded_dates"
 )
 async def asyncio_detailed(
-    user_id: int,
+    user_id: str,
     *,
     client: AuthenticatedClient,
     badge_ids: list[int],
@@ -179,7 +185,10 @@ async def asyncio_detailed(
      Batch form of awarded-date lookup with a maximum number of badge ids per request.
 
     Args:
-        user_id (int):
+        user_id (str): A scoped Roblox user identifier of the form
+            `U{codecVersion}.{base64UrlId}`, where `base64UrlId` is the unpadded base64url encoding of
+            17 bytes (1-byte domain type, 8-byte domain ID, 8-byte effective user ID). Example:
+            U1.AQAAAAAAAAcaAAAAAAAAAAE.
         badge_ids (list[int]):
 
     Raises:
@@ -204,7 +213,7 @@ async def asyncio_detailed(
     "Roblox has deprecated this endpoint. See documentation: https://create.roblox.com/docs/cloud/reference/features/badges#badges_get_v3_users__userId__badges_awarded_dates"
 )
 async def asyncio(
-    user_id: int,
+    user_id: str,
     *,
     client: AuthenticatedClient,
     badge_ids: list[int],
@@ -214,7 +223,10 @@ async def asyncio(
      Batch form of awarded-date lookup with a maximum number of badge ids per request.
 
     Args:
-        user_id (int):
+        user_id (str): A scoped Roblox user identifier of the form
+            `U{codecVersion}.{base64UrlId}`, where `base64UrlId` is the unpadded base64url encoding of
+            17 bytes (1-byte domain type, 8-byte domain ID, 8-byte effective user ID). Example:
+            U1.AQAAAAAAAAcaAAAAAAAAAAE.
         badge_ids (list[int]):
 
     Raises:

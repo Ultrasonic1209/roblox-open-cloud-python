@@ -100,7 +100,8 @@ def sync_detailed(
     ApplicationAuthorizationsApiModelsResponseErrorResponse
     | ApplicationAuthorizationsApiModelsResponseScopesConfigurationResponse
 ]:
-    """
+    """Gets OpenID Connect and Open Cloud scopes that a user can add as allowed scopes for applications.
+
     Args:
         locale (str | Unset):
 
@@ -132,7 +133,8 @@ def sync(
     | ApplicationAuthorizationsApiModelsResponseScopesConfigurationResponse
     | None
 ):
-    """
+    """Gets OpenID Connect and Open Cloud scopes that a user can add as allowed scopes for applications.
+
     Args:
         locale (str | Unset):
 
@@ -158,7 +160,8 @@ async def asyncio_detailed(
     ApplicationAuthorizationsApiModelsResponseErrorResponse
     | ApplicationAuthorizationsApiModelsResponseScopesConfigurationResponse
 ]:
-    """
+    """Gets OpenID Connect and Open Cloud scopes that a user can add as allowed scopes for applications.
+
     Args:
         locale (str | Unset):
 
@@ -188,7 +191,8 @@ async def asyncio(
     | ApplicationAuthorizationsApiModelsResponseScopesConfigurationResponse
     | None
 ):
-    """
+    """Gets OpenID Connect and Open Cloud scopes that a user can add as allowed scopes for applications.
+
     Args:
         locale (str | Unset):
 

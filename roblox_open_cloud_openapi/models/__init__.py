@@ -10,10 +10,14 @@ from .ad_credit_conversion_preview import AdCreditConversionPreview
 from .ad_credit_conversion_tier_breakdown import AdCreditConversionTierBreakdown
 from .ad_credit_conversion_tier_breakdown_tier import AdCreditConversionTierBreakdownTier
 from .ad_format import AdFormat
+from .add_or_replace_symbolic_links_in_place_request import AddOrReplaceSymbolicLinksInPlaceRequest
 from .address import Address
 from .ads_management_api_creator import AdsManagementApiCreator
 from .ads_performance_evidence import AdsPerformanceEvidence
 from .advertisable_universe import AdvertisableUniverse
+from .affiliate_link import AffiliateLink
+from .affiliate_links_api_error_code import AffiliateLinksApiErrorCode
+from .affiliate_links_api_error_response import AffiliateLinksApiErrorResponse
 from .age_guidelines_insight import AgeGuidelinesInsight
 from .agent_response import AgentResponse
 from .agent_type import AgentType
@@ -195,6 +199,9 @@ from .campaign_status_status import CampaignStatusStatus
 from .campaign_video import CampaignVideo
 from .campaign_video_source import CampaignVideoSource
 from .can_invite_user_response import CanInviteUserResponse
+from .can_publish_request import CanPublishRequest
+from .can_publish_response import CanPublishResponse
+from .can_publish_response_result_type_0 import CanPublishResponseResultType0
 from .can_use_api_keys_request import CanUseApiKeysRequest
 from .can_use_api_keys_response import CanUseApiKeysResponse
 from .cancel_transfer_request import CancelTransferRequest
@@ -309,6 +316,8 @@ from .consumer_usage import ConsumerUsage
 from .content_message import ContentMessage
 from .core_content_transaction_api_error_response import CoreContentTransactionApiErrorResponse
 from .core_content_transaction_api_timestamp import CoreContentTransactionApiTimestamp
+from .create_affiliate_link_request import CreateAffiliateLinkRequest
+from .create_affiliate_link_response import CreateAffiliateLinkResponse
 from .create_beta_feature_request import CreateBetaFeatureRequest
 from .create_campaign_request import CreateCampaignRequest
 from .create_campaign_request_objective import CreateCampaignRequestObjective
@@ -323,6 +332,9 @@ from .create_entry_request import CreateEntryRequest
 from .create_experiment_data import CreateExperimentData
 from .create_experiment_response import CreateExperimentResponse
 from .create_game_event_request import CreateGameEventRequest
+from .create_game_server_request import CreateGameServerRequest
+from .create_game_server_request_server_type import CreateGameServerRequestServerType
+from .create_game_server_task_request import CreateGameServerTaskRequest
 from .create_look_request import CreateLookRequest
 from .create_look_response import CreateLookResponse
 from .create_matchmaking_player_attribute_definition_request import CreateMatchmakingPlayerAttributeDefinitionRequest
@@ -486,6 +498,7 @@ from .delete_beta_features_request import DeleteBetaFeaturesRequest
 from .delete_custom_matchmaking_signal_response import DeleteCustomMatchmakingSignalResponse
 from .delete_dashboard_response import DeleteDashboardResponse
 from .delete_draft_request import DeleteDraftRequest
+from .delete_game_server_response import DeleteGameServerResponse
 from .delete_matchmaking_player_attribute_definition_response import DeleteMatchmakingPlayerAttributeDefinitionResponse
 from .delete_matchmaking_scoring_configuration_response import DeleteMatchmakingScoringConfigurationResponse
 from .delete_matchmaking_server_attribute_definition_response import DeleteMatchmakingServerAttributeDefinitionResponse
@@ -510,11 +523,14 @@ from .discard_memory_store_queue_items_request import DiscardMemoryStoreQueueIte
 from .discount import Discount
 from .discount_information import DiscountInformation
 from .display_properties import DisplayProperties
+from .dmaas_list_game_servers_response import DmaasListGameServersResponse
 from .dmaas_operation import DmaasOperation
+from .dmaas_problem_details import DmaasProblemDetails
 from .draft_hash_response import DraftHashResponse
 from .eligibility_check import EligibilityCheck
 from .eligibility_requirement import EligibilityRequirement
 from .eligibility_requirement_result import EligibilityRequirementResult
+from .entity_type import EntityType
 from .entries_get_entry_async_response_200 import EntriesGetEntryAsyncResponse200
 from .entries_get_entry_version_async_response_200 import EntriesGetEntryVersionAsyncResponse200
 from .entries_increment_entry_async_response_200 import EntriesIncrementEntryAsyncResponse200
@@ -530,11 +546,13 @@ from .error_info_metadata_type_0 import ErrorInfoMetadataType0
 from .error_log_detail import ErrorLogDetail
 from .error_log_detail_response import ErrorLogDetailResponse
 from .error_response import ErrorResponse
+from .error_result import ErrorResult
 from .event_category import EventCategory
 from .event_media import EventMedia
 from .event_ranked_category import EventRankedCategory
 from .event_visibility import EventVisibility
 from .exit_reason import ExitReason
+from .experience_join_data import ExperienceJoinData
 from .experience_quality_evidence import ExperienceQualityEvidence
 from .experience_quality_insight import ExperienceQualityInsight
 from .experience_review import ExperienceReview
@@ -553,6 +571,7 @@ from .experiment_stats_operation import ExperimentStatsOperation
 from .experiment_summary import ExperimentSummary
 from .external_source_asset_identifier import ExternalSourceAssetIdentifier
 from .failure_reason import FailureReason
+from .fallback_type import FallbackType
 from .feature_attribute import FeatureAttribute
 from .feature_attributes import FeatureAttributes
 from .featuring_status import FeaturingStatus
@@ -588,10 +607,16 @@ from .game_server_log import GameServerLog
 from .game_server_player_response import GameServerPlayerResponse
 from .game_server_response import GameServerResponse
 from .game_server_response_page_response import GameServerResponsePageResponse
+from .game_server_task_error import GameServerTaskError
+from .game_server_task_logs_response import GameServerTaskLogsResponse
+from .game_server_task_output import GameServerTaskOutput
+from .game_server_task_response import GameServerTaskResponse
 from .game_update_status import GameUpdateStatus
 from .game_update_status_place_update_statuses_type_0 import GameUpdateStatusPlaceUpdateStatusesType0
 from .game_vote_response import GameVoteResponse
 from .game_vote_response_api_array_response import GameVoteResponseApiArrayResponse
+from .gateway_error import GatewayError
+from .gateway_error_body import GatewayErrorBody
 from .generate_material_operation_response import GenerateMaterialOperationResponse
 from .generate_material_request import GenerateMaterialRequest
 from .generate_metrics_summary_request import GenerateMetricsSummaryRequest
@@ -611,6 +636,7 @@ from .get_account_response import GetAccountResponse
 from .get_asset_dependencies_page_response import GetAssetDependenciesPageResponse
 from .get_asset_dependencies_request import GetAssetDependenciesRequest
 from .get_asset_dependencies_result import GetAssetDependenciesResult
+from .get_asset_package_metadata_request import GetAssetPackageMetadataRequest
 from .get_audio_metadata_response import GetAudioMetadataResponse
 from .get_benchmark_scorecard_response import GetBenchmarkScorecardResponse
 from .get_benchmark_scorecard_response_percentile_map import GetBenchmarkScorecardResponsePercentileMap
@@ -620,6 +646,7 @@ from .get_creator_account_info_response import GetCreatorAccountInfoResponse
 from .get_creator_contact_response import GetCreatorContactResponse
 from .get_creator_devex_eligible_robux_response import GetCreatorDevexEligibleRobuxResponse
 from .get_creator_invoice_readiness_response import GetCreatorInvoiceReadinessResponse
+from .get_creator_metadata_response import GetCreatorMetadataResponse
 from .get_dashboard_response import GetDashboardResponse
 from .get_deep_copy_operation_status_response import GetDeepCopyOperationStatusResponse
 from .get_experiment_operation_status_response import GetExperimentOperationStatusResponse
@@ -628,6 +655,7 @@ from .get_experiment_stats_response import GetExperimentStatsResponse
 from .get_feeds_response import GetFeedsResponse
 from .get_generate_material_operation_response import GetGenerateMaterialOperationResponse
 from .get_generate_material_request import GetGenerateMaterialRequest
+from .get_group_eligibility_response import GetGroupEligibilityResponse
 from .get_insight_response import GetInsightResponse
 from .get_insights_response import GetInsightsResponse
 from .get_instance_metadata import GetInstanceMetadata
@@ -655,7 +683,15 @@ from .get_notifications_analytics_response_campaigns_type_0_item import (
     GetNotificationsAnalyticsResponseCampaignsType0Item,
 )
 from .get_notifications_analytics_response_overview_type_0 import GetNotificationsAnalyticsResponseOverviewType0
+from .get_package_metadata import GetPackageMetadata
+from .get_package_metadata_response import GetPackageMetadataResponse
+from .get_package_version_note_request import GetPackageVersionNoteRequest
+from .get_package_version_note_response import GetPackageVersionNoteResponse
 from .get_place_contributors_response import GetPlaceContributorsResponse
+from .get_place_safety_status_by_id_response import GetPlaceSafetyStatusByIdResponse
+from .get_place_safety_status_by_id_response_place_safety_status_type_0 import (
+    GetPlaceSafetyStatusByIdResponsePlaceSafetyStatusType0,
+)
 from .get_place_version_history_response import GetPlaceVersionHistoryResponse
 from .get_private_server_list_response import GetPrivateServerListResponse
 from .get_requirements_response import GetRequirementsResponse
@@ -665,6 +701,7 @@ from .get_service_efficiency_payment_method_response import GetServiceEfficiency
 from .get_session_places_with_versions_response import GetSessionPlacesWithVersionsResponse
 from .get_start_place_override_response import GetStartPlaceOverrideResponse
 from .get_status_request import GetStatusRequest
+from .get_universe_eligibility_response import GetUniverseEligibilityResponse
 from .get_update_status_response import GetUpdateStatusResponse
 from .get_upload_material_async_request import GetUploadMaterialAsyncRequest
 from .get_upload_material_async_response import GetUploadMaterialAsyncResponse
@@ -999,6 +1036,7 @@ from .launch_update_request_place_id_to_versions_type_0 import LaunchUpdateReque
 from .launch_update_response import LaunchUpdateResponse
 from .link_type import LinkType
 from .list_advertisable_universes_response import ListAdvertisableUniversesResponse
+from .list_affiliate_links_response import ListAffiliateLinksResponse
 from .list_all_beta_features_response import ListAllBetaFeaturesResponse
 from .list_all_plugin_metadata_response import ListAllPluginMetadataResponse
 from .list_asset_quotas_response import ListAssetQuotasResponse
@@ -1018,6 +1056,7 @@ from .list_experiment_sort_key import ListExperimentSortKey
 from .list_experiments_response import ListExperimentsResponse
 from .list_game_pass_configs_by_universe_response import ListGamePassConfigsByUniverseResponse
 from .list_game_server_logs_response import ListGameServerLogsResponse
+from .list_game_server_tasks_response import ListGameServerTasksResponse
 from .list_game_servers_response import ListGameServersResponse
 from .list_group_forum_categories_response import ListGroupForumCategoriesResponse
 from .list_group_forum_comments_response import ListGroupForumCommentsResponse
@@ -1078,7 +1117,11 @@ from .marketplace_fiat_service_creator_store_product_restrictions_type_0_item im
     MarketplaceFiatServiceCreatorStoreProductRestrictionsType0Item,
 )
 from .marketplace_fiat_service_decimal import MarketplaceFiatServiceDecimal
+from .marketplace_fiat_service_models_price_filter import MarketplaceFiatServiceModelsPriceFilter
 from .marketplace_fiat_service_money import MarketplaceFiatServiceMoney
+from .marketplace_publishing_requirements_api_get_requirements_response import (
+    MarketplacePublishingRequirementsApiGetRequirementsResponse,
+)
 from .marketplace_type import MarketplaceType
 from .matchmaking_attribute_aggregation import MatchmakingAttributeAggregation
 from .matchmaking_attribute_data_type import MatchmakingAttributeDataType
@@ -1150,6 +1193,7 @@ from .open_cloud_error_of_custom_dashboard_error_details_reason_type_0_type_0 im
     OpenCloudErrorOfCustomDashboardErrorDetailsReasonType0Type0,
 )
 from .open_cloud_error_response_of_custom_dashboard_error import OpenCloudErrorResponseOfCustomDashboardError
+from .open_cloud_universes_service_universe import OpenCloudUniversesServiceUniverse
 from .open_cloud_users_operation import OpenCloudUsersOperation
 from .open_cloud_users_status import OpenCloudUsersStatus
 from .open_use_model import OpenUseModel
@@ -1166,9 +1210,13 @@ from .option import Option
 from .ordered_data_store_entry import OrderedDataStoreEntry
 from .organizations_service_api_error_code import OrganizationsServiceApiErrorCode
 from .organizations_service_api_error_response import OrganizationsServiceApiErrorResponse
+from .organizations_service_api_sort_order import OrganizationsServiceApiSortOrder
 from .outlier_data import OutlierData
 from .ownership_transfer_api_error_code import OwnershipTransferApiErrorCode
 from .ownership_transfer_api_error_response import OwnershipTransferApiErrorResponse
+from .package_version_note import PackageVersionNote
+from .packages_api_creator_type import PackagesApiCreatorType
+from .packages_api_sort_order import PackagesApiSortOrder
 from .paged_look import PagedLook
 from .paged_look_item import PagedLookItem
 from .paginated_game_events_response import PaginatedGameEventsResponse
@@ -1334,6 +1382,7 @@ from .private_server_subscription_tag import PrivateServerSubscriptionTag
 from .private_server_update_permissions_request import PrivateServerUpdatePermissionsRequest
 from .private_server_update_request import PrivateServerUpdateRequest
 from .private_server_update_subscription_request import PrivateServerUpdateSubscriptionRequest
+from .private_servers_api_game_server_response import PrivateServersApiGameServerResponse
 from .private_servers_api_sort_order import PrivateServersApiSortOrder
 from .private_servers_enabled_in_universe_response import PrivateServersEnabledInUniverseResponse
 from .private_servers_tab import PrivateServersTab
@@ -1381,6 +1430,7 @@ from .reason import Reason
 from .recommendation import Recommendation
 from .recommendation_type import RecommendationType
 from .recommended_event_type import RecommendedEventType
+from .referral_code_type import ReferralCodeType
 from .regex_operation import RegexOperation
 from .regex_status import RegexStatus
 from .reject_transfer_request import RejectTransferRequest
@@ -1392,6 +1442,8 @@ from .report_section import ReportSection
 from .report_section_metadata import ReportSectionMetadata
 from .repository import Repository
 from .requirement_check import RequirementCheck
+from .requirements import Requirements
+from .resolve_affiliate_link_by_referral_code_response import ResolveAffiliateLinkByReferralCodeResponse
 from .resource import Resource
 from .resource_configuration import ResourceConfiguration
 from .resource_type import ResourceType
@@ -1402,6 +1454,7 @@ from .restart_status import RestartStatus
 from .restart_status_place_restart_statuses_type_0 import RestartStatusPlaceRestartStatusesType0
 from .restart_universe_servers_request import RestartUniverseServersRequest
 from .restart_universe_servers_response import RestartUniverseServersResponse
+from .restricted_entity import RestrictedEntity
 from .restriction import Restriction
 from .result_status import ResultStatus
 from .retention_power_curve_data import RetentionPowerCurveData
@@ -2208,9 +2261,6 @@ from .roblox_authentication_api_models_request_finish_ar_pre_auth_passkey_regist
 from .roblox_authentication_api_models_request_finish_passkey_registration_request import (
     RobloxAuthenticationApiModelsRequestFinishPasskeyRegistrationRequest,
 )
-from .roblox_authentication_api_models_request_identity_verification_login_request import (
-    RobloxAuthenticationApiModelsRequestIdentityVerificationLoginRequest,
-)
 from .roblox_authentication_api_models_request_initialize_login_request import (
     RobloxAuthenticationApiModelsRequestInitializeLoginRequest,
 )
@@ -2648,11 +2698,19 @@ from .roblox_followings_api_models_user_following_universe_status_response impor
 from .roblox_friends_api_captcha_status_response_model import RobloxFriendsApiCaptchaStatusResponseModel
 from .roblox_friends_api_follow_count_response import RobloxFriendsApiFollowCountResponse
 from .roblox_friends_api_following_exists_request_model import RobloxFriendsApiFollowingExistsRequestModel
+from .roblox_friends_api_friend_recommendation import RobloxFriendsApiFriendRecommendation
+from .roblox_friends_api_friend_recommendation_context_type import RobloxFriendsApiFriendRecommendationContextType
+from .roblox_friends_api_friend_recommendation_recommendation_type import (
+    RobloxFriendsApiFriendRecommendationRecommendationType,
+)
+from .roblox_friends_api_friend_recommendation_response import RobloxFriendsApiFriendRecommendationResponse
 from .roblox_friends_api_friend_request import RobloxFriendsApiFriendRequest
 from .roblox_friends_api_friend_request_origin_source_type import RobloxFriendsApiFriendRequestOriginSourceType
 from .roblox_friends_api_friend_request_response import RobloxFriendsApiFriendRequestResponse
 from .roblox_friends_api_friend_status_response import RobloxFriendsApiFriendStatusResponse
 from .roblox_friends_api_friend_status_response_status import RobloxFriendsApiFriendStatusResponseStatus
+from .roblox_friends_api_friend_status_response_v2 import RobloxFriendsApiFriendStatusResponseV2
+from .roblox_friends_api_friend_status_response_v2_status import RobloxFriendsApiFriendStatusResponseV2Status
 from .roblox_friends_api_friends_count_response import RobloxFriendsApiFriendsCountResponse
 from .roblox_friends_api_models_response_following_exists_response import (
     RobloxFriendsApiModelsResponseFollowingExistsResponse,
@@ -2669,6 +2727,9 @@ from .roblox_friends_api_models_response_new_friend_requests_count_response impo
 )
 from .roblox_friends_api_models_response_refresh_qr_session_response import (
     RobloxFriendsApiModelsResponseRefreshQrSessionResponse,
+)
+from .roblox_friends_api_models_response_scoped_friend_response import (
+    RobloxFriendsApiModelsResponseScopedFriendResponse,
 )
 from .roblox_friends_api_models_response_trusted_friend_candidate_response import (
     RobloxFriendsApiModelsResponseTrustedFriendCandidateResponse,
@@ -2689,6 +2750,7 @@ from .roblox_friends_api_models_response_user_response_presence_type import (
 from .roblox_friends_api_multiget_are_friends_request_model import RobloxFriendsApiMultigetAreFriendsRequestModel
 from .roblox_friends_api_multiget_are_friends_response import RobloxFriendsApiMultigetAreFriendsResponse
 from .roblox_friends_api_pending_friend_request_count_model import RobloxFriendsApiPendingFriendRequestCountModel
+from .roblox_friends_api_thumbnail_entities import RobloxFriendsApiThumbnailEntities
 from .roblox_game_internationalization_api_associate_localization_tables_to_game_request import (
     RobloxGameInternationalizationApiAssociateLocalizationTablesToGameRequest,
 )
@@ -3013,6 +3075,9 @@ from .roblox_games_api_models_response_purchase_data import RobloxGamesApiModels
 from .roblox_games_api_models_response_refund_policy import RobloxGamesApiModelsResponseRefundPolicy
 from .roblox_games_api_models_response_upsell_ux_treatment import RobloxGamesApiModelsResponseUpsellUxTreatment
 from .roblox_games_api_models_response_upsell_ux_treatment_data import RobloxGamesApiModelsResponseUpsellUxTreatmentData
+from .roblox_global_entities_v1_entity_id_wildcard import RobloxGlobalEntitiesV1EntityIdWildcard
+from .roblox_global_entities_v1_entity_type import RobloxGlobalEntitiesV1EntityType
+from .roblox_global_ids_v1_entity_id import RobloxGlobalIdsV1EntityId
 from .roblox_groups_api_aggregated_results_response_model import RobloxGroupsApiAggregatedResultsResponseModel
 from .roblox_groups_api_announcement_draft_response_model import RobloxGroupsApiAnnouncementDraftResponseModel
 from .roblox_groups_api_announcement_message_response_model import RobloxGroupsApiAnnouncementMessageResponseModel
@@ -3028,7 +3093,6 @@ from .roblox_groups_api_custom_forms_section_model import RobloxGroupsApiCustomF
 from .roblox_groups_api_custom_forms_specs_model import RobloxGroupsApiCustomFormsSpecsModel
 from .roblox_groups_api_field_result_response_model import RobloxGroupsApiFieldResultResponseModel
 from .roblox_groups_api_field_result_response_model_field_type import RobloxGroupsApiFieldResultResponseModelFieldType
-from .roblox_groups_api_get_group_features_response import RobloxGroupsApiGetGroupFeaturesResponse
 from .roblox_groups_api_get_social_link_response import RobloxGroupsApiGetSocialLinkResponse
 from .roblox_groups_api_get_social_link_response_social_links_verification_status import (
     RobloxGroupsApiGetSocialLinkResponseSocialLinksVerificationStatus,
@@ -3039,8 +3103,6 @@ from .roblox_groups_api_group_audit_log_page_response_roblox_groups_api_models_r
 )
 from .roblox_groups_api_group_description_response import RobloxGroupsApiGroupDescriptionResponse
 from .roblox_groups_api_group_detail_response import RobloxGroupsApiGroupDetailResponse
-from .roblox_groups_api_group_feature_response import RobloxGroupsApiGroupFeatureResponse
-from .roblox_groups_api_group_feature_response_feature import RobloxGroupsApiGroupFeatureResponseFeature
 from .roblox_groups_api_group_policies_response import RobloxGroupsApiGroupPoliciesResponse
 from .roblox_groups_api_group_policy_request import RobloxGroupsApiGroupPolicyRequest
 from .roblox_groups_api_group_policy_response import RobloxGroupsApiGroupPolicyResponse
@@ -3644,6 +3706,46 @@ from .roblox_localizationtables_localizationtables_v1_change_agent_change_agent_
 from .roblox_localizationtables_localizationtables_v1_change_agent_optional_id_case import (
     RobloxLocalizationtablesLocalizationtablesV1ChangeAgentOptionalIdCase,
 )
+from .roblox_marketplace_fiat_marketplace_fiat_account_service_v1_beta_1_get_purchaser_payments_response import (
+    RobloxMarketplaceFiatMarketplaceFiatAccountServiceV1Beta1GetPurchaserPaymentsResponse,
+)
+from .roblox_marketplace_fiat_marketplace_fiat_account_service_v1_beta_1_get_seller_account_balance_response import (
+    RobloxMarketplaceFiatMarketplaceFiatAccountServiceV1Beta1GetSellerAccountBalanceResponse,
+)
+from .roblox_marketplace_fiat_marketplace_fiat_account_service_v1_beta_1_get_seller_fiat_products_response import (
+    RobloxMarketplaceFiatMarketplaceFiatAccountServiceV1Beta1GetSellerFiatProductsResponse,
+)
+from .roblox_marketplace_fiat_marketplace_fiat_account_service_v1_beta_1_get_seller_payments_response import (
+    RobloxMarketplaceFiatMarketplaceFiatAccountServiceV1Beta1GetSellerPaymentsResponse,
+)
+from .roblox_marketplace_fiat_marketplace_fiat_account_service_v1_beta_1_get_seller_payouts_response import (
+    RobloxMarketplaceFiatMarketplaceFiatAccountServiceV1Beta1GetSellerPayoutsResponse,
+)
+from .roblox_marketplace_fiat_marketplace_fiat_account_service_v1_beta_1_get_seller_payouts_total_response import (
+    RobloxMarketplaceFiatMarketplaceFiatAccountServiceV1Beta1GetSellerPayoutsTotalResponse,
+)
+from .roblox_marketplace_fiat_shared_v1_beta_1_base_payment import RobloxMarketplaceFiatSharedV1Beta1BasePayment
+from .roblox_marketplace_fiat_shared_v1_beta_1_decimal import RobloxMarketplaceFiatSharedV1Beta1Decimal
+from .roblox_marketplace_fiat_shared_v1_beta_1_fiat_product import RobloxMarketplaceFiatSharedV1Beta1FiatProduct
+from .roblox_marketplace_fiat_shared_v1_beta_1_fiat_product_key import RobloxMarketplaceFiatSharedV1Beta1FiatProductKey
+from .roblox_marketplace_fiat_shared_v1_beta_1_money import RobloxMarketplaceFiatSharedV1Beta1Money
+from .roblox_marketplace_fiat_shared_v1_beta_1_page_response_info import (
+    RobloxMarketplaceFiatSharedV1Beta1PageResponseInfo,
+)
+from .roblox_marketplace_fiat_shared_v1_beta_1_payout import RobloxMarketplaceFiatSharedV1Beta1Payout
+from .roblox_marketplace_fiat_shared_v1_beta_1_product_type import RobloxMarketplaceFiatSharedV1Beta1ProductType
+from .roblox_marketplace_fiat_shared_v1_beta_1_purchase_charge_status import (
+    RobloxMarketplaceFiatSharedV1Beta1PurchaseChargeStatus,
+)
+from .roblox_marketplace_fiat_shared_v1_beta_1_purchase_price_filter import (
+    RobloxMarketplaceFiatSharedV1Beta1PurchasePriceFilter,
+)
+from .roblox_marketplace_fiat_shared_v1_beta_1_purchaser import RobloxMarketplaceFiatSharedV1Beta1Purchaser
+from .roblox_marketplace_fiat_shared_v1_beta_1_purchaser_payment import (
+    RobloxMarketplaceFiatSharedV1Beta1PurchaserPayment,
+)
+from .roblox_marketplace_fiat_shared_v1_beta_1_seller import RobloxMarketplaceFiatSharedV1Beta1Seller
+from .roblox_marketplace_fiat_shared_v1_beta_1_seller_payment import RobloxMarketplaceFiatSharedV1Beta1SellerPayment
 from .roblox_marketplace_topic_discovery_topic_discovery_service_v1_beta_1_avatar_item import (
     RobloxMarketplaceTopicDiscoveryTopicDiscoveryServiceV1Beta1AvatarItem,
 )
@@ -3652,6 +3754,9 @@ from .roblox_marketplace_topic_discovery_topic_discovery_service_v1_beta_1_avata
 )
 from .roblox_marketplace_topic_discovery_topic_discovery_service_v1_beta_1_error import (
     RobloxMarketplaceTopicDiscoveryTopicDiscoveryServiceV1Beta1Error,
+)
+from .roblox_marketplacepublishing_marketplacepublishingrequirementsservice_v1_beta_1_restriction import (
+    RobloxMarketplacepublishingMarketplacepublishingrequirementsserviceV1Beta1Restriction,
 )
 from .roblox_open_cloud_cloud_v2_asset_type import RobloxOpenCloudCloudV2AssetType
 from .roblox_open_cloud_cloud_v2_list_user_restriction_logs_response import (
@@ -3693,9 +3798,14 @@ from .roblox_opencloud_scopeconfiguration_v2_target_type import RobloxOpencloudS
 from .roblox_paging_cursored_paged_result_roblox_friends_api_models_response_friend_response import (
     RobloxPagingCursoredPagedResultRobloxFriendsApiModelsResponseFriendResponse,
 )
+from .roblox_paging_cursored_paged_result_roblox_friends_api_models_response_scoped_friend_response import (
+    RobloxPagingCursoredPagedResultRobloxFriendsApiModelsResponseScopedFriendResponse,
+)
 from .roblox_paging_cursored_paged_result_roblox_friends_api_models_response_trusted_friend_candidate_response import (
     RobloxPagingCursoredPagedResultRobloxFriendsApiModelsResponseTrustedFriendCandidateResponse,
 )
+from .roblox_payments_shared_v1_payout_status import RobloxPaymentsSharedV1PayoutStatus
+from .roblox_payments_shared_v1_product_namespace import RobloxPaymentsSharedV1ProductNamespace
 from .roblox_platform_avatar_body_colors_model_v2 import RobloxPlatformAvatarBodyColorsModelV2
 from .roblox_platform_universe_settings_universe_avatar_asset_override_response_model import (
     RobloxPlatformUniverseSettingsUniverseAvatarAssetOverrideResponseModel,
@@ -4206,7 +4316,10 @@ from .server_type import ServerType
 from .service_configuration import ServiceConfiguration
 from .service_efficiency_api_money import ServiceEfficiencyApiMoney
 from .service_usage import ServiceUsage
+from .set_asset_version_metadata_request import SetAssetVersionMetadataRequest
 from .set_matchmaking_scoring_configuration_response import SetMatchmakingScoringConfigurationResponse
+from .set_package_version_note_request import SetPackageVersionNoteRequest
+from .set_package_version_note_response import SetPackageVersionNoteResponse
 from .set_place_matchmaking_scoring_configuration_request import SetPlaceMatchmakingScoringConfigurationRequest
 from .set_service_efficiency_payment_method_response import SetServiceEfficiencyPaymentMethodResponse
 from .set_start_place_override_enabled_request_body import SetStartPlaceOverrideEnabledRequestBody
@@ -4256,6 +4369,7 @@ from .targeting_dimensions_age_groups_item import TargetingDimensionsAgeGroupsIt
 from .targeting_dimensions_devices_item import TargetingDimensionsDevicesItem
 from .targeting_dimensions_regions_item import TargetingDimensionsRegionsItem
 from .targeting_regions_item import TargetingRegionsItem
+from .task_log_entry import TaskLogEntry
 from .tax_id import TaxId
 from .tax_id_type import TaxIdType
 from .test_start_place_override_response import TestStartPlaceOverrideResponse
@@ -4318,6 +4432,8 @@ from .universe_transaction_status_response import UniverseTransactionStatusRespo
 from .universe_visibility import UniverseVisibility
 from .update_account_request import UpdateAccountRequest
 from .update_account_response import UpdateAccountResponse
+from .update_affiliate_link_request import UpdateAffiliateLinkRequest
+from .update_affiliate_link_response import UpdateAffiliateLinkResponse
 from .update_beta_feature_request import UpdateBetaFeatureRequest
 from .update_budget import UpdateBudget
 from .update_campaign_ad_request import UpdateCampaignAdRequest
@@ -4412,11 +4528,15 @@ __all__ = (
     "AdCreditConversionPreview",
     "AdCreditConversionTierBreakdown",
     "AdCreditConversionTierBreakdownTier",
+    "AddOrReplaceSymbolicLinksInPlaceRequest",
     "Address",
     "AdFormat",
     "AdsManagementApiCreator",
     "AdsPerformanceEvidence",
     "AdvertisableUniverse",
+    "AffiliateLink",
+    "AffiliateLinksApiErrorCode",
+    "AffiliateLinksApiErrorResponse",
     "AgeGuidelinesInsight",
     "AgentResponse",
     "AgentType",
@@ -4563,6 +4683,9 @@ __all__ = (
     "CampaignVideoSource",
     "CancelTransferRequest",
     "CanInviteUserResponse",
+    "CanPublishRequest",
+    "CanPublishResponse",
+    "CanPublishResponseResultType0",
     "CanUseApiKeysRequest",
     "CanUseApiKeysResponse",
     "Capabilities",
@@ -4652,6 +4775,8 @@ __all__ = (
     "ContentMessage",
     "CoreContentTransactionApiErrorResponse",
     "CoreContentTransactionApiTimestamp",
+    "CreateAffiliateLinkRequest",
+    "CreateAffiliateLinkResponse",
     "CreateBetaFeatureRequest",
     "CreateCampaignRequest",
     "CreateCampaignRequestObjective",
@@ -4666,6 +4791,9 @@ __all__ = (
     "CreateExperimentData",
     "CreateExperimentResponse",
     "CreateGameEventRequest",
+    "CreateGameServerRequest",
+    "CreateGameServerRequestServerType",
+    "CreateGameServerTaskRequest",
     "CreateLookRequest",
     "CreateLookResponse",
     "CreateMatchmakingPlayerAttributeDefinitionRequest",
@@ -4817,6 +4945,7 @@ __all__ = (
     "DeleteCustomMatchmakingSignalResponse",
     "DeleteDashboardResponse",
     "DeleteDraftRequest",
+    "DeleteGameServerResponse",
     "DeleteMatchmakingPlayerAttributeDefinitionResponse",
     "DeleteMatchmakingScoringConfigurationResponse",
     "DeleteMatchmakingServerAttributeDefinitionResponse",
@@ -4839,11 +4968,14 @@ __all__ = (
     "Discount",
     "DiscountInformation",
     "DisplayProperties",
+    "DmaasListGameServersResponse",
     "DmaasOperation",
+    "DmaasProblemDetails",
     "DraftHashResponse",
     "EligibilityCheck",
     "EligibilityRequirement",
     "EligibilityRequirementResult",
+    "EntityType",
     "EntriesGetEntryAsyncResponse200",
     "EntriesGetEntryVersionAsyncResponse200",
     "EntriesIncrementEntryAsyncResponse200",
@@ -4859,11 +4991,13 @@ __all__ = (
     "ErrorLogDetail",
     "ErrorLogDetailResponse",
     "ErrorResponse",
+    "ErrorResult",
     "EventCategory",
     "EventMedia",
     "EventRankedCategory",
     "EventVisibility",
     "ExitReason",
+    "ExperienceJoinData",
     "ExperienceQualityEvidence",
     "ExperienceQualityInsight",
     "ExperienceReview",
@@ -4882,6 +5016,7 @@ __all__ = (
     "ExperimentSummary",
     "ExternalSourceAssetIdentifier",
     "FailureReason",
+    "FallbackType",
     "FeatureAttribute",
     "FeatureAttributes",
     "FeaturingStatus",
@@ -4917,10 +5052,16 @@ __all__ = (
     "GameServerPlayerResponse",
     "GameServerResponse",
     "GameServerResponsePageResponse",
+    "GameServerTaskError",
+    "GameServerTaskLogsResponse",
+    "GameServerTaskOutput",
+    "GameServerTaskResponse",
     "GameUpdateStatus",
     "GameUpdateStatusPlaceUpdateStatusesType0",
     "GameVoteResponse",
     "GameVoteResponseApiArrayResponse",
+    "GatewayError",
+    "GatewayErrorBody",
     "GeneratedMaterial",
     "GenerateMaterialOperationResponse",
     "GenerateMaterialRequest",
@@ -4940,6 +5081,7 @@ __all__ = (
     "GetAssetDependenciesPageResponse",
     "GetAssetDependenciesRequest",
     "GetAssetDependenciesResult",
+    "GetAssetPackageMetadataRequest",
     "GetAudioMetadataResponse",
     "GetBenchmarkScorecardResponse",
     "GetBenchmarkScorecardResponsePercentileMap",
@@ -4949,6 +5091,7 @@ __all__ = (
     "GetCreatorContactResponse",
     "GetCreatorDevexEligibleRobuxResponse",
     "GetCreatorInvoiceReadinessResponse",
+    "GetCreatorMetadataResponse",
     "GetDashboardResponse",
     "GetDeepCopyOperationStatusResponse",
     "GetExperimentOperationStatusResponse",
@@ -4957,6 +5100,7 @@ __all__ = (
     "GetFeedsResponse",
     "GetGenerateMaterialOperationResponse",
     "GetGenerateMaterialRequest",
+    "GetGroupEligibilityResponse",
     "GetInsightResponse",
     "GetInsightsResponse",
     "GetInstanceMetadata",
@@ -4976,7 +5120,13 @@ __all__ = (
     "GetNotificationsAnalyticsResponse",
     "GetNotificationsAnalyticsResponseCampaignsType0Item",
     "GetNotificationsAnalyticsResponseOverviewType0",
+    "GetPackageMetadata",
+    "GetPackageMetadataResponse",
+    "GetPackageVersionNoteRequest",
+    "GetPackageVersionNoteResponse",
     "GetPlaceContributorsResponse",
+    "GetPlaceSafetyStatusByIdResponse",
+    "GetPlaceSafetyStatusByIdResponsePlaceSafetyStatusType0",
     "GetPlaceVersionHistoryResponse",
     "GetPrivateServerListResponse",
     "GetRequirementsResponse",
@@ -4986,6 +5136,7 @@ __all__ = (
     "GetSessionPlacesWithVersionsResponse",
     "GetStartPlaceOverrideResponse",
     "GetStatusRequest",
+    "GetUniverseEligibilityResponse",
     "GetUpdateStatusResponse",
     "GetUploadMaterialAsyncRequest",
     "GetUploadMaterialAsyncResponse",
@@ -5248,6 +5399,7 @@ __all__ = (
     "LaunchUpdateResponse",
     "LinkType",
     "ListAdvertisableUniversesResponse",
+    "ListAffiliateLinksResponse",
     "ListAllBetaFeaturesResponse",
     "ListAllPluginMetadataResponse",
     "ListAssetQuotasResponse",
@@ -5268,6 +5420,7 @@ __all__ = (
     "ListGamePassConfigsByUniverseResponse",
     "ListGameServerLogsResponse",
     "ListGameServersResponse",
+    "ListGameServerTasksResponse",
     "ListGroupForumCategoriesResponse",
     "ListGroupForumCommentsResponse",
     "ListGroupForumPostsResponse",
@@ -5323,7 +5476,9 @@ __all__ = (
     "MarketplaceFiatServiceCreatorStoreProduct",
     "MarketplaceFiatServiceCreatorStoreProductRestrictionsType0Item",
     "MarketplaceFiatServiceDecimal",
+    "MarketplaceFiatServiceModelsPriceFilter",
     "MarketplaceFiatServiceMoney",
+    "MarketplacePublishingRequirementsApiGetRequirementsResponse",
     "MarketplaceType",
     "MatchmakingAttributeAggregation",
     "MatchmakingAttributeDataType",
@@ -5391,6 +5546,7 @@ __all__ = (
     "OpenCloudErrorOfCustomDashboardErrorDetails",
     "OpenCloudErrorOfCustomDashboardErrorDetailsReasonType0Type0",
     "OpenCloudErrorResponseOfCustomDashboardError",
+    "OpenCloudUniversesServiceUniverse",
     "OpenCloudUsersOperation",
     "OpenCloudUsersStatus",
     "OpenUseModel",
@@ -5407,9 +5563,13 @@ __all__ = (
     "OrderedDataStoreEntry",
     "OrganizationsServiceApiErrorCode",
     "OrganizationsServiceApiErrorResponse",
+    "OrganizationsServiceApiSortOrder",
     "OutlierData",
     "OwnershipTransferApiErrorCode",
     "OwnershipTransferApiErrorResponse",
+    "PackagesApiCreatorType",
+    "PackagesApiSortOrder",
+    "PackageVersionNote",
     "PagedLook",
     "PagedLookItem",
     "PaginatedGameEventsResponse",
@@ -5529,6 +5689,7 @@ __all__ = (
     "PrivateServerPermissionsResponse",
     "PrivateServerPlayerResponse",
     "PrivateServerResponse",
+    "PrivateServersApiGameServerResponse",
     "PrivateServersApiSortOrder",
     "PrivateServersEnabledInUniverseResponse",
     "PrivateServersTab",
@@ -5580,6 +5741,7 @@ __all__ = (
     "Recommendation",
     "RecommendationType",
     "RecommendedEventType",
+    "ReferralCodeType",
     "RegexOperation",
     "RegexStatus",
     "RejectTransferRequest",
@@ -5591,6 +5753,8 @@ __all__ = (
     "ReportSectionMetadata",
     "Repository",
     "RequirementCheck",
+    "Requirements",
+    "ResolveAffiliateLinkByReferralCodeResponse",
     "Resource",
     "ResourceConfiguration",
     "ResourceType",
@@ -5601,6 +5765,7 @@ __all__ = (
     "RestartStatusPlaceRestartStatusesType0",
     "RestartUniverseServersRequest",
     "RestartUniverseServersResponse",
+    "RestrictedEntity",
     "Restriction",
     "ResultStatus",
     "RetentionPowerCurveData",
@@ -5971,7 +6136,6 @@ __all__ = (
     "RobloxAuthenticationApiModelsRequestExternalLoginRequestIdentityProvider",
     "RobloxAuthenticationApiModelsRequestFinishARPreAuthPasskeyRegistrationRequest",
     "RobloxAuthenticationApiModelsRequestFinishPasskeyRegistrationRequest",
-    "RobloxAuthenticationApiModelsRequestIdentityVerificationLoginRequest",
     "RobloxAuthenticationApiModelsRequestInitializeLoginRequest",
     "RobloxAuthenticationApiModelsRequestInitializeLoginRequestCtype",
     "RobloxAuthenticationApiModelsRequestLinkStepUp",
@@ -6169,18 +6333,25 @@ __all__ = (
     "RobloxFriendsApiCaptchaStatusResponseModel",
     "RobloxFriendsApiFollowCountResponse",
     "RobloxFriendsApiFollowingExistsRequestModel",
+    "RobloxFriendsApiFriendRecommendation",
+    "RobloxFriendsApiFriendRecommendationContextType",
+    "RobloxFriendsApiFriendRecommendationRecommendationType",
+    "RobloxFriendsApiFriendRecommendationResponse",
     "RobloxFriendsApiFriendRequest",
     "RobloxFriendsApiFriendRequestOriginSourceType",
     "RobloxFriendsApiFriendRequestResponse",
     "RobloxFriendsApiFriendsCountResponse",
     "RobloxFriendsApiFriendStatusResponse",
     "RobloxFriendsApiFriendStatusResponseStatus",
+    "RobloxFriendsApiFriendStatusResponseV2",
+    "RobloxFriendsApiFriendStatusResponseV2Status",
     "RobloxFriendsApiModelsResponseFollowingExistsResponse",
     "RobloxFriendsApiModelsResponseFollowingExistsResponseModel",
     "RobloxFriendsApiModelsResponseFriendResponse",
     "RobloxFriendsApiModelsResponseFriendsPageMetadataResponse",
     "RobloxFriendsApiModelsResponseNewFriendRequestsCountResponse",
     "RobloxFriendsApiModelsResponseRefreshQrSessionResponse",
+    "RobloxFriendsApiModelsResponseScopedFriendResponse",
     "RobloxFriendsApiModelsResponseTrustedFriendCandidateResponse",
     "RobloxFriendsApiModelsResponseTrustedFriendRequestResponse",
     "RobloxFriendsApiModelsResponseUserPresenceResponse",
@@ -6190,6 +6361,7 @@ __all__ = (
     "RobloxFriendsApiMultigetAreFriendsRequestModel",
     "RobloxFriendsApiMultigetAreFriendsResponse",
     "RobloxFriendsApiPendingFriendRequestCountModel",
+    "RobloxFriendsApiThumbnailEntities",
     "RobloxGameInternationalizationApiAssociateLocalizationTablesToGameRequest",
     "RobloxGameInternationalizationApiAssociateLocalizationTablesToGameResponse",
     "RobloxGameInternationalizationApiAutoLocalizationMetadataResponse",
@@ -6312,6 +6484,9 @@ __all__ = (
     "RobloxGamesApiModelsResponseRefundPolicy",
     "RobloxGamesApiModelsResponseUpsellUxTreatment",
     "RobloxGamesApiModelsResponseUpsellUxTreatmentData",
+    "RobloxGlobalEntitiesV1EntityIdWildcard",
+    "RobloxGlobalEntitiesV1EntityType",
+    "RobloxGlobalIdsV1EntityId",
     "RobloxGroupsApiAggregatedResultsResponseModel",
     "RobloxGroupsApiAnnouncementDraftResponseModel",
     "RobloxGroupsApiAnnouncementMessageResponseModel",
@@ -6327,15 +6502,12 @@ __all__ = (
     "RobloxGroupsApiCustomFormsSpecsModel",
     "RobloxGroupsApiFieldResultResponseModel",
     "RobloxGroupsApiFieldResultResponseModelFieldType",
-    "RobloxGroupsApiGetGroupFeaturesResponse",
     "RobloxGroupsApiGetSocialLinkResponse",
     "RobloxGroupsApiGetSocialLinkResponseSocialLinksVerificationStatus",
     "RobloxGroupsApiGroupAllRolesResponse",
     "RobloxGroupsApiGroupAuditLogPageResponseRobloxGroupsApiModelsResponseGroupAuditLogResponseItem",
     "RobloxGroupsApiGroupDescriptionResponse",
     "RobloxGroupsApiGroupDetailResponse",
-    "RobloxGroupsApiGroupFeatureResponse",
-    "RobloxGroupsApiGroupFeatureResponseFeature",
     "RobloxGroupsApiGroupPoliciesResponse",
     "RobloxGroupsApiGroupPolicyRequest",
     "RobloxGroupsApiGroupPolicyResponse",
@@ -6613,6 +6785,27 @@ __all__ = (
     "RobloxLocalizationtablesLocalizationtablesV1ChangeAgent",
     "RobloxLocalizationtablesLocalizationtablesV1ChangeAgentChangeAgentType",
     "RobloxLocalizationtablesLocalizationtablesV1ChangeAgentOptionalIdCase",
+    "RobloxMarketplaceFiatMarketplaceFiatAccountServiceV1Beta1GetPurchaserPaymentsResponse",
+    "RobloxMarketplaceFiatMarketplaceFiatAccountServiceV1Beta1GetSellerAccountBalanceResponse",
+    "RobloxMarketplaceFiatMarketplaceFiatAccountServiceV1Beta1GetSellerFiatProductsResponse",
+    "RobloxMarketplaceFiatMarketplaceFiatAccountServiceV1Beta1GetSellerPaymentsResponse",
+    "RobloxMarketplaceFiatMarketplaceFiatAccountServiceV1Beta1GetSellerPayoutsResponse",
+    "RobloxMarketplaceFiatMarketplaceFiatAccountServiceV1Beta1GetSellerPayoutsTotalResponse",
+    "RobloxMarketplaceFiatSharedV1Beta1BasePayment",
+    "RobloxMarketplaceFiatSharedV1Beta1Decimal",
+    "RobloxMarketplaceFiatSharedV1Beta1FiatProduct",
+    "RobloxMarketplaceFiatSharedV1Beta1FiatProductKey",
+    "RobloxMarketplaceFiatSharedV1Beta1Money",
+    "RobloxMarketplaceFiatSharedV1Beta1PageResponseInfo",
+    "RobloxMarketplaceFiatSharedV1Beta1Payout",
+    "RobloxMarketplaceFiatSharedV1Beta1ProductType",
+    "RobloxMarketplaceFiatSharedV1Beta1PurchaseChargeStatus",
+    "RobloxMarketplaceFiatSharedV1Beta1PurchasePriceFilter",
+    "RobloxMarketplaceFiatSharedV1Beta1Purchaser",
+    "RobloxMarketplaceFiatSharedV1Beta1PurchaserPayment",
+    "RobloxMarketplaceFiatSharedV1Beta1Seller",
+    "RobloxMarketplaceFiatSharedV1Beta1SellerPayment",
+    "RobloxMarketplacepublishingMarketplacepublishingrequirementsserviceV1Beta1Restriction",
     "RobloxMarketplaceTopicDiscoveryTopicDiscoveryServiceV1Beta1AvatarItem",
     "RobloxMarketplaceTopicDiscoveryTopicDiscoveryServiceV1Beta1AvatarItemItemType",
     "RobloxMarketplaceTopicDiscoveryTopicDiscoveryServiceV1Beta1Error",
@@ -6636,7 +6829,10 @@ __all__ = (
     "RobloxOpencloudScopeconfigurationV2TargetPartTypesValueType",
     "RobloxOpencloudScopeconfigurationV2TargetType",
     "RobloxPagingCursoredPagedResultRobloxFriendsApiModelsResponseFriendResponse",
+    "RobloxPagingCursoredPagedResultRobloxFriendsApiModelsResponseScopedFriendResponse",
     "RobloxPagingCursoredPagedResultRobloxFriendsApiModelsResponseTrustedFriendCandidateResponse",
+    "RobloxPaymentsSharedV1PayoutStatus",
+    "RobloxPaymentsSharedV1ProductNamespace",
     "RobloxPlatformAvatarBodyColorsModelV2",
     "RobloxPlatformUniverseSettingsUniverseAvatarAssetOverrideResponseModel",
     "RobloxPlatformUserPhoneNumberVerificationModelsPendingVerificationResponse",
@@ -6897,7 +7093,10 @@ __all__ = (
     "ServiceConfiguration",
     "ServiceEfficiencyApiMoney",
     "ServiceUsage",
+    "SetAssetVersionMetadataRequest",
     "SetMatchmakingScoringConfigurationResponse",
+    "SetPackageVersionNoteRequest",
+    "SetPackageVersionNoteResponse",
     "SetPlaceMatchmakingScoringConfigurationRequest",
     "SetServiceEfficiencyPaymentMethodResponse",
     "SetStartPlaceOverrideEnabledRequestBody",
@@ -6947,6 +7146,7 @@ __all__ = (
     "TargetingDimensionsDevicesItem",
     "TargetingDimensionsRegionsItem",
     "TargetingRegionsItem",
+    "TaskLogEntry",
     "TaxId",
     "TaxIdType",
     "TestStartPlaceOverrideResponse",
@@ -7009,6 +7209,8 @@ __all__ = (
     "UniverseVisibility",
     "UpdateAccountRequest",
     "UpdateAccountResponse",
+    "UpdateAffiliateLinkRequest",
+    "UpdateAffiliateLinkResponse",
     "UpdateBetaFeatureRequest",
     "UpdateBudget",
     "UpdateCampaignAdRequest",

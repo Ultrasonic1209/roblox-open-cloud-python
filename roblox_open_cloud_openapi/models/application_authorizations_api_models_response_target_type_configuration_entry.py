@@ -12,12 +12,13 @@ T = TypeVar("T", bound="ApplicationAuthorizationsApiModelsResponseTargetTypeConf
 
 @_attrs_define
 class ApplicationAuthorizationsApiModelsResponseTargetTypeConfigurationEntry:
-    """
+    """A supported target type.
+
     Attributes:
-        name (str):
-        required_parts (list[str] | None | Unset):
-        optional_parts (list[str] | None | Unset):
-        translation_key (None | str | Unset):
+        name (str): Name of the target type.
+        required_parts (list[str] | None | Unset): Target parts required for this target type.
+        optional_parts (list[str] | None | Unset): Target parts optional for this target type.
+        translation_key (None | str | Unset): Translation key for the target type label.
     """
 
     name: str

@@ -12,17 +12,20 @@ T = TypeVar("T", bound="ApplicationAuthorizationsApiModelsResponseScopeConfigura
 
 @_attrs_define
 class ApplicationAuthorizationsApiModelsResponseScopeConfigurationEntry:
-    """
+    """A single supported scope, identified by the (scope type, operation) pair.
+
     Attributes:
-        scope_type (str):
-        operation (str):
-        target_type (None | str | Unset):
-        translation_key (None | str | Unset):
-        description (None | str | Unset):
-        risk_level (None | str | Unset):
-        group_allowed (bool | Unset):
-        first_party_o_auth_only (bool | Unset):
-        categories (list[str] | None | Unset):
+        scope_type (str): Scope type this scope belongs to.
+        operation (str): Operation this scope grants, e.g. "read"/"write".
+        target_type (None | str | Unset): Target type this scope applies to.
+        translation_key (None | str | Unset): Translation key for this scope's description. Used by the front end.
+        description (None | str | Unset): Localized scope description, or null when unavailable.
+        risk_level (None | str | Unset): Risk level associated with this scope ("Low"/"Moderate"/"High"), or null. Used
+            by the front end.
+        group_allowed (bool | Unset): Whether this scope is allowed on group-owned API keys.
+        first_party_o_auth_only (bool | Unset): Whether this scope may only be granted to first-party OAuth
+            applications.
+        categories (list[str] | None | Unset): App categories this scope belongs to, or null if none are assigned.
     """
 
     scope_type: str

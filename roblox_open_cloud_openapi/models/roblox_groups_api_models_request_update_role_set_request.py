@@ -18,7 +18,7 @@ class RobloxGroupsApiModelsRequestUpdateRoleSetRequest:
         name (str | Unset): The name of the role. Required on every call, even when it does not change. It must be
             unique in the group.
         description (str | Unset): Deprecated. The description of the role. Responses may return it empty, and updates
-            may be ignored.
+            may be ignored. When updates are not ignored, leaving it out clears the description.
         rank (int | Unset): The rank of the role, from 1 to 255. Required on every call, even when it does not change.
             Experiences can read it with GetRankInGroup. It does not change the position of the role in the role list.
         color (int | Unset): Optional. The color of the role, as a number from 0 to 16. When omitted, the color does not

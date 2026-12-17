@@ -12,10 +12,11 @@ T = TypeVar("T", bound="ApplicationAuthorizationsApiModelsResponseOperationConfi
 
 @_attrs_define
 class ApplicationAuthorizationsApiModelsResponseOperationConfigurationEntry:
-    """
+    """A supported operation.
+
     Attributes:
-        name (str):
-        translation_key (None | str | Unset):
+        name (str): Name of the operation.
+        translation_key (None | str | Unset): Translation key for the operation label.
     """
 
     name: str

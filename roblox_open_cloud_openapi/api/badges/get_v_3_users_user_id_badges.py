@@ -42,7 +42,7 @@ from ...types import Unset
 
 
 def _get_kwargs(
-    user_id: int,
+    user_id: str,
     *,
     limit: GetV3UsersUserIdBadgesLimit | Unset = GetV3UsersUserIdBadgesLimit.VALUE_10,
     cursor: str | Unset = UNSET,
@@ -113,7 +113,7 @@ def _build_response(
     "Roblox has deprecated this endpoint. See documentation: https://create.roblox.com/docs/cloud/reference/features/badges#badges_get_v3_users__userId__badges"
 )
 def sync_detailed(
-    user_id: int,
+    user_id: str,
     *,
     client: AuthenticatedClient,
     limit: GetV3UsersUserIdBadgesLimit | Unset = GetV3UsersUserIdBadgesLimit.VALUE_10,
@@ -125,7 +125,10 @@ def sync_detailed(
      Respects inventory privacy settings when evaluating which awarded badges are visible.
 
     Args:
-        user_id (int):
+        user_id (str): A scoped Roblox user identifier of the form
+            `U{codecVersion}.{base64UrlId}`, where `base64UrlId` is the unpadded base64url encoding of
+            17 bytes (1-byte domain type, 8-byte domain ID, 8-byte effective user ID). Example:
+            U1.AQAAAAAAAAcaAAAAAAAAAAE.
         limit (GetV3UsersUserIdBadgesLimit | Unset):  Default:
             GetV3UsersUserIdBadgesLimit.VALUE_10.
         cursor (str | Unset):
@@ -158,7 +161,7 @@ def sync_detailed(
     "Roblox has deprecated this endpoint. See documentation: https://create.roblox.com/docs/cloud/reference/features/badges#badges_get_v3_users__userId__badges"
 )
 def sync(
-    user_id: int,
+    user_id: str,
     *,
     client: AuthenticatedClient,
     limit: GetV3UsersUserIdBadgesLimit | Unset = GetV3UsersUserIdBadgesLimit.VALUE_10,
@@ -170,7 +173,10 @@ def sync(
      Respects inventory privacy settings when evaluating which awarded badges are visible.
 
     Args:
-        user_id (int):
+        user_id (str): A scoped Roblox user identifier of the form
+            `U{codecVersion}.{base64UrlId}`, where `base64UrlId` is the unpadded base64url encoding of
+            17 bytes (1-byte domain type, 8-byte domain ID, 8-byte effective user ID). Example:
+            U1.AQAAAAAAAAcaAAAAAAAAAAE.
         limit (GetV3UsersUserIdBadgesLimit | Unset):  Default:
             GetV3UsersUserIdBadgesLimit.VALUE_10.
         cursor (str | Unset):
@@ -198,7 +204,7 @@ def sync(
     "Roblox has deprecated this endpoint. See documentation: https://create.roblox.com/docs/cloud/reference/features/badges#badges_get_v3_users__userId__badges"
 )
 async def asyncio_detailed(
-    user_id: int,
+    user_id: str,
     *,
     client: AuthenticatedClient,
     limit: GetV3UsersUserIdBadgesLimit | Unset = GetV3UsersUserIdBadgesLimit.VALUE_10,
@@ -210,7 +216,10 @@ async def asyncio_detailed(
      Respects inventory privacy settings when evaluating which awarded badges are visible.
 
     Args:
-        user_id (int):
+        user_id (str): A scoped Roblox user identifier of the form
+            `U{codecVersion}.{base64UrlId}`, where `base64UrlId` is the unpadded base64url encoding of
+            17 bytes (1-byte domain type, 8-byte domain ID, 8-byte effective user ID). Example:
+            U1.AQAAAAAAAAcaAAAAAAAAAAE.
         limit (GetV3UsersUserIdBadgesLimit | Unset):  Default:
             GetV3UsersUserIdBadgesLimit.VALUE_10.
         cursor (str | Unset):
@@ -241,7 +250,7 @@ async def asyncio_detailed(
     "Roblox has deprecated this endpoint. See documentation: https://create.roblox.com/docs/cloud/reference/features/badges#badges_get_v3_users__userId__badges"
 )
 async def asyncio(
-    user_id: int,
+    user_id: str,
     *,
     client: AuthenticatedClient,
     limit: GetV3UsersUserIdBadgesLimit | Unset = GetV3UsersUserIdBadgesLimit.VALUE_10,
@@ -253,7 +262,10 @@ async def asyncio(
      Respects inventory privacy settings when evaluating which awarded badges are visible.
 
     Args:
-        user_id (int):
+        user_id (str): A scoped Roblox user identifier of the form
+            `U{codecVersion}.{base64UrlId}`, where `base64UrlId` is the unpadded base64url encoding of
+            17 bytes (1-byte domain type, 8-byte domain ID, 8-byte effective user ID). Example:
+            U1.AQAAAAAAAAcaAAAAAAAAAAE.
         limit (GetV3UsersUserIdBadgesLimit | Unset):  Default:
             GetV3UsersUserIdBadgesLimit.VALUE_10.
         cursor (str | Unset):

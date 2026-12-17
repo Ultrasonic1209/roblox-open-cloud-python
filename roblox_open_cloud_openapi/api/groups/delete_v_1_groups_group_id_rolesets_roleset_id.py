@@ -23,7 +23,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response
 
 """
-{'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-primary-feature': 'Groups'}
+{'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 100}, 'perIp': {'period': 'MINUTE', 'maxInPeriod': 1000}}, 'x-roblox-scopes': [{'name': 'group.role:write', 'firstPartyOAuthOnly': True}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-primary-feature': 'Groups'}
 """
 
 
@@ -66,6 +66,10 @@ def _parse_response(
         response_403 = cast(Any, None)
         return response_403
 
+    if response.status_code == 409:
+        response_409 = cast(Any, None)
+        return response_409
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -95,9 +99,10 @@ def sync_detailed(
     The Guest and base Member roles cannot be deleted. In older groups, the owner role cannot be deleted
     either. Callers get an error when the group would have too few roles left, or when the group is
     locked.
-    If another role delete in the group is in progress, the role may not be deleted, and the call still
-    succeeds. Get the roles of the group to confirm.
-    A 504 response does not mean that the delete failed. Get the roles of the group before you retry.
+    If another role delete in the group is in progress, the role is not deleted, and the call returns
+    409 or succeeds. Get the roles of the group to confirm.
+    A 500 or 504 response does not mean that the delete failed. Get the roles of the group before you
+    retry.
 
     Args:
         group_id (int):
@@ -135,9 +140,10 @@ def sync(
     The Guest and base Member roles cannot be deleted. In older groups, the owner role cannot be deleted
     either. Callers get an error when the group would have too few roles left, or when the group is
     locked.
-    If another role delete in the group is in progress, the role may not be deleted, and the call still
-    succeeds. Get the roles of the group to confirm.
-    A 504 response does not mean that the delete failed. Get the roles of the group before you retry.
+    If another role delete in the group is in progress, the role is not deleted, and the call returns
+    409 or succeeds. Get the roles of the group to confirm.
+    A 500 or 504 response does not mean that the delete failed. Get the roles of the group before you
+    retry.
 
     Args:
         group_id (int):
@@ -170,9 +176,10 @@ async def asyncio_detailed(
     The Guest and base Member roles cannot be deleted. In older groups, the owner role cannot be deleted
     either. Callers get an error when the group would have too few roles left, or when the group is
     locked.
-    If another role delete in the group is in progress, the role may not be deleted, and the call still
-    succeeds. Get the roles of the group to confirm.
-    A 504 response does not mean that the delete failed. Get the roles of the group before you retry.
+    If another role delete in the group is in progress, the role is not deleted, and the call returns
+    409 or succeeds. Get the roles of the group to confirm.
+    A 500 or 504 response does not mean that the delete failed. Get the roles of the group before you
+    retry.
 
     Args:
         group_id (int):
@@ -208,9 +215,10 @@ async def asyncio(
     The Guest and base Member roles cannot be deleted. In older groups, the owner role cannot be deleted
     either. Callers get an error when the group would have too few roles left, or when the group is
     locked.
-    If another role delete in the group is in progress, the role may not be deleted, and the call still
-    succeeds. Get the roles of the group to confirm.
-    A 504 response does not mean that the delete failed. Get the roles of the group before you retry.
+    If another role delete in the group is in progress, the role is not deleted, and the call returns
+    409 or succeeds. Get the roles of the group to confirm.
+    A 500 or 504 response does not mean that the delete failed. Get the roles of the group before you
+    retry.
 
     Args:
         group_id (int):

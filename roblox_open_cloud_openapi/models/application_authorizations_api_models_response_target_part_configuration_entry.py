@@ -12,12 +12,13 @@ T = TypeVar("T", bound="ApplicationAuthorizationsApiModelsResponseTargetPartConf
 
 @_attrs_define
 class ApplicationAuthorizationsApiModelsResponseTargetPartConfigurationEntry:
-    """
+    """A supported target part.
+
     Attributes:
-        name (str):
-        type_ (None | str | Unset):
-        constraints (list[str] | None | Unset):
-        translation_key (None | str | Unset):
+        name (str): Name of the target part.
+        type_ (None | str | Unset): Value type of the target part ("Int64"/"String").
+        constraints (list[str] | None | Unset): Constraints on the target part value.
+        translation_key (None | str | Unset): Translation key for the target part label.
     """
 
     name: str

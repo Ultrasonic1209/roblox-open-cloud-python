@@ -28,7 +28,9 @@ from ...types import UNSET, Response
 
 from ...models.asset_sub_type import AssetSubType
 from ...models.asset_type import AssetType
-from ...models.get_requirements_response import GetRequirementsResponse
+from ...models.marketplace_publishing_requirements_api_get_requirements_response import (
+    MarketplacePublishingRequirementsApiGetRequirementsResponse,
+)
 from ...models.marketplace_type import MarketplaceType
 from ...models.requirement_check import RequirementCheck
 from ...types import Unset
@@ -93,9 +95,9 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> GetRequirementsResponse | None:
+) -> MarketplacePublishingRequirementsApiGetRequirementsResponse | None:
     if response.status_code == 200:
-        response_200 = GetRequirementsResponse.from_dict(response.json())
+        response_200 = MarketplacePublishingRequirementsApiGetRequirementsResponse.from_dict(response.json())
 
         return response_200
 
@@ -107,7 +109,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[GetRequirementsResponse]:
+) -> Response[MarketplacePublishingRequirementsApiGetRequirementsResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -125,7 +127,7 @@ def sync_detailed(
     asset_id: int | Unset = UNSET,
     asset_version_number: int | Unset = UNSET,
     requirement_checks: list[RequirementCheck] | Unset = UNSET,
-) -> Response[GetRequirementsResponse]:
+) -> Response[MarketplacePublishingRequirementsApiGetRequirementsResponse]:
     """Gets publishing and pricing requirements for a given CreatorStore product and Creator
 
     Args:
@@ -141,7 +143,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[GetRequirementsResponse]
+        Response[MarketplacePublishingRequirementsApiGetRequirementsResponse]
     """
 
     kwargs = _get_kwargs(
@@ -169,7 +171,7 @@ def sync(
     asset_id: int | Unset = UNSET,
     asset_version_number: int | Unset = UNSET,
     requirement_checks: list[RequirementCheck] | Unset = UNSET,
-) -> GetRequirementsResponse | None:
+) -> MarketplacePublishingRequirementsApiGetRequirementsResponse | None:
     """Gets publishing and pricing requirements for a given CreatorStore product and Creator
 
     Args:
@@ -185,7 +187,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        GetRequirementsResponse
+        MarketplacePublishingRequirementsApiGetRequirementsResponse
     """
 
     return sync_detailed(
@@ -208,7 +210,7 @@ async def asyncio_detailed(
     asset_id: int | Unset = UNSET,
     asset_version_number: int | Unset = UNSET,
     requirement_checks: list[RequirementCheck] | Unset = UNSET,
-) -> Response[GetRequirementsResponse]:
+) -> Response[MarketplacePublishingRequirementsApiGetRequirementsResponse]:
     """Gets publishing and pricing requirements for a given CreatorStore product and Creator
 
     Args:
@@ -224,7 +226,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[GetRequirementsResponse]
+        Response[MarketplacePublishingRequirementsApiGetRequirementsResponse]
     """
 
     kwargs = _get_kwargs(
@@ -250,7 +252,7 @@ async def asyncio(
     asset_id: int | Unset = UNSET,
     asset_version_number: int | Unset = UNSET,
     requirement_checks: list[RequirementCheck] | Unset = UNSET,
-) -> GetRequirementsResponse | None:
+) -> MarketplacePublishingRequirementsApiGetRequirementsResponse | None:
     """Gets publishing and pricing requirements for a given CreatorStore product and Creator
 
     Args:
@@ -266,7 +268,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        GetRequirementsResponse
+        MarketplacePublishingRequirementsApiGetRequirementsResponse
     """
 
     return (

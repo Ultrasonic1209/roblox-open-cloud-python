@@ -43,6 +43,8 @@ class RobloxApiDevelopModelsPlaceModelV2:
         name (str | Unset): Returns the place name.
         description (str | Unset): Returns the place description.
         is_root_place (bool | Unset): Returns whether this place is the root place.
+        is_offline (bool | Unset): Whether the place is configured for offline play. Existing places default to online.
+            Left out when the setting couldn't be read, isn't loaded by this endpoint, or is turned off.
     """
 
     max_player_count: int | Unset = UNSET
@@ -60,6 +62,7 @@ class RobloxApiDevelopModelsPlaceModelV2:
     name: str | Unset = UNSET
     description: str | Unset = UNSET
     is_root_place: bool | Unset = UNSET
+    is_offline: bool | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         max_player_count = self.max_player_count
@@ -101,6 +104,8 @@ class RobloxApiDevelopModelsPlaceModelV2:
 
         is_root_place = self.is_root_place
 
+        is_offline = self.is_offline
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update({})
@@ -134,6 +139,8 @@ class RobloxApiDevelopModelsPlaceModelV2:
             field_dict["description"] = description
         if is_root_place is not UNSET:
             field_dict["isRootPlace"] = is_root_place
+        if is_offline is not UNSET:
+            field_dict["isOffline"] = is_offline
 
         return field_dict
 
@@ -189,6 +196,8 @@ class RobloxApiDevelopModelsPlaceModelV2:
 
         is_root_place = d.pop("isRootPlace", UNSET)
 
+        is_offline = d.pop("isOffline", UNSET)
+
         roblox_api_develop_models_place_model_v2 = cls(
             max_player_count=max_player_count,
             social_slot_type=social_slot_type,
@@ -205,6 +214,7 @@ class RobloxApiDevelopModelsPlaceModelV2:
             name=name,
             description=description,
             is_root_place=is_root_place,
+            is_offline=is_offline,
         )
 
         return roblox_api_develop_models_place_model_v2

@@ -12,10 +12,11 @@ T = TypeVar("T", bound="ApplicationAuthorizationsApiModelsResponseProductConfigu
 
 @_attrs_define
 class ApplicationAuthorizationsApiModelsResponseProductConfigurationEntry:
-    """
+    """A supported product.
+
     Attributes:
-        name (str):
-        translation_key (None | str | Unset):
+        name (str): Name of the product.
+        translation_key (None | str | Unset): Translation key for the product label.
     """
 
     name: str

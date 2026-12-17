@@ -88,7 +88,8 @@ def sync_detailed(
     metric: str | Unset = UNSET,
     benchmark_time: str | Unset = UNSET,
 ) -> Response[GetBenchmarkScorecardResponse | UniverseAnalyticsInsightsApiStatus]:
-    """
+    """Returns the benchmark scorecard for a given metric.
+
     Args:
         universe_id (int):
         metric (str | Unset):
@@ -122,7 +123,8 @@ def sync(
     metric: str | Unset = UNSET,
     benchmark_time: str | Unset = UNSET,
 ) -> GetBenchmarkScorecardResponse | UniverseAnalyticsInsightsApiStatus | None:
-    """
+    """Returns the benchmark scorecard for a given metric.
+
     Args:
         universe_id (int):
         metric (str | Unset):
@@ -151,7 +153,8 @@ async def asyncio_detailed(
     metric: str | Unset = UNSET,
     benchmark_time: str | Unset = UNSET,
 ) -> Response[GetBenchmarkScorecardResponse | UniverseAnalyticsInsightsApiStatus]:
-    """
+    """Returns the benchmark scorecard for a given metric.
+
     Args:
         universe_id (int):
         metric (str | Unset):
@@ -183,7 +186,8 @@ async def asyncio(
     metric: str | Unset = UNSET,
     benchmark_time: str | Unset = UNSET,
 ) -> GetBenchmarkScorecardResponse | UniverseAnalyticsInsightsApiStatus | None:
-    """
+    """Returns the benchmark scorecard for a given metric.
+
     Args:
         universe_id (int):
         metric (str | Unset):

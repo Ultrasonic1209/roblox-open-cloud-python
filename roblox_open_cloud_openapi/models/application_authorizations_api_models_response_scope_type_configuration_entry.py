@@ -12,11 +12,12 @@ T = TypeVar("T", bound="ApplicationAuthorizationsApiModelsResponseScopeTypeConfi
 
 @_attrs_define
 class ApplicationAuthorizationsApiModelsResponseScopeTypeConfigurationEntry:
-    """
+    """A supported scope type (translation string + product association).
+
     Attributes:
-        name (str):
-        translation_key (None | str | Unset):
-        product (None | str | Unset):
+        name (str): Name of the scope type.
+        translation_key (None | str | Unset): Translation key for the scope type label.
+        product (None | str | Unset): Product this scope type is associated with.
     """
 
     name: str

@@ -101,6 +101,12 @@ def sync_detailed(
 ) -> Response[GetVoteResponseType0 | None]:
     """Used to check if the vote exists
 
+     Returns the vote of the authenticated user, never another user's: the signed-in user for cookie
+    sessions,
+    the owner of a user-owned API key, or the user who authorized the app for OAuth 2.0.
+    Group-owned API keys can't be granted the feedback.vote:read scope, so they can't call this
+    endpoint.
+
     Args:
         asset_id (int):
         asset_type (CategoryType): Category Type for querying.
@@ -134,6 +140,12 @@ def sync(
 ) -> GetVoteResponseType0 | None | None:
     """Used to check if the vote exists
 
+     Returns the vote of the authenticated user, never another user's: the signed-in user for cookie
+    sessions,
+    the owner of a user-owned API key, or the user who authorized the app for OAuth 2.0.
+    Group-owned API keys can't be granted the feedback.vote:read scope, so they can't call this
+    endpoint.
+
     Args:
         asset_id (int):
         asset_type (CategoryType): Category Type for querying.
@@ -161,6 +173,12 @@ async def asyncio_detailed(
     asset_type: CategoryType,
 ) -> Response[GetVoteResponseType0 | None]:
     """Used to check if the vote exists
+
+     Returns the vote of the authenticated user, never another user's: the signed-in user for cookie
+    sessions,
+    the owner of a user-owned API key, or the user who authorized the app for OAuth 2.0.
+    Group-owned API keys can't be granted the feedback.vote:read scope, so they can't call this
+    endpoint.
 
     Args:
         asset_id (int):
@@ -192,6 +210,12 @@ async def asyncio(
     asset_type: CategoryType,
 ) -> GetVoteResponseType0 | None | None:
     """Used to check if the vote exists
+
+     Returns the vote of the authenticated user, never another user's: the signed-in user for cookie
+    sessions,
+    the owner of a user-owned API key, or the user who authorized the app for OAuth 2.0.
+    Group-owned API keys can't be granted the feedback.vote:read scope, so they can't call this
+    endpoint.
 
     Args:
         asset_id (int):

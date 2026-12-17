@@ -15,11 +15,13 @@ T = TypeVar("T", bound="ApplicationAuthorizationsApiModelsResponseErrorResponse"
 
 @_attrs_define
 class ApplicationAuthorizationsApiModelsResponseErrorResponse:
-    """
+    """Standard non-OAuth2.0 error response model.
+
     Attributes:
-        code (ApplicationAuthorizationsApiModelsEnumErrorCode):
-        message (None | str | Unset):
-        field (None | str | Unset):
+        code (ApplicationAuthorizationsApiModelsEnumErrorCode): Error code for
+            ApplicationAuthorizationsApi.Models.Response.ErrorResponse.
+        message (None | str | Unset): The error message.
+        field (None | str | Unset): Field on which endpoint failed.
     """
 
     code: ApplicationAuthorizationsApiModelsEnumErrorCode

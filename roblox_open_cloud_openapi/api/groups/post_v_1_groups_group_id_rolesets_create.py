@@ -23,7 +23,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-primary-feature': 'Groups'}
+{'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 30}, 'perIp': {'period': 'MINUTE', 'maxInPeriod': 100}}, 'x-roblox-scopes': [{'name': 'group.role:write', 'firstPartyOAuthOnly': True}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-primary-feature': 'Groups'}
 """
 
 
@@ -116,8 +116,8 @@ def sync_detailed(
     The new role goes directly above the base Member role in the role list. In older groups that still
     have an auto-assigned role, it goes above that role. Its rank can be from 1 to 255. Some older
     groups keep 255 for the owner role.
-    Role names must be unique in the group. The name goes through text filtering. Creating a role is
-    free.
+    Role names must be unique in the group. The name and description go through text filtering. Creating
+    a role is free.
     Callers get an error when the group is locked, when the group has the maximum number of roles, or
     when another role in the group is being created or moved at the same time.
 
@@ -159,8 +159,8 @@ def sync(
     The new role goes directly above the base Member role in the role list. In older groups that still
     have an auto-assigned role, it goes above that role. Its rank can be from 1 to 255. Some older
     groups keep 255 for the owner role.
-    Role names must be unique in the group. The name goes through text filtering. Creating a role is
-    free.
+    Role names must be unique in the group. The name and description go through text filtering. Creating
+    a role is free.
     Callers get an error when the group is locked, when the group has the maximum number of roles, or
     when another role in the group is being created or moved at the same time.
 
@@ -197,8 +197,8 @@ async def asyncio_detailed(
     The new role goes directly above the base Member role in the role list. In older groups that still
     have an auto-assigned role, it goes above that role. Its rank can be from 1 to 255. Some older
     groups keep 255 for the owner role.
-    Role names must be unique in the group. The name goes through text filtering. Creating a role is
-    free.
+    Role names must be unique in the group. The name and description go through text filtering. Creating
+    a role is free.
     Callers get an error when the group is locked, when the group has the maximum number of roles, or
     when another role in the group is being created or moved at the same time.
 
@@ -238,8 +238,8 @@ async def asyncio(
     The new role goes directly above the base Member role in the role list. In older groups that still
     have an auto-assigned role, it goes above that role. Its rank can be from 1 to 255. Some older
     groups keep 255 for the owner role.
-    Role names must be unique in the group. The name goes through text filtering. Creating a role is
-    free.
+    Role names must be unique in the group. The name and description go through text filtering. Creating
+    a role is free.
     Callers get an error when the group is locked, when the group has the maximum number of roles, or
     when another role in the group is being created or moved at the same time.
 

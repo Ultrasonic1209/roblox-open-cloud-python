@@ -29,14 +29,14 @@ from ...types import UNSET, Response
 
 from ...models.get_v2_users_user_id_friends_find_find_friends_type import GetV2UsersUserIdFriendsFindFindFriendsType
 from ...models.get_v2_users_user_id_friends_find_user_sort import GetV2UsersUserIdFriendsFindUserSort
-from ...models.roblox_paging_cursored_paged_result_roblox_friends_api_models_response_friend_response import (
-    RobloxPagingCursoredPagedResultRobloxFriendsApiModelsResponseFriendResponse,
+from ...models.roblox_paging_cursored_paged_result_roblox_friends_api_models_response_scoped_friend_response import (
+    RobloxPagingCursoredPagedResultRobloxFriendsApiModelsResponseScopedFriendResponse,
 )
 from ...types import Unset
 
 
 def _get_kwargs(
-    user_id: int,
+    user_id: str,
     *,
     user_sort: GetV2UsersUserIdFriendsFindUserSort | Unset = GetV2UsersUserIdFriendsFindUserSort.VALUE_2,
     cursor: str | Unset = UNSET,
@@ -78,9 +78,9 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Any | RobloxPagingCursoredPagedResultRobloxFriendsApiModelsResponseFriendResponse | None:
+) -> Any | RobloxPagingCursoredPagedResultRobloxFriendsApiModelsResponseScopedFriendResponse | None:
     if response.status_code == 200:
-        response_200 = RobloxPagingCursoredPagedResultRobloxFriendsApiModelsResponseFriendResponse.from_dict(
+        response_200 = RobloxPagingCursoredPagedResultRobloxFriendsApiModelsResponseScopedFriendResponse.from_dict(
             response.json()
         )
 
@@ -98,7 +98,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Any | RobloxPagingCursoredPagedResultRobloxFriendsApiModelsResponseFriendResponse]:
+) -> Response[Any | RobloxPagingCursoredPagedResultRobloxFriendsApiModelsResponseScopedFriendResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -108,7 +108,7 @@ def _build_response(
 
 
 def sync_detailed(
-    user_id: int,
+    user_id: str,
     *,
     client: AuthenticatedClient,
     user_sort: GetV2UsersUserIdFriendsFindUserSort | Unset = GetV2UsersUserIdFriendsFindUserSort.VALUE_2,
@@ -116,11 +116,14 @@ def sync_detailed(
     limit: int | Unset = 50,
     find_friends_type: GetV2UsersUserIdFriendsFindFindFriendsType
     | Unset = GetV2UsersUserIdFriendsFindFindFriendsType.VALUE_0,
-) -> Response[Any | RobloxPagingCursoredPagedResultRobloxFriendsApiModelsResponseFriendResponse]:
+) -> Response[Any | RobloxPagingCursoredPagedResultRobloxFriendsApiModelsResponseScopedFriendResponse]:
     """Get a paginated list of all friends for the specified user.
 
     Args:
-        user_id (int):
+        user_id (str): A scoped Roblox user identifier of the form
+            `U{codecVersion}.{base64UrlId}`, where `base64UrlId` is the unpadded base64url encoding of
+            17 bytes (1-byte domain type, 8-byte domain ID, 8-byte effective user ID). Example:
+            U1.AQAAAAAAAAcaAAAAAAAAAAE.
         user_sort (GetV2UsersUserIdFriendsFindUserSort | Unset):  Default:
             GetV2UsersUserIdFriendsFindUserSort.VALUE_2.
         cursor (str | Unset):
@@ -133,7 +136,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | RobloxPagingCursoredPagedResultRobloxFriendsApiModelsResponseFriendResponse]
+        Response[Any | RobloxPagingCursoredPagedResultRobloxFriendsApiModelsResponseScopedFriendResponse]
     """
 
     kwargs = _get_kwargs(
@@ -152,7 +155,7 @@ def sync_detailed(
 
 
 def sync(
-    user_id: int,
+    user_id: str,
     *,
     client: AuthenticatedClient,
     user_sort: GetV2UsersUserIdFriendsFindUserSort | Unset = GetV2UsersUserIdFriendsFindUserSort.VALUE_2,
@@ -160,11 +163,14 @@ def sync(
     limit: int | Unset = 50,
     find_friends_type: GetV2UsersUserIdFriendsFindFindFriendsType
     | Unset = GetV2UsersUserIdFriendsFindFindFriendsType.VALUE_0,
-) -> Any | RobloxPagingCursoredPagedResultRobloxFriendsApiModelsResponseFriendResponse | None:
+) -> Any | RobloxPagingCursoredPagedResultRobloxFriendsApiModelsResponseScopedFriendResponse | None:
     """Get a paginated list of all friends for the specified user.
 
     Args:
-        user_id (int):
+        user_id (str): A scoped Roblox user identifier of the form
+            `U{codecVersion}.{base64UrlId}`, where `base64UrlId` is the unpadded base64url encoding of
+            17 bytes (1-byte domain type, 8-byte domain ID, 8-byte effective user ID). Example:
+            U1.AQAAAAAAAAcaAAAAAAAAAAE.
         user_sort (GetV2UsersUserIdFriendsFindUserSort | Unset):  Default:
             GetV2UsersUserIdFriendsFindUserSort.VALUE_2.
         cursor (str | Unset):
@@ -177,7 +183,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | RobloxPagingCursoredPagedResultRobloxFriendsApiModelsResponseFriendResponse
+        Any | RobloxPagingCursoredPagedResultRobloxFriendsApiModelsResponseScopedFriendResponse
     """
 
     return sync_detailed(
@@ -191,7 +197,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    user_id: int,
+    user_id: str,
     *,
     client: AuthenticatedClient,
     user_sort: GetV2UsersUserIdFriendsFindUserSort | Unset = GetV2UsersUserIdFriendsFindUserSort.VALUE_2,
@@ -199,11 +205,14 @@ async def asyncio_detailed(
     limit: int | Unset = 50,
     find_friends_type: GetV2UsersUserIdFriendsFindFindFriendsType
     | Unset = GetV2UsersUserIdFriendsFindFindFriendsType.VALUE_0,
-) -> Response[Any | RobloxPagingCursoredPagedResultRobloxFriendsApiModelsResponseFriendResponse]:
+) -> Response[Any | RobloxPagingCursoredPagedResultRobloxFriendsApiModelsResponseScopedFriendResponse]:
     """Get a paginated list of all friends for the specified user.
 
     Args:
-        user_id (int):
+        user_id (str): A scoped Roblox user identifier of the form
+            `U{codecVersion}.{base64UrlId}`, where `base64UrlId` is the unpadded base64url encoding of
+            17 bytes (1-byte domain type, 8-byte domain ID, 8-byte effective user ID). Example:
+            U1.AQAAAAAAAAcaAAAAAAAAAAE.
         user_sort (GetV2UsersUserIdFriendsFindUserSort | Unset):  Default:
             GetV2UsersUserIdFriendsFindUserSort.VALUE_2.
         cursor (str | Unset):
@@ -216,7 +225,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | RobloxPagingCursoredPagedResultRobloxFriendsApiModelsResponseFriendResponse]
+        Response[Any | RobloxPagingCursoredPagedResultRobloxFriendsApiModelsResponseScopedFriendResponse]
     """
 
     kwargs = _get_kwargs(
@@ -233,7 +242,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    user_id: int,
+    user_id: str,
     *,
     client: AuthenticatedClient,
     user_sort: GetV2UsersUserIdFriendsFindUserSort | Unset = GetV2UsersUserIdFriendsFindUserSort.VALUE_2,
@@ -241,11 +250,14 @@ async def asyncio(
     limit: int | Unset = 50,
     find_friends_type: GetV2UsersUserIdFriendsFindFindFriendsType
     | Unset = GetV2UsersUserIdFriendsFindFindFriendsType.VALUE_0,
-) -> Any | RobloxPagingCursoredPagedResultRobloxFriendsApiModelsResponseFriendResponse | None:
+) -> Any | RobloxPagingCursoredPagedResultRobloxFriendsApiModelsResponseScopedFriendResponse | None:
     """Get a paginated list of all friends for the specified user.
 
     Args:
-        user_id (int):
+        user_id (str): A scoped Roblox user identifier of the form
+            `U{codecVersion}.{base64UrlId}`, where `base64UrlId` is the unpadded base64url encoding of
+            17 bytes (1-byte domain type, 8-byte domain ID, 8-byte effective user ID). Example:
+            U1.AQAAAAAAAAcaAAAAAAAAAAE.
         user_sort (GetV2UsersUserIdFriendsFindUserSort | Unset):  Default:
             GetV2UsersUserIdFriendsFindUserSort.VALUE_2.
         cursor (str | Unset):
@@ -258,7 +270,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | RobloxPagingCursoredPagedResultRobloxFriendsApiModelsResponseFriendResponse
+        Any | RobloxPagingCursoredPagedResultRobloxFriendsApiModelsResponseScopedFriendResponse
     """
 
     return (

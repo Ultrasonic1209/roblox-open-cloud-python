@@ -85,7 +85,8 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: GenerateMetricsSummaryRequest | Unset = UNSET,
 ) -> Response[GenerateMetricsSummaryResponse | UniverseAnalyticsInsightsApiStatus]:
-    """
+    """Returns the metrics summary or in-progress status.
+
     Args:
         universe_id (int):
         body (GenerateMetricsSummaryRequest | Unset): The request to generate a metrics summary.
@@ -116,7 +117,8 @@ def sync(
     client: AuthenticatedClient,
     body: GenerateMetricsSummaryRequest | Unset = UNSET,
 ) -> GenerateMetricsSummaryResponse | UniverseAnalyticsInsightsApiStatus | None:
-    """
+    """Returns the metrics summary or in-progress status.
+
     Args:
         universe_id (int):
         body (GenerateMetricsSummaryRequest | Unset): The request to generate a metrics summary.
@@ -142,7 +144,8 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: GenerateMetricsSummaryRequest | Unset = UNSET,
 ) -> Response[GenerateMetricsSummaryResponse | UniverseAnalyticsInsightsApiStatus]:
-    """
+    """Returns the metrics summary or in-progress status.
+
     Args:
         universe_id (int):
         body (GenerateMetricsSummaryRequest | Unset): The request to generate a metrics summary.
@@ -171,7 +174,8 @@ async def asyncio(
     client: AuthenticatedClient,
     body: GenerateMetricsSummaryRequest | Unset = UNSET,
 ) -> GenerateMetricsSummaryResponse | UniverseAnalyticsInsightsApiStatus | None:
-    """
+    """Returns the metrics summary or in-progress status.
+
     Args:
         universe_id (int):
         body (GenerateMetricsSummaryRequest | Unset): The request to generate a metrics summary.

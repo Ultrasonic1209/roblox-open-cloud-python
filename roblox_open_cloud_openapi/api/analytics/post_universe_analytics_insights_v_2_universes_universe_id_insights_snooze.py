@@ -97,7 +97,8 @@ def sync_detailed(
     snooze_key: str | Unset = UNSET,
     snooze_duration: str | Unset = UNSET,
 ) -> Response[SnoozeInsightResponse | UniverseAnalyticsInsightsApiStatus]:
-    """
+    """Snoozes an insight by the snooze key and insight type.
+
     Args:
         universe_id (int):
         insight_type (InsightType | Unset): Represents the different types of insights.
@@ -134,7 +135,8 @@ def sync(
     snooze_key: str | Unset = UNSET,
     snooze_duration: str | Unset = UNSET,
 ) -> SnoozeInsightResponse | UniverseAnalyticsInsightsApiStatus | None:
-    """
+    """Snoozes an insight by the snooze key and insight type.
+
     Args:
         universe_id (int):
         insight_type (InsightType | Unset): Represents the different types of insights.
@@ -166,7 +168,8 @@ async def asyncio_detailed(
     snooze_key: str | Unset = UNSET,
     snooze_duration: str | Unset = UNSET,
 ) -> Response[SnoozeInsightResponse | UniverseAnalyticsInsightsApiStatus]:
-    """
+    """Snoozes an insight by the snooze key and insight type.
+
     Args:
         universe_id (int):
         insight_type (InsightType | Unset): Represents the different types of insights.
@@ -201,7 +204,8 @@ async def asyncio(
     snooze_key: str | Unset = UNSET,
     snooze_duration: str | Unset = UNSET,
 ) -> SnoozeInsightResponse | UniverseAnalyticsInsightsApiStatus | None:
-    """
+    """Snoozes an insight by the snooze key and insight type.
+
     Args:
         universe_id (int):
         insight_type (InsightType | Unset): Represents the different types of insights.

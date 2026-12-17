@@ -1,0 +1,11 @@
+from enum import StrEnum
+
+
+class RobloxMarketplaceFiatSharedV1Beta1PurchasePriceFilter(StrEnum):
+    PURCHASE_PRICE_FILTER_ALL = "PURCHASE_PRICE_FILTER_ALL"
+    PURCHASE_PRICE_FILTER_FREE_ONLY = "PURCHASE_PRICE_FILTER_FREE_ONLY"
+    PURCHASE_PRICE_FILTER_INVALID = "PURCHASE_PRICE_FILTER_INVALID"
+    PURCHASE_PRICE_FILTER_PAID_ONLY = "PURCHASE_PRICE_FILTER_PAID_ONLY"
+
+    def __str__(self) -> str:
+        return str(self.value)

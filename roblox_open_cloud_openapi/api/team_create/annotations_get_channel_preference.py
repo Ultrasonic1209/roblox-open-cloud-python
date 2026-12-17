@@ -22,7 +22,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import UNSET, Response
 
 """
-{'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 1000}}, 'x-roblox-scopes': [{'name': 'universe.place:read', 'targetResourceSpecifier': ''}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-primary-feature': 'Team Create'}
+{'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 1000}}, 'x-roblox-scopes': [{'name': 'universe.place:read'}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-primary-feature': 'Team Create'}
 """
 
 
@@ -99,7 +99,8 @@ def sync_detailed(
     place_id: int | Unset = UNSET,
     user_id: int | Unset = UNSET,
 ) -> Response[ChannelPreferenceResponse | OperationErrorResponse]:
-    """
+    """Gets the authenticated user's notification preference for an annotation thread.
+
     Args:
         channel_id (str | Unset):
         place_id (int | Unset):
@@ -133,7 +134,8 @@ def sync(
     place_id: int | Unset = UNSET,
     user_id: int | Unset = UNSET,
 ) -> ChannelPreferenceResponse | OperationErrorResponse | None:
-    """
+    """Gets the authenticated user's notification preference for an annotation thread.
+
     Args:
         channel_id (str | Unset):
         place_id (int | Unset):
@@ -162,7 +164,8 @@ async def asyncio_detailed(
     place_id: int | Unset = UNSET,
     user_id: int | Unset = UNSET,
 ) -> Response[ChannelPreferenceResponse | OperationErrorResponse]:
-    """
+    """Gets the authenticated user's notification preference for an annotation thread.
+
     Args:
         channel_id (str | Unset):
         place_id (int | Unset):
@@ -194,7 +197,8 @@ async def asyncio(
     place_id: int | Unset = UNSET,
     user_id: int | Unset = UNSET,
 ) -> ChannelPreferenceResponse | OperationErrorResponse | None:
-    """
+    """Gets the authenticated user's notification preference for an annotation thread.
+
     Args:
         channel_id (str | Unset):
         place_id (int | Unset):

@@ -31,15 +31,23 @@ T = TypeVar("T", bound="ApplicationAuthorizationsApiModelsResponseScopesConfigur
 
 @_attrs_define
 class ApplicationAuthorizationsApiModelsResponseScopesConfigurationResponse:
-    """
-    Attributes:
-        scopes (list[ApplicationAuthorizationsApiModelsResponseScopeConfigurationEntry]):
-        scope_types (list[ApplicationAuthorizationsApiModelsResponseScopeTypeConfigurationEntry]):
-        target_types (list[ApplicationAuthorizationsApiModelsResponseTargetTypeConfigurationEntry]):
-        target_parts (list[ApplicationAuthorizationsApiModelsResponseTargetPartConfigurationEntry]):
-        products (list[ApplicationAuthorizationsApiModelsResponseProductConfigurationEntry]):
-        operations (list[ApplicationAuthorizationsApiModelsResponseOperationConfigurationEntry]):
-        oidc_scopes (list[str]):
+    """Returns scopes as the primary list (keyed by scope type + operation, with per-scope translation key, risk
+    level and group-allowed flag) instead of scope types carrying operation overrides.
+
+        Attributes:
+            scopes (list[ApplicationAuthorizationsApiModelsResponseScopeConfigurationEntry]): Scopes that are supported.
+                Each scope references a scope type and an operation.
+            scope_types (list[ApplicationAuthorizationsApiModelsResponseScopeTypeConfigurationEntry]): Scope types that are
+                supported. Carries the translation string and product association only.
+            target_types (list[ApplicationAuthorizationsApiModelsResponseTargetTypeConfigurationEntry]): Target types that
+                are supported. Contains references to the required and optional target parts.
+            target_parts (list[ApplicationAuthorizationsApiModelsResponseTargetPartConfigurationEntry]): Target parts that
+                are supported. Contains the type and constraints of each target part.
+            products (list[ApplicationAuthorizationsApiModelsResponseProductConfigurationEntry]): Products that are
+                supported.
+            operations (list[ApplicationAuthorizationsApiModelsResponseOperationConfigurationEntry]): Operations that are
+                supported.
+            oidc_scopes (list[str]): OIDC scopes that are supported.
     """
 
     scopes: list[ApplicationAuthorizationsApiModelsResponseScopeConfigurationEntry]

@@ -28,6 +28,8 @@ class RobloxApiDevelopModelsPlaceConfigurationModelV2:
         allow_copying (bool | Unset): Determines if copying of the place is allowed.
         allowed_gear_types (list[str] | Unset): List of allowed gear types
         is_all_genres_allowed (bool | Unset): If all genres are allowed, or only the experience type
+        is_offline (bool | Unset): Whether the place is configured for offline play. Omit to preserve the current
+            setting.
     """
 
     name: str | Unset = UNSET
@@ -38,6 +40,7 @@ class RobloxApiDevelopModelsPlaceConfigurationModelV2:
     allow_copying: bool | Unset = UNSET
     allowed_gear_types: list[str] | Unset = UNSET
     is_all_genres_allowed: bool | Unset = UNSET
+    is_offline: bool | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         name = self.name
@@ -58,6 +61,8 @@ class RobloxApiDevelopModelsPlaceConfigurationModelV2:
 
         is_all_genres_allowed = self.is_all_genres_allowed
 
+        is_offline = self.is_offline
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update({})
@@ -77,6 +82,8 @@ class RobloxApiDevelopModelsPlaceConfigurationModelV2:
             field_dict["allowedGearTypes"] = allowed_gear_types
         if is_all_genres_allowed is not UNSET:
             field_dict["isAllGenresAllowed"] = is_all_genres_allowed
+        if is_offline is not UNSET:
+            field_dict["isOffline"] = is_offline
 
         return field_dict
 
@@ -99,6 +106,8 @@ class RobloxApiDevelopModelsPlaceConfigurationModelV2:
 
         is_all_genres_allowed = d.pop("isAllGenresAllowed", UNSET)
 
+        is_offline = d.pop("isOffline", UNSET)
+
         roblox_api_develop_models_place_configuration_model_v2 = cls(
             name=name,
             description=description,
@@ -108,6 +117,7 @@ class RobloxApiDevelopModelsPlaceConfigurationModelV2:
             allow_copying=allow_copying,
             allowed_gear_types=allowed_gear_types,
             is_all_genres_allowed=is_all_genres_allowed,
+            is_offline=is_offline,
         )
 
         return roblox_api_develop_models_place_configuration_model_v2

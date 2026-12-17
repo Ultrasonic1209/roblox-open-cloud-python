@@ -24,7 +24,7 @@ class ChartOverlays:
         top_experience_benchmark (bool | None | Unset):  Default: False.
         previous_period (bool | None | Unset): Legacy enablement bit. Writers that set previous_period_config must also
             set this field so older readers continue to render a default comparison. Default: False.
-        quota (bool | None | Unset):  Default: False.
+        quota (bool | None | Unset): An omitted value lets clients apply the metric's default for older tiles.
         previous_period_config (DashboardPreviousPeriodConfig | None | Unset): DashboardPreviousPeriodConfig stores an
             authored previous-period comparison.
             relative_offset and custom_start_time are optional independently so the
@@ -35,7 +35,7 @@ class ChartOverlays:
     similar_experience_benchmark: bool | None | Unset = False
     top_experience_benchmark: bool | None | Unset = False
     previous_period: bool | None | Unset = False
-    quota: bool | None | Unset = False
+    quota: bool | None | Unset = UNSET
     previous_period_config: DashboardPreviousPeriodConfig | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:

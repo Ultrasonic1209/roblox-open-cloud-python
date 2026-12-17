@@ -112,7 +112,8 @@ def sync_detailed(
     variants: list[str] | Unset = UNSET,
     limit: int | Unset = UNSET,
 ) -> Response[GetInsightsResponse | UniverseAnalyticsInsightsApiStatus]:
-    """
+    """Returns a paginated list of insights.
+
     Args:
         universe_id (int):
         cursor (str | Unset):
@@ -155,7 +156,8 @@ def sync(
     variants: list[str] | Unset = UNSET,
     limit: int | Unset = UNSET,
 ) -> GetInsightsResponse | UniverseAnalyticsInsightsApiStatus | None:
-    """
+    """Returns a paginated list of insights.
+
     Args:
         universe_id (int):
         cursor (str | Unset):
@@ -193,7 +195,8 @@ async def asyncio_detailed(
     variants: list[str] | Unset = UNSET,
     limit: int | Unset = UNSET,
 ) -> Response[GetInsightsResponse | UniverseAnalyticsInsightsApiStatus]:
-    """
+    """Returns a paginated list of insights.
+
     Args:
         universe_id (int):
         cursor (str | Unset):
@@ -234,7 +237,8 @@ async def asyncio(
     variants: list[str] | Unset = UNSET,
     limit: int | Unset = UNSET,
 ) -> GetInsightsResponse | UniverseAnalyticsInsightsApiStatus | None:
-    """
+    """Returns a paginated list of insights.
+
     Args:
         universe_id (int):
         cursor (str | Unset):
