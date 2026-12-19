@@ -104,8 +104,8 @@ def sync_detailed(
 
      Returns a non-binding range of users reachable with the proposed targeting. campaignContext has the
     same shape as performance estimates, but accepts every creatable objective (PLAYS, ENGAGEMENT,
-    ROBUX_SPEND). targeting accepts the same values and combinations as CreateCampaign, including
-    regions.
+    ROBUX_SPEND, LONG_PLAYS). targeting accepts the same values and combinations as CreateCampaign,
+    including regions.
 
     Args:
         body (AudienceEstimateRequest):
@@ -138,8 +138,8 @@ def sync(
 
      Returns a non-binding range of users reachable with the proposed targeting. campaignContext has the
     same shape as performance estimates, but accepts every creatable objective (PLAYS, ENGAGEMENT,
-    ROBUX_SPEND). targeting accepts the same values and combinations as CreateCampaign, including
-    regions.
+    ROBUX_SPEND, LONG_PLAYS). targeting accepts the same values and combinations as CreateCampaign,
+    including regions.
 
     Args:
         body (AudienceEstimateRequest):
@@ -167,8 +167,8 @@ async def asyncio_detailed(
 
      Returns a non-binding range of users reachable with the proposed targeting. campaignContext has the
     same shape as performance estimates, but accepts every creatable objective (PLAYS, ENGAGEMENT,
-    ROBUX_SPEND). targeting accepts the same values and combinations as CreateCampaign, including
-    regions.
+    ROBUX_SPEND, LONG_PLAYS). targeting accepts the same values and combinations as CreateCampaign,
+    including regions.
 
     Args:
         body (AudienceEstimateRequest):
@@ -199,8 +199,8 @@ async def asyncio(
 
      Returns a non-binding range of users reachable with the proposed targeting. campaignContext has the
     same shape as performance estimates, but accepts every creatable objective (PLAYS, ENGAGEMENT,
-    ROBUX_SPEND). targeting accepts the same values and combinations as CreateCampaign, including
-    regions.
+    ROBUX_SPEND, LONG_PLAYS). targeting accepts the same values and combinations as CreateCampaign,
+    including regions.
 
     Args:
         body (AudienceEstimateRequest):

@@ -118,13 +118,20 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: RobloxGroupsApiUpdateAnnouncementRequest | RobloxGroupsApiUpdateAnnouncementRequest | Unset = UNSET,
 ) -> Response[Any | RobloxGroupsApiUpdateAnnouncementResponseModel]:
-    """Edits an announcement or a draft that the caller wrote. Only the author can edit. Other
-    callers get 403, and so does an ID from another group. The caller must still be able to post
-    announcements in the group. Fields that are not set do not change. An ID that does not exist
-    returns 400. The title of a published announcement cannot change. The text filter checks new
-    text again. A new image must be an Image asset that the caller created. Any other image fails
-    the request with 500. This is a known issue. While moderation reviews a new image, readers
-    still see the old image. Returns 405 when announcements are not available for the group.
+    """Update Group Announcement
+
+     Edits your announcement or draft. You still need permission to post
+    announcements. Omitted fields stay unchanged.
+
+    - You can't change the title after publishing. The text filter
+      checks new text again.
+    - A replacement image must be an Image asset you created. Other
+      images currently return `500`. Readers see the previous image
+      during moderation.
+
+    An unknown ID returns `400`. Another author's or group's
+    announcement returns `403`. If announcements are unavailable for the
+    group, the request returns `405`.
 
     Args:
         group_id (int):
@@ -162,13 +169,20 @@ def sync(
     client: AuthenticatedClient,
     body: RobloxGroupsApiUpdateAnnouncementRequest | RobloxGroupsApiUpdateAnnouncementRequest | Unset = UNSET,
 ) -> Any | RobloxGroupsApiUpdateAnnouncementResponseModel | None:
-    """Edits an announcement or a draft that the caller wrote. Only the author can edit. Other
-    callers get 403, and so does an ID from another group. The caller must still be able to post
-    announcements in the group. Fields that are not set do not change. An ID that does not exist
-    returns 400. The title of a published announcement cannot change. The text filter checks new
-    text again. A new image must be an Image asset that the caller created. Any other image fails
-    the request with 500. This is a known issue. While moderation reviews a new image, readers
-    still see the old image. Returns 405 when announcements are not available for the group.
+    """Update Group Announcement
+
+     Edits your announcement or draft. You still need permission to post
+    announcements. Omitted fields stay unchanged.
+
+    - You can't change the title after publishing. The text filter
+      checks new text again.
+    - A replacement image must be an Image asset you created. Other
+      images currently return `500`. Readers see the previous image
+      during moderation.
+
+    An unknown ID returns `400`. Another author's or group's
+    announcement returns `403`. If announcements are unavailable for the
+    group, the request returns `405`.
 
     Args:
         group_id (int):
@@ -201,13 +215,20 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: RobloxGroupsApiUpdateAnnouncementRequest | RobloxGroupsApiUpdateAnnouncementRequest | Unset = UNSET,
 ) -> Response[Any | RobloxGroupsApiUpdateAnnouncementResponseModel]:
-    """Edits an announcement or a draft that the caller wrote. Only the author can edit. Other
-    callers get 403, and so does an ID from another group. The caller must still be able to post
-    announcements in the group. Fields that are not set do not change. An ID that does not exist
-    returns 400. The title of a published announcement cannot change. The text filter checks new
-    text again. A new image must be an Image asset that the caller created. Any other image fails
-    the request with 500. This is a known issue. While moderation reviews a new image, readers
-    still see the old image. Returns 405 when announcements are not available for the group.
+    """Update Group Announcement
+
+     Edits your announcement or draft. You still need permission to post
+    announcements. Omitted fields stay unchanged.
+
+    - You can't change the title after publishing. The text filter
+      checks new text again.
+    - A replacement image must be an Image asset you created. Other
+      images currently return `500`. Readers see the previous image
+      during moderation.
+
+    An unknown ID returns `400`. Another author's or group's
+    announcement returns `403`. If announcements are unavailable for the
+    group, the request returns `405`.
 
     Args:
         group_id (int):
@@ -243,13 +264,20 @@ async def asyncio(
     client: AuthenticatedClient,
     body: RobloxGroupsApiUpdateAnnouncementRequest | RobloxGroupsApiUpdateAnnouncementRequest | Unset = UNSET,
 ) -> Any | RobloxGroupsApiUpdateAnnouncementResponseModel | None:
-    """Edits an announcement or a draft that the caller wrote. Only the author can edit. Other
-    callers get 403, and so does an ID from another group. The caller must still be able to post
-    announcements in the group. Fields that are not set do not change. An ID that does not exist
-    returns 400. The title of a published announcement cannot change. The text filter checks new
-    text again. A new image must be an Image asset that the caller created. Any other image fails
-    the request with 500. This is a known issue. While moderation reviews a new image, readers
-    still see the old image. Returns 405 when announcements are not available for the group.
+    """Update Group Announcement
+
+     Edits your announcement or draft. You still need permission to post
+    announcements. Omitted fields stay unchanged.
+
+    - You can't change the title after publishing. The text filter
+      checks new text again.
+    - A replacement image must be an Image asset you created. Other
+      images currently return `500`. Readers see the previous image
+      during moderation.
+
+    An unknown ID returns `400`. Another author's or group's
+    announcement returns `403`. If announcements are unavailable for the
+    group, the request returns `405`.
 
     Args:
         group_id (int):

@@ -111,15 +111,20 @@ def sync_detailed(
     | RobloxGroupsApiModelsRequestCreateRoleSetRequest
     | Unset = UNSET,
 ) -> Response[Any | RobloxGroupsApiGroupRoleResponse]:
-    """Creates a role in a group. Only the group owner or a user with permission to create roles can call
-    it.
-    The new role goes directly above the base Member role in the role list. In older groups that still
-    have an auto-assigned role, it goes above that role. Its rank can be from 1 to 255. Some older
-    groups keep 255 for the owner role.
-    Role names must be unique in the group. The name and description go through text filtering. Creating
-    a role is free.
-    Callers get an error when the group is locked, when the group has the maximum number of roles, or
-    when another role in the group is being created or moved at the same time.
+    """Create Group Role
+
+     Creates a role for free. You must own the group or have permission
+    to create roles.
+
+    - The new role appears directly above the base Member role, or above
+      the auto-assigned role in older groups that have one.
+    - Set `rank` from 1 to 255. Some older groups reserve 255 for the
+      owner role.
+    - The role name must be unique in the group. The text filter checks
+      the name and description.
+
+    The request fails if the group is locked, has reached its role
+    limit, or another role is being created or moved in the group.
 
     Args:
         group_id (int):
@@ -154,15 +159,20 @@ def sync(
     | RobloxGroupsApiModelsRequestCreateRoleSetRequest
     | Unset = UNSET,
 ) -> Any | RobloxGroupsApiGroupRoleResponse | None:
-    """Creates a role in a group. Only the group owner or a user with permission to create roles can call
-    it.
-    The new role goes directly above the base Member role in the role list. In older groups that still
-    have an auto-assigned role, it goes above that role. Its rank can be from 1 to 255. Some older
-    groups keep 255 for the owner role.
-    Role names must be unique in the group. The name and description go through text filtering. Creating
-    a role is free.
-    Callers get an error when the group is locked, when the group has the maximum number of roles, or
-    when another role in the group is being created or moved at the same time.
+    """Create Group Role
+
+     Creates a role for free. You must own the group or have permission
+    to create roles.
+
+    - The new role appears directly above the base Member role, or above
+      the auto-assigned role in older groups that have one.
+    - Set `rank` from 1 to 255. Some older groups reserve 255 for the
+      owner role.
+    - The role name must be unique in the group. The text filter checks
+      the name and description.
+
+    The request fails if the group is locked, has reached its role
+    limit, or another role is being created or moved in the group.
 
     Args:
         group_id (int):
@@ -192,15 +202,20 @@ async def asyncio_detailed(
     | RobloxGroupsApiModelsRequestCreateRoleSetRequest
     | Unset = UNSET,
 ) -> Response[Any | RobloxGroupsApiGroupRoleResponse]:
-    """Creates a role in a group. Only the group owner or a user with permission to create roles can call
-    it.
-    The new role goes directly above the base Member role in the role list. In older groups that still
-    have an auto-assigned role, it goes above that role. Its rank can be from 1 to 255. Some older
-    groups keep 255 for the owner role.
-    Role names must be unique in the group. The name and description go through text filtering. Creating
-    a role is free.
-    Callers get an error when the group is locked, when the group has the maximum number of roles, or
-    when another role in the group is being created or moved at the same time.
+    """Create Group Role
+
+     Creates a role for free. You must own the group or have permission
+    to create roles.
+
+    - The new role appears directly above the base Member role, or above
+      the auto-assigned role in older groups that have one.
+    - Set `rank` from 1 to 255. Some older groups reserve 255 for the
+      owner role.
+    - The role name must be unique in the group. The text filter checks
+      the name and description.
+
+    The request fails if the group is locked, has reached its role
+    limit, or another role is being created or moved in the group.
 
     Args:
         group_id (int):
@@ -233,15 +248,20 @@ async def asyncio(
     | RobloxGroupsApiModelsRequestCreateRoleSetRequest
     | Unset = UNSET,
 ) -> Any | RobloxGroupsApiGroupRoleResponse | None:
-    """Creates a role in a group. Only the group owner or a user with permission to create roles can call
-    it.
-    The new role goes directly above the base Member role in the role list. In older groups that still
-    have an auto-assigned role, it goes above that role. Its rank can be from 1 to 255. Some older
-    groups keep 255 for the owner role.
-    Role names must be unique in the group. The name and description go through text filtering. Creating
-    a role is free.
-    Callers get an error when the group is locked, when the group has the maximum number of roles, or
-    when another role in the group is being created or moved at the same time.
+    """Create Group Role
+
+     Creates a role for free. You must own the group or have permission
+    to create roles.
+
+    - The new role appears directly above the base Member role, or above
+      the auto-assigned role in older groups that have one.
+    - Set `rank` from 1 to 255. Some older groups reserve 255 for the
+      owner role.
+    - The role name must be unique in the group. The text filter checks
+      the name and description.
+
+    The request fails if the group is locked, has reached its role
+    limit, or another role is being created or moved in the group.
 
     Args:
         group_id (int):

@@ -20,6 +20,7 @@ class TargetingDimensions:
     Attributes:
         age_groups (list[TargetingDimensionsAgeGroupsItem] | Unset): The selectable age brackets. Values can be
             `AGE_13_17`, `AGE_18_24`, or `AGE_25_PLUS`.
+            Empty when you request `objective=LONG_PLAYS`, which doesn't accept age targeting.
         countries (list[str] | Unset): The selectable ISO 3166-1 alpha-2 country codes (for example, `US`).
         devices (list[TargetingDimensionsDevicesItem] | Unset): The selectable device types. Values can be `PHONE`,
             `TABLET`, `DESKTOP`, or `CONSOLE`.

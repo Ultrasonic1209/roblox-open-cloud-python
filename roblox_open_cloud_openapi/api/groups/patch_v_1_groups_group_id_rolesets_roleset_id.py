@@ -110,15 +110,19 @@ def sync_detailed(
     | RobloxGroupsApiModelsRequestUpdateRoleSetRequest
     | Unset = UNSET,
 ) -> Response[Any | RobloxGroupsApiGroupRoleResponse]:
-    """Updates a role in a group. Only the group owner or a user with permission to edit roles can call it.
-    Unless the caller is the owner, the role must be below the highest role of the caller in the role
-    list.
-    Send all fields on every call: name and rank are required, even when they do not change.
-    The rank is updated first, then the other fields. If the call fails, get the role again: the rank
-    may already be updated.
-    The Guest role cannot be updated, and the rank of the base Member role cannot change. The name goes
-    through text filtering.
-    Callers get an error when the group is locked.
+    """Update Group Role
+
+     Updates a group role. You must own the group or have permission to
+    edit roles. Unless you own the group, the role must rank below your
+    highest role.
+
+    - Send all fields each time. Both `name` and `rank` are required
+      even when unchanged. The text filter checks the name.
+    - You can't update the Guest role or change the base Member role's
+      rank. The request fails if the group is locked.
+
+    **If the request fails**, fetch the role again. The API updates the
+    rank first, so it may have changed even if other fields didn't.
 
     Args:
         group_id (int):
@@ -156,15 +160,19 @@ def sync(
     | RobloxGroupsApiModelsRequestUpdateRoleSetRequest
     | Unset = UNSET,
 ) -> Any | RobloxGroupsApiGroupRoleResponse | None:
-    """Updates a role in a group. Only the group owner or a user with permission to edit roles can call it.
-    Unless the caller is the owner, the role must be below the highest role of the caller in the role
-    list.
-    Send all fields on every call: name and rank are required, even when they do not change.
-    The rank is updated first, then the other fields. If the call fails, get the role again: the rank
-    may already be updated.
-    The Guest role cannot be updated, and the rank of the base Member role cannot change. The name goes
-    through text filtering.
-    Callers get an error when the group is locked.
+    """Update Group Role
+
+     Updates a group role. You must own the group or have permission to
+    edit roles. Unless you own the group, the role must rank below your
+    highest role.
+
+    - Send all fields each time. Both `name` and `rank` are required
+      even when unchanged. The text filter checks the name.
+    - You can't update the Guest role or change the base Member role's
+      rank. The request fails if the group is locked.
+
+    **If the request fails**, fetch the role again. The API updates the
+    rank first, so it may have changed even if other fields didn't.
 
     Args:
         group_id (int):
@@ -197,15 +205,19 @@ async def asyncio_detailed(
     | RobloxGroupsApiModelsRequestUpdateRoleSetRequest
     | Unset = UNSET,
 ) -> Response[Any | RobloxGroupsApiGroupRoleResponse]:
-    """Updates a role in a group. Only the group owner or a user with permission to edit roles can call it.
-    Unless the caller is the owner, the role must be below the highest role of the caller in the role
-    list.
-    Send all fields on every call: name and rank are required, even when they do not change.
-    The rank is updated first, then the other fields. If the call fails, get the role again: the rank
-    may already be updated.
-    The Guest role cannot be updated, and the rank of the base Member role cannot change. The name goes
-    through text filtering.
-    Callers get an error when the group is locked.
+    """Update Group Role
+
+     Updates a group role. You must own the group or have permission to
+    edit roles. Unless you own the group, the role must rank below your
+    highest role.
+
+    - Send all fields each time. Both `name` and `rank` are required
+      even when unchanged. The text filter checks the name.
+    - You can't update the Guest role or change the base Member role's
+      rank. The request fails if the group is locked.
+
+    **If the request fails**, fetch the role again. The API updates the
+    rank first, so it may have changed even if other fields didn't.
 
     Args:
         group_id (int):
@@ -241,15 +253,19 @@ async def asyncio(
     | RobloxGroupsApiModelsRequestUpdateRoleSetRequest
     | Unset = UNSET,
 ) -> Any | RobloxGroupsApiGroupRoleResponse | None:
-    """Updates a role in a group. Only the group owner or a user with permission to edit roles can call it.
-    Unless the caller is the owner, the role must be below the highest role of the caller in the role
-    list.
-    Send all fields on every call: name and rank are required, even when they do not change.
-    The rank is updated first, then the other fields. If the call fails, get the role again: the rank
-    may already be updated.
-    The Guest role cannot be updated, and the rank of the base Member role cannot change. The name goes
-    through text filtering.
-    Callers get an error when the group is locked.
+    """Update Group Role
+
+     Updates a group role. You must own the group or have permission to
+    edit roles. Unless you own the group, the role must rank below your
+    highest role.
+
+    - Send all fields each time. Both `name` and `rank` are required
+      even when unchanged. The text filter checks the name.
+    - You can't update the Guest role or change the base Member role's
+      rank. The request fails if the group is locked.
+
+    **If the request fails**, fetch the role again. The API updates the
+    rank first, so it may have changed even if other fields didn't.
 
     Args:
         group_id (int):

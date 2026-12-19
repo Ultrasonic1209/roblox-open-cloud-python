@@ -25,7 +25,7 @@ class RobloxGroupsApiGroupDetailResponse:
         name (str | Unset): The group name
         description (str | Unset): The group description
         owner (RobloxGroupsApiModelsResponseUserModel | Unset): A Roblox user.
-        shout (RobloxGroupsApiShoutResponse | Unset):
+        shout (RobloxGroupsApiShoutResponse | Unset): A group shout.
         member_count (int | Unset): The number of members in the group
         is_builders_club_only (bool | Unset): Whether the group is Builders Club only
         public_entry_allowed (bool | Unset): Whether the group is public (no approval required)

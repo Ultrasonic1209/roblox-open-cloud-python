@@ -22,7 +22,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response
 
 """
-{'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 100}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 100}, 'perIp': {'period': 'MINUTE', 'maxInPeriod': 500}}, 'x-roblox-scopes': [{'name': 'legacy-group:manage', 'targetResourceSpecifier': ''}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-primary-feature': 'Groups', 'x-roblox-alternative-for': [{'httpMethod': 'GET', 'path': '/v1/user/groups/pending', 'hostname': 'groups.roblox.com'}]}
+{'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-rate-limits': {'perApiKeyOwner': {'period': 'MINUTE', 'maxInPeriod': 100}, 'perOauth2Authorization': {'period': 'MINUTE', 'maxInPeriod': 100}, 'perIp': {'period': 'MINUTE', 'maxInPeriod': 500}}, 'x-roblox-scopes': [{'name': 'legacy-group:manage', 'targetResourceSpecifier': ''}], 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-primary-feature': 'Groups', 'x-roblox-alternative-for': [{'httpMethod': 'GET', 'path': '/v1/user/groups/pending', 'hostname': 'groups.roblox.com'}]}
 """
 
 
@@ -76,7 +76,15 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | RobloxWebWebAPIModelsApiArrayResponseRobloxGroupsApiGroupDetailResponse]:
-    """Gets groups that the authenticated user has requested to join
+    """List Pending Group Join Requests
+
+     Lists the groups that the authenticated user has pending join
+    requests for. The response is unpaginated.
+
+    - Groups where the user is banned are excluded.
+    - Each returned group uses an abbreviated shape: `description` is an
+      empty string, `shout` is `null`, and `memberCount` and
+      `communityTier` are omitted.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -99,7 +107,15 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | RobloxWebWebAPIModelsApiArrayResponseRobloxGroupsApiGroupDetailResponse | None:
-    """Gets groups that the authenticated user has requested to join
+    """List Pending Group Join Requests
+
+     Lists the groups that the authenticated user has pending join
+    requests for. The response is unpaginated.
+
+    - Groups where the user is banned are excluded.
+    - Each returned group uses an abbreviated shape: `description` is an
+      empty string, `shout` is `null`, and `memberCount` and
+      `communityTier` are omitted.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -118,7 +134,15 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | RobloxWebWebAPIModelsApiArrayResponseRobloxGroupsApiGroupDetailResponse]:
-    """Gets groups that the authenticated user has requested to join
+    """List Pending Group Join Requests
+
+     Lists the groups that the authenticated user has pending join
+    requests for. The response is unpaginated.
+
+    - Groups where the user is banned are excluded.
+    - Each returned group uses an abbreviated shape: `description` is an
+      empty string, `shout` is `null`, and `memberCount` and
+      `communityTier` are omitted.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -139,7 +163,15 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | RobloxWebWebAPIModelsApiArrayResponseRobloxGroupsApiGroupDetailResponse | None:
-    """Gets groups that the authenticated user has requested to join
+    """List Pending Group Join Requests
+
+     Lists the groups that the authenticated user has pending join
+    requests for. The response is unpaginated.
+
+    - Groups where the user is banned are excluded.
+    - Each returned group uses an abbreviated shape: `description` is an
+      empty string, `shout` is `null`, and `memberCount` and
+      `communityTier` are omitted.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

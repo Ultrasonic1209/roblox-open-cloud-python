@@ -47,8 +47,8 @@ class CampaignOptionsResponse:
             the objective
             query parameter when supplied.
         objectives (list[CampaignOptionsResponseObjectivesItem] | Unset): The campaign objectives you can create. Values
-            can be `PLAYS`, `ENGAGEMENT`, or
-            `ROBUX_SPEND`. `ENGAGEMENT` is the API value for the Qualify for Kids and Select
+            can be `PLAYS`, `ENGAGEMENT`,
+            `ROBUX_SPEND`, or `LONG_PLAYS`. `ENGAGEMENT` is the API value for the Roblox Kids and Select
             objective in Ads Manager. objectiveOptions tells you whether each one is available.
         payment_types (list[CampaignOptionsResponsePaymentTypesItem] | Unset): The payment types a campaign may choose.
             Values can be `CREDIT_CARD`,

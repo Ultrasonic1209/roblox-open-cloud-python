@@ -97,10 +97,14 @@ def sync_detailed(
     client: AuthenticatedClient,
     include_private: bool,
 ) -> Response[Any | RobloxGroupsApiGroupAllRolesResponse]:
-    """Gets the roles of a group. Each role includes its member count. Private roles are absent unless the
-    caller asks for them and can view private roles in the group. Role descriptions are returned only
-    when the caller can change member ranks in the group. Callers get an error when the group does not
-    exist. A locked group still returns its roles.
+    """List Group Roles
+
+     Lists the group's roles and their member counts. A locked group
+    still returns its roles. An unknown group returns an error.
+
+    - Set `includePrivate` to `true` to include private roles you can
+      view.
+    - Role descriptions appear only if you can change member ranks.
 
     Args:
         group_id (int):
@@ -135,10 +139,14 @@ def sync(
     client: AuthenticatedClient,
     include_private: bool,
 ) -> Any | RobloxGroupsApiGroupAllRolesResponse | None:
-    """Gets the roles of a group. Each role includes its member count. Private roles are absent unless the
-    caller asks for them and can view private roles in the group. Role descriptions are returned only
-    when the caller can change member ranks in the group. Callers get an error when the group does not
-    exist. A locked group still returns its roles.
+    """List Group Roles
+
+     Lists the group's roles and their member counts. A locked group
+    still returns its roles. An unknown group returns an error.
+
+    - Set `includePrivate` to `true` to include private roles you can
+      view.
+    - Role descriptions appear only if you can change member ranks.
 
     Args:
         group_id (int):
@@ -168,10 +176,14 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     include_private: bool,
 ) -> Response[Any | RobloxGroupsApiGroupAllRolesResponse]:
-    """Gets the roles of a group. Each role includes its member count. Private roles are absent unless the
-    caller asks for them and can view private roles in the group. Role descriptions are returned only
-    when the caller can change member ranks in the group. Callers get an error when the group does not
-    exist. A locked group still returns its roles.
+    """List Group Roles
+
+     Lists the group's roles and their member counts. A locked group
+    still returns its roles. An unknown group returns an error.
+
+    - Set `includePrivate` to `true` to include private roles you can
+      view.
+    - Role descriptions appear only if you can change member ranks.
 
     Args:
         group_id (int):
@@ -204,10 +216,14 @@ async def asyncio(
     client: AuthenticatedClient,
     include_private: bool,
 ) -> Any | RobloxGroupsApiGroupAllRolesResponse | None:
-    """Gets the roles of a group. Each role includes its member count. Private roles are absent unless the
-    caller asks for them and can view private roles in the group. Role descriptions are returned only
-    when the caller can change member ranks in the group. Callers get an error when the group does not
-    exist. A locked group still returns its roles.
+    """List Group Roles
+
+     Lists the group's roles and their member counts. A locked group
+    still returns its roles. An unknown group returns an error.
+
+    - Set `includePrivate` to `true` to include private roles you can
+      view.
+    - Role descriptions appear only if you can change member ranks.
 
     Args:
         group_id (int):

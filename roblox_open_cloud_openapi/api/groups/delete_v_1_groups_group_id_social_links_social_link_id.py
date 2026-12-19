@@ -93,10 +93,14 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | RobloxWebWebAPIApiEmptyResponseModel]:
-    """Deletes a social link from a group. The caller must own the group or have permission to configure
-    the social links of the group. Callers who are not eligible to manage social links get an error. The
-    social link must belong to the group. If the social link does not exist, the call succeeds and
-    changes nothing.
+    """Delete Group Social Link
+
+     Deletes a social link. You must be eligible to manage social links
+    and either own the group or have permission to configure its social
+    links.
+
+    The link must belong to the group. If it doesn't exist, the request
+    succeeds without changes.
 
     Args:
         group_id (int):
@@ -128,10 +132,14 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | RobloxWebWebAPIApiEmptyResponseModel | None:
-    """Deletes a social link from a group. The caller must own the group or have permission to configure
-    the social links of the group. Callers who are not eligible to manage social links get an error. The
-    social link must belong to the group. If the social link does not exist, the call succeeds and
-    changes nothing.
+    """Delete Group Social Link
+
+     Deletes a social link. You must be eligible to manage social links
+    and either own the group or have permission to configure its social
+    links.
+
+    The link must belong to the group. If it doesn't exist, the request
+    succeeds without changes.
 
     Args:
         group_id (int):
@@ -158,10 +166,14 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | RobloxWebWebAPIApiEmptyResponseModel]:
-    """Deletes a social link from a group. The caller must own the group or have permission to configure
-    the social links of the group. Callers who are not eligible to manage social links get an error. The
-    social link must belong to the group. If the social link does not exist, the call succeeds and
-    changes nothing.
+    """Delete Group Social Link
+
+     Deletes a social link. You must be eligible to manage social links
+    and either own the group or have permission to configure its social
+    links.
+
+    The link must belong to the group. If it doesn't exist, the request
+    succeeds without changes.
 
     Args:
         group_id (int):
@@ -191,10 +203,14 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | RobloxWebWebAPIApiEmptyResponseModel | None:
-    """Deletes a social link from a group. The caller must own the group or have permission to configure
-    the social links of the group. Callers who are not eligible to manage social links get an error. The
-    social link must belong to the group. If the social link does not exist, the call succeeds and
-    changes nothing.
+    """Delete Group Social Link
+
+     Deletes a social link. You must be eligible to manage social links
+    and either own the group or have permission to configure its social
+    links.
+
+    The link must belong to the group. If it doesn't exist, the request
+    succeeds without changes.
 
     Args:
         group_id (int):

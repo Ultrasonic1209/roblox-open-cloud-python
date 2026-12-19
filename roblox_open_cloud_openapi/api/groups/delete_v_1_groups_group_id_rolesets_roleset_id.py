@@ -93,16 +93,21 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | RobloxWebWebAPIApiEmptyResponseModel]:
-    """Deletes a role from a group. Only the group owner or a user with permission to delete roles can call
-    it. Unless the caller is the owner, the role must be below the highest role of the caller in the
-    role list.
-    The Guest and base Member roles cannot be deleted. In older groups, the owner role cannot be deleted
-    either. Callers get an error when the group would have too few roles left, or when the group is
-    locked.
-    If another role delete in the group is in progress, the role is not deleted, and the call returns
-    409 or succeeds. Get the roles of the group to confirm.
-    A 500 or 504 response does not mean that the delete failed. Get the roles of the group before you
-    retry.
+    """Delete Group Role
+
+     Deletes a group role. You must own the group or have permission to
+    delete roles. Unless you own the group, the role must rank below
+    your highest role.
+
+    - You can't delete the Guest or base Member role. Older groups also
+      protect the owner role.
+    - The request fails if the group is locked or too few roles would
+      remain.
+
+    **Before retrying**, list the group's roles to confirm the outcome.
+    If another deletion is in progress, this request can return `409` or
+    succeed without deleting the role. A `500` or `504` can occur even
+    if the deletion succeeded.
 
     Args:
         group_id (int):
@@ -134,16 +139,21 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | RobloxWebWebAPIApiEmptyResponseModel | None:
-    """Deletes a role from a group. Only the group owner or a user with permission to delete roles can call
-    it. Unless the caller is the owner, the role must be below the highest role of the caller in the
-    role list.
-    The Guest and base Member roles cannot be deleted. In older groups, the owner role cannot be deleted
-    either. Callers get an error when the group would have too few roles left, or when the group is
-    locked.
-    If another role delete in the group is in progress, the role is not deleted, and the call returns
-    409 or succeeds. Get the roles of the group to confirm.
-    A 500 or 504 response does not mean that the delete failed. Get the roles of the group before you
-    retry.
+    """Delete Group Role
+
+     Deletes a group role. You must own the group or have permission to
+    delete roles. Unless you own the group, the role must rank below
+    your highest role.
+
+    - You can't delete the Guest or base Member role. Older groups also
+      protect the owner role.
+    - The request fails if the group is locked or too few roles would
+      remain.
+
+    **Before retrying**, list the group's roles to confirm the outcome.
+    If another deletion is in progress, this request can return `409` or
+    succeed without deleting the role. A `500` or `504` can occur even
+    if the deletion succeeded.
 
     Args:
         group_id (int):
@@ -170,16 +180,21 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | RobloxWebWebAPIApiEmptyResponseModel]:
-    """Deletes a role from a group. Only the group owner or a user with permission to delete roles can call
-    it. Unless the caller is the owner, the role must be below the highest role of the caller in the
-    role list.
-    The Guest and base Member roles cannot be deleted. In older groups, the owner role cannot be deleted
-    either. Callers get an error when the group would have too few roles left, or when the group is
-    locked.
-    If another role delete in the group is in progress, the role is not deleted, and the call returns
-    409 or succeeds. Get the roles of the group to confirm.
-    A 500 or 504 response does not mean that the delete failed. Get the roles of the group before you
-    retry.
+    """Delete Group Role
+
+     Deletes a group role. You must own the group or have permission to
+    delete roles. Unless you own the group, the role must rank below
+    your highest role.
+
+    - You can't delete the Guest or base Member role. Older groups also
+      protect the owner role.
+    - The request fails if the group is locked or too few roles would
+      remain.
+
+    **Before retrying**, list the group's roles to confirm the outcome.
+    If another deletion is in progress, this request can return `409` or
+    succeed without deleting the role. A `500` or `504` can occur even
+    if the deletion succeeded.
 
     Args:
         group_id (int):
@@ -209,16 +224,21 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | RobloxWebWebAPIApiEmptyResponseModel | None:
-    """Deletes a role from a group. Only the group owner or a user with permission to delete roles can call
-    it. Unless the caller is the owner, the role must be below the highest role of the caller in the
-    role list.
-    The Guest and base Member roles cannot be deleted. In older groups, the owner role cannot be deleted
-    either. Callers get an error when the group would have too few roles left, or when the group is
-    locked.
-    If another role delete in the group is in progress, the role is not deleted, and the call returns
-    409 or succeeds. Get the roles of the group to confirm.
-    A 500 or 504 response does not mean that the delete failed. Get the roles of the group before you
-    retry.
+    """Delete Group Role
+
+     Deletes a group role. You must own the group or have permission to
+    delete roles. Unless you own the group, the role must rank below
+    your highest role.
+
+    - You can't delete the Guest or base Member role. Older groups also
+      protect the owner role.
+    - The request fails if the group is locked or too few roles would
+      remain.
+
+    **Before retrying**, list the group's roles to confirm the outcome.
+    If another deletion is in progress, this request can return `409` or
+    succeed without deleting the role. A `500` or `504` can occur even
+    if the deletion succeeded.
 
     Args:
         group_id (int):

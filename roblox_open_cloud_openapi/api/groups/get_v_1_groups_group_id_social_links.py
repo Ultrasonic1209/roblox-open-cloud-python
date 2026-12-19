@@ -103,8 +103,11 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | RobloxGroupsApiGetSocialLinkResponse]:
-    """Gets the social links of a group. Callers who are not eligible to view social links get an error.
-    Callers get an error where local policy does not allow external links.
+    """List Group Social Links
+
+     Lists the group's social links. The request fails if you're
+    ineligible to view social links or local policy prohibits external
+    links.
 
     Args:
         group_id (int):
@@ -136,8 +139,11 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | RobloxGroupsApiGetSocialLinkResponse | None:
-    """Gets the social links of a group. Callers who are not eligible to view social links get an error.
-    Callers get an error where local policy does not allow external links.
+    """List Group Social Links
+
+     Lists the group's social links. The request fails if you're
+    ineligible to view social links or local policy prohibits external
+    links.
 
     Args:
         group_id (int):
@@ -164,8 +170,11 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | RobloxGroupsApiGetSocialLinkResponse]:
-    """Gets the social links of a group. Callers who are not eligible to view social links get an error.
-    Callers get an error where local policy does not allow external links.
+    """List Group Social Links
+
+     Lists the group's social links. The request fails if you're
+    ineligible to view social links or local policy prohibits external
+    links.
 
     Args:
         group_id (int):
@@ -195,8 +204,11 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | RobloxGroupsApiGetSocialLinkResponse | None:
-    """Gets the social links of a group. Callers who are not eligible to view social links get an error.
-    Callers get an error where local policy does not allow external links.
+    """List Group Social Links
+
+     Lists the group's social links. The request fails if you're
+    ineligible to view social links or local policy prohibits external
+    links.
 
     Args:
         group_id (int):

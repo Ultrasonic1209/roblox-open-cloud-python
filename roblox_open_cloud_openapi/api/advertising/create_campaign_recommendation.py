@@ -103,7 +103,7 @@ def sync_detailed(
     """Recommend budget and duration
 
      Returns non-binding daily budget and duration suggestions for the proposed campaign. campaignContext
-    accepts every creatable objective (PLAYS, ENGAGEMENT, ROBUX_SPEND). targetUniverseId and
+    accepts every creatable objective (PLAYS, ENGAGEMENT, ROBUX_SPEND, LONG_PLAYS). targetUniverseId and
     targeting.audienceType influence the result; RETENTION and REACTIVATION get budget recommendations
     for that audience. targeting accepts only audienceType: ageGroups, countries, regions, and devices
     return 400 with reason UNSUPPORTED_VALUE.
@@ -138,7 +138,7 @@ def sync(
     """Recommend budget and duration
 
      Returns non-binding daily budget and duration suggestions for the proposed campaign. campaignContext
-    accepts every creatable objective (PLAYS, ENGAGEMENT, ROBUX_SPEND). targetUniverseId and
+    accepts every creatable objective (PLAYS, ENGAGEMENT, ROBUX_SPEND, LONG_PLAYS). targetUniverseId and
     targeting.audienceType influence the result; RETENTION and REACTIVATION get budget recommendations
     for that audience. targeting accepts only audienceType: ageGroups, countries, regions, and devices
     return 400 with reason UNSUPPORTED_VALUE.
@@ -168,7 +168,7 @@ async def asyncio_detailed(
     """Recommend budget and duration
 
      Returns non-binding daily budget and duration suggestions for the proposed campaign. campaignContext
-    accepts every creatable objective (PLAYS, ENGAGEMENT, ROBUX_SPEND). targetUniverseId and
+    accepts every creatable objective (PLAYS, ENGAGEMENT, ROBUX_SPEND, LONG_PLAYS). targetUniverseId and
     targeting.audienceType influence the result; RETENTION and REACTIVATION get budget recommendations
     for that audience. targeting accepts only audienceType: ageGroups, countries, regions, and devices
     return 400 with reason UNSUPPORTED_VALUE.
@@ -201,7 +201,7 @@ async def asyncio(
     """Recommend budget and duration
 
      Returns non-binding daily budget and duration suggestions for the proposed campaign. campaignContext
-    accepts every creatable objective (PLAYS, ENGAGEMENT, ROBUX_SPEND). targetUniverseId and
+    accepts every creatable objective (PLAYS, ENGAGEMENT, ROBUX_SPEND, LONG_PLAYS). targetUniverseId and
     targeting.audienceType influence the result; RETENTION and REACTIVATION get budget recommendations
     for that audience. targeting accepts only audienceType: ageGroups, countries, regions, and devices
     return 400 with reason UNSUPPORTED_VALUE.

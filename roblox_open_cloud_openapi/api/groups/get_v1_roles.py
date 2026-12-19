@@ -93,10 +93,13 @@ def sync_detailed(
     ids: list[int],
     include_private: bool,
 ) -> Response[Any | RobloxWebWebAPIModelsApiArrayResponseRobloxGroupsApiGroupRoleDetailResponse]:
-    """Gets roles by their IDs. You can request up to 100 roles. The response omits IDs that are not valid
-    or do not exist. The response omits private roles unless the caller asks for them and can view
-    private roles in the group of the role. The response does not include role descriptions or member
-    counts.
+    """Get Group Roles by ID
+
+     Gets up to 100 roles by ID. The response omits invalid and unknown
+    IDs, role descriptions, and member counts.
+
+    Set `includePrivate` to `true` to include private roles you can view
+    in each group.
 
     Args:
         ids (list[int]):
@@ -128,10 +131,13 @@ def sync(
     ids: list[int],
     include_private: bool,
 ) -> Any | RobloxWebWebAPIModelsApiArrayResponseRobloxGroupsApiGroupRoleDetailResponse | None:
-    """Gets roles by their IDs. You can request up to 100 roles. The response omits IDs that are not valid
-    or do not exist. The response omits private roles unless the caller asks for them and can view
-    private roles in the group of the role. The response does not include role descriptions or member
-    counts.
+    """Get Group Roles by ID
+
+     Gets up to 100 roles by ID. The response omits invalid and unknown
+    IDs, role descriptions, and member counts.
+
+    Set `includePrivate` to `true` to include private roles you can view
+    in each group.
 
     Args:
         ids (list[int]):
@@ -158,10 +164,13 @@ async def asyncio_detailed(
     ids: list[int],
     include_private: bool,
 ) -> Response[Any | RobloxWebWebAPIModelsApiArrayResponseRobloxGroupsApiGroupRoleDetailResponse]:
-    """Gets roles by their IDs. You can request up to 100 roles. The response omits IDs that are not valid
-    or do not exist. The response omits private roles unless the caller asks for them and can view
-    private roles in the group of the role. The response does not include role descriptions or member
-    counts.
+    """Get Group Roles by ID
+
+     Gets up to 100 roles by ID. The response omits invalid and unknown
+    IDs, role descriptions, and member counts.
+
+    Set `includePrivate` to `true` to include private roles you can view
+    in each group.
 
     Args:
         ids (list[int]):
@@ -191,10 +200,13 @@ async def asyncio(
     ids: list[int],
     include_private: bool,
 ) -> Any | RobloxWebWebAPIModelsApiArrayResponseRobloxGroupsApiGroupRoleDetailResponse | None:
-    """Gets roles by their IDs. You can request up to 100 roles. The response omits IDs that are not valid
-    or do not exist. The response omits private roles unless the caller asks for them and can view
-    private roles in the group of the role. The response does not include role descriptions or member
-    counts.
+    """Get Group Roles by ID
+
+     Gets up to 100 roles by ID. The response omits invalid and unknown
+    IDs, role descriptions, and member counts.
+
+    Set `includePrivate` to `true` to include private roles you can view
+    in each group.
 
     Args:
         ids (list[int]):

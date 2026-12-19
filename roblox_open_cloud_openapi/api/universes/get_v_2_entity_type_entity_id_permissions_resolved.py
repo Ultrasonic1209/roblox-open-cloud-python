@@ -105,9 +105,14 @@ def sync_detailed(
     client: AuthenticatedClient,
     group_id: int,
 ) -> Response[Any | RobloxGroupsApiResolvedPermissionsForEntityResponse]:
-    """Gets the permissions that the caller has on a group, or on an entity of the group. When you omit
-    entityType and entityId, the entity is the group.
-    When you omit groupId, the entity type must be universes. The caller must be authenticated.
+    """Get Resolved Permissions
+
+     Gets your permissions on a group or one of its entities. You must be
+    authenticated.
+
+    - Omit `entityType` and `entityId` to get permissions on the group
+      itself.
+    - If you omit `groupId`, set `entityType` to `universes`.
 
     Args:
         entity_type (str):
@@ -142,9 +147,14 @@ def sync(
     client: AuthenticatedClient,
     group_id: int,
 ) -> Any | RobloxGroupsApiResolvedPermissionsForEntityResponse | None:
-    """Gets the permissions that the caller has on a group, or on an entity of the group. When you omit
-    entityType and entityId, the entity is the group.
-    When you omit groupId, the entity type must be universes. The caller must be authenticated.
+    """Get Resolved Permissions
+
+     Gets your permissions on a group or one of its entities. You must be
+    authenticated.
+
+    - Omit `entityType` and `entityId` to get permissions on the group
+      itself.
+    - If you omit `groupId`, set `entityType` to `universes`.
 
     Args:
         entity_type (str):
@@ -174,9 +184,14 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     group_id: int,
 ) -> Response[Any | RobloxGroupsApiResolvedPermissionsForEntityResponse]:
-    """Gets the permissions that the caller has on a group, or on an entity of the group. When you omit
-    entityType and entityId, the entity is the group.
-    When you omit groupId, the entity type must be universes. The caller must be authenticated.
+    """Get Resolved Permissions
+
+     Gets your permissions on a group or one of its entities. You must be
+    authenticated.
+
+    - Omit `entityType` and `entityId` to get permissions on the group
+      itself.
+    - If you omit `groupId`, set `entityType` to `universes`.
 
     Args:
         entity_type (str):
@@ -209,9 +224,14 @@ async def asyncio(
     client: AuthenticatedClient,
     group_id: int,
 ) -> Any | RobloxGroupsApiResolvedPermissionsForEntityResponse | None:
-    """Gets the permissions that the caller has on a group, or on an entity of the group. When you omit
-    entityType and entityId, the entity is the group.
-    When you omit groupId, the entity type must be universes. The caller must be authenticated.
+    """Get Resolved Permissions
+
+     Gets your permissions on a group or one of its entities. You must be
+    authenticated.
+
+    - Omit `entityType` and `entityId` to get permissions on the group
+      itself.
+    - If you omit `groupId`, set `entityType` to `universes`.
 
     Args:
         entity_type (str):

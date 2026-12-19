@@ -104,14 +104,21 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | RobloxWebWebAPIApiEmptyResponseModel]:
-    """Removes one role from a member of a group. The member stays in the group and keeps their other
-    roles. To remove a member from the group, use a different endpoint.
-    Only the group owner or a user with permission to change member ranks can call it. Unless the caller
-    is the owner, the role must be below the highest role of the caller in the role list.
-    The base Member role and the Guest role cannot be removed. If the member does not have the role, the
-    call succeeds and changes nothing.
-    Callers get an error when the group is locked, or when another role change for the member is in
-    progress.
+    """Remove Role from Group Member
+
+     Removes one role from a member. The member stays in the group and
+    keeps their other roles. Removing a member from the group requires a
+    separate endpoint.
+
+    - You must own the group or have permission to change member ranks.
+      Unless you own the group, the role must rank below your highest
+      role.
+    - You can't remove the base Member or Guest role.
+    - If the member doesn't have the role, the request succeeds without
+      changes.
+
+    The request fails if the group is locked or another role change for
+    this member is in progress.
 
     Args:
         group_id (int):
@@ -146,14 +153,21 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | RobloxWebWebAPIApiEmptyResponseModel | None:
-    """Removes one role from a member of a group. The member stays in the group and keeps their other
-    roles. To remove a member from the group, use a different endpoint.
-    Only the group owner or a user with permission to change member ranks can call it. Unless the caller
-    is the owner, the role must be below the highest role of the caller in the role list.
-    The base Member role and the Guest role cannot be removed. If the member does not have the role, the
-    call succeeds and changes nothing.
-    Callers get an error when the group is locked, or when another role change for the member is in
-    progress.
+    """Remove Role from Group Member
+
+     Removes one role from a member. The member stays in the group and
+    keeps their other roles. Removing a member from the group requires a
+    separate endpoint.
+
+    - You must own the group or have permission to change member ranks.
+      Unless you own the group, the role must rank below your highest
+      role.
+    - You can't remove the base Member or Guest role.
+    - If the member doesn't have the role, the request succeeds without
+      changes.
+
+    The request fails if the group is locked or another role change for
+    this member is in progress.
 
     Args:
         group_id (int):
@@ -183,14 +197,21 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | RobloxWebWebAPIApiEmptyResponseModel]:
-    """Removes one role from a member of a group. The member stays in the group and keeps their other
-    roles. To remove a member from the group, use a different endpoint.
-    Only the group owner or a user with permission to change member ranks can call it. Unless the caller
-    is the owner, the role must be below the highest role of the caller in the role list.
-    The base Member role and the Guest role cannot be removed. If the member does not have the role, the
-    call succeeds and changes nothing.
-    Callers get an error when the group is locked, or when another role change for the member is in
-    progress.
+    """Remove Role from Group Member
+
+     Removes one role from a member. The member stays in the group and
+    keeps their other roles. Removing a member from the group requires a
+    separate endpoint.
+
+    - You must own the group or have permission to change member ranks.
+      Unless you own the group, the role must rank below your highest
+      role.
+    - You can't remove the base Member or Guest role.
+    - If the member doesn't have the role, the request succeeds without
+      changes.
+
+    The request fails if the group is locked or another role change for
+    this member is in progress.
 
     Args:
         group_id (int):
@@ -223,14 +244,21 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | RobloxWebWebAPIApiEmptyResponseModel | None:
-    """Removes one role from a member of a group. The member stays in the group and keeps their other
-    roles. To remove a member from the group, use a different endpoint.
-    Only the group owner or a user with permission to change member ranks can call it. Unless the caller
-    is the owner, the role must be below the highest role of the caller in the role list.
-    The base Member role and the Guest role cannot be removed. If the member does not have the role, the
-    call succeeds and changes nothing.
-    Callers get an error when the group is locked, or when another role change for the member is in
-    progress.
+    """Remove Role from Group Member
+
+     Removes one role from a member. The member stays in the group and
+    keeps their other roles. Removing a member from the group requires a
+    separate endpoint.
+
+    - You must own the group or have permission to change member ranks.
+      Unless you own the group, the role must rank below your highest
+      role.
+    - You can't remove the base Member or Guest role.
+    - If the member doesn't have the role, the request succeeds without
+      changes.
+
+    The request fails if the group is locked or another role change for
+    this member is in progress.
 
     Args:
         group_id (int):

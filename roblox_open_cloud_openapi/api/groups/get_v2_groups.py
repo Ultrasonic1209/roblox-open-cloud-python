@@ -89,8 +89,10 @@ def sync_detailed(
     client: AuthenticatedClient,
     group_ids: list[int],
 ) -> Response[Any | RobloxWebWebAPIModelsApiArrayResponseRobloxWebResponsesGroupsGroupResponseV2]:
-    """Gets groups by their IDs. You can request up to 100 groups. The response omits groups that do not
-    exist. The response includes locked groups. The response does not include member counts.
+    """Get Groups by ID
+
+     Gets up to 100 groups by ID. The response includes locked groups and
+    omits unknown groups and member counts.
 
     Args:
         group_ids (list[int]):
@@ -119,8 +121,10 @@ def sync(
     client: AuthenticatedClient,
     group_ids: list[int],
 ) -> Any | RobloxWebWebAPIModelsApiArrayResponseRobloxWebResponsesGroupsGroupResponseV2 | None:
-    """Gets groups by their IDs. You can request up to 100 groups. The response omits groups that do not
-    exist. The response includes locked groups. The response does not include member counts.
+    """Get Groups by ID
+
+     Gets up to 100 groups by ID. The response includes locked groups and
+    omits unknown groups and member counts.
 
     Args:
         group_ids (list[int]):
@@ -144,8 +148,10 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     group_ids: list[int],
 ) -> Response[Any | RobloxWebWebAPIModelsApiArrayResponseRobloxWebResponsesGroupsGroupResponseV2]:
-    """Gets groups by their IDs. You can request up to 100 groups. The response omits groups that do not
-    exist. The response includes locked groups. The response does not include member counts.
+    """Get Groups by ID
+
+     Gets up to 100 groups by ID. The response includes locked groups and
+    omits unknown groups and member counts.
 
     Args:
         group_ids (list[int]):
@@ -172,8 +178,10 @@ async def asyncio(
     client: AuthenticatedClient,
     group_ids: list[int],
 ) -> Any | RobloxWebWebAPIModelsApiArrayResponseRobloxWebResponsesGroupsGroupResponseV2 | None:
-    """Gets groups by their IDs. You can request up to 100 groups. The response omits groups that do not
-    exist. The response includes locked groups. The response does not include member counts.
+    """Get Groups by ID
+
+     Gets up to 100 groups by ID. The response includes locked groups and
+    omits unknown groups and member counts.
 
     Args:
         group_ids (list[int]):

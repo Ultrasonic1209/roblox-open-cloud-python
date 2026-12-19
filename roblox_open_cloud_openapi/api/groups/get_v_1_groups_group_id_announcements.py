@@ -137,14 +137,20 @@ def sync_detailed(
     cursor: str | Unset = UNSET,
     sort_order: GetV1GroupsGroupIdAnnouncementsSortOrder | Unset = GetV1GroupsGroupIdAnnouncementsSortOrder.ASC,
 ) -> Response[Any | RobloxWebWebAPIModelsApiPageResponseRobloxGroupsApiAnnouncementResponseModel]:
-    """Lists the published announcements of a group, newest first, one page at a time. The page
-    size can be 10 or 25. Other page sizes return 400. The sortOrder parameter has no effect. To
-    get specific announcements, pass up to 25 IDs in announcementIds. The response is then one
-    page with only those announcements. IDs that do not exist, belong to another group, or are
-    drafts are left out. The caller must have permission to view the group's announcements. A
-    caller who is not signed in has the guest role of the group. If announcement history is not
-    available for the group, the list is empty, but lookup by announcementIds still works.
-    Returns 405 when announcements are not available for the group.
+    """List Group Announcements
+
+     Lists published announcements newest first. You need permission to
+    view announcements. Signed-out callers have the Guest role.
+
+    - To browse announcements, set `limit` to 10 or 25. Other sizes
+      return `400`. The API ignores `sortOrder`.
+    - To look up announcements, pass up to 25 IDs in `announcementIds`.
+      The response contains one page and omits drafts, unknown IDs, and
+      announcements from other groups.
+
+    If announcement history is disabled, browsing returns an empty list.
+    Lookup by ID still works. If announcements are unavailable for the
+    group, the request returns `405`.
 
     Args:
         group_id (int):
@@ -190,14 +196,20 @@ def sync(
     cursor: str | Unset = UNSET,
     sort_order: GetV1GroupsGroupIdAnnouncementsSortOrder | Unset = GetV1GroupsGroupIdAnnouncementsSortOrder.ASC,
 ) -> Any | RobloxWebWebAPIModelsApiPageResponseRobloxGroupsApiAnnouncementResponseModel | None:
-    """Lists the published announcements of a group, newest first, one page at a time. The page
-    size can be 10 or 25. Other page sizes return 400. The sortOrder parameter has no effect. To
-    get specific announcements, pass up to 25 IDs in announcementIds. The response is then one
-    page with only those announcements. IDs that do not exist, belong to another group, or are
-    drafts are left out. The caller must have permission to view the group's announcements. A
-    caller who is not signed in has the guest role of the group. If announcement history is not
-    available for the group, the list is empty, but lookup by announcementIds still works.
-    Returns 405 when announcements are not available for the group.
+    """List Group Announcements
+
+     Lists published announcements newest first. You need permission to
+    view announcements. Signed-out callers have the Guest role.
+
+    - To browse announcements, set `limit` to 10 or 25. Other sizes
+      return `400`. The API ignores `sortOrder`.
+    - To look up announcements, pass up to 25 IDs in `announcementIds`.
+      The response contains one page and omits drafts, unknown IDs, and
+      announcements from other groups.
+
+    If announcement history is disabled, browsing returns an empty list.
+    Lookup by ID still works. If announcements are unavailable for the
+    group, the request returns `405`.
 
     Args:
         group_id (int):
@@ -238,14 +250,20 @@ async def asyncio_detailed(
     cursor: str | Unset = UNSET,
     sort_order: GetV1GroupsGroupIdAnnouncementsSortOrder | Unset = GetV1GroupsGroupIdAnnouncementsSortOrder.ASC,
 ) -> Response[Any | RobloxWebWebAPIModelsApiPageResponseRobloxGroupsApiAnnouncementResponseModel]:
-    """Lists the published announcements of a group, newest first, one page at a time. The page
-    size can be 10 or 25. Other page sizes return 400. The sortOrder parameter has no effect. To
-    get specific announcements, pass up to 25 IDs in announcementIds. The response is then one
-    page with only those announcements. IDs that do not exist, belong to another group, or are
-    drafts are left out. The caller must have permission to view the group's announcements. A
-    caller who is not signed in has the guest role of the group. If announcement history is not
-    available for the group, the list is empty, but lookup by announcementIds still works.
-    Returns 405 when announcements are not available for the group.
+    """List Group Announcements
+
+     Lists published announcements newest first. You need permission to
+    view announcements. Signed-out callers have the Guest role.
+
+    - To browse announcements, set `limit` to 10 or 25. Other sizes
+      return `400`. The API ignores `sortOrder`.
+    - To look up announcements, pass up to 25 IDs in `announcementIds`.
+      The response contains one page and omits drafts, unknown IDs, and
+      announcements from other groups.
+
+    If announcement history is disabled, browsing returns an empty list.
+    Lookup by ID still works. If announcements are unavailable for the
+    group, the request returns `405`.
 
     Args:
         group_id (int):
@@ -289,14 +307,20 @@ async def asyncio(
     cursor: str | Unset = UNSET,
     sort_order: GetV1GroupsGroupIdAnnouncementsSortOrder | Unset = GetV1GroupsGroupIdAnnouncementsSortOrder.ASC,
 ) -> Any | RobloxWebWebAPIModelsApiPageResponseRobloxGroupsApiAnnouncementResponseModel | None:
-    """Lists the published announcements of a group, newest first, one page at a time. The page
-    size can be 10 or 25. Other page sizes return 400. The sortOrder parameter has no effect. To
-    get specific announcements, pass up to 25 IDs in announcementIds. The response is then one
-    page with only those announcements. IDs that do not exist, belong to another group, or are
-    drafts are left out. The caller must have permission to view the group's announcements. A
-    caller who is not signed in has the guest role of the group. If announcement history is not
-    available for the group, the list is empty, but lookup by announcementIds still works.
-    Returns 405 when announcements are not available for the group.
+    """List Group Announcements
+
+     Lists published announcements newest first. You need permission to
+    view announcements. Signed-out callers have the Guest role.
+
+    - To browse announcements, set `limit` to 10 or 25. Other sizes
+      return `400`. The API ignores `sortOrder`.
+    - To look up announcements, pass up to 25 IDs in `announcementIds`.
+      The response contains one page and omits drafts, unknown IDs, and
+      announcements from other groups.
+
+    If announcement history is disabled, browsing returns an empty list.
+    Lookup by ID still works. If announcements are unavailable for the
+    group, the request returns `405`.
 
     Args:
         group_id (int):

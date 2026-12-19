@@ -119,8 +119,11 @@ def sync_detailed(
     include_roles: bool | Unset = False,
     include_private: bool | Unset = False,
 ) -> Response[Any | RobloxGroupsApiModelsResponseApiSearchPageResponseRobloxGroupsApiUserGroupRolesResponse]:
-    """Searches the members of a group by name. The caller must be authenticated. When the member list of
-    the group is not public, the caller must be a member of the group.
+    """Search Group Members
+
+     Searches members by username or display name. You must be
+    authenticated. If the member list is private, you must also belong
+    to the group.
 
     Args:
         group_id (int):
@@ -164,8 +167,11 @@ def sync(
     include_roles: bool | Unset = False,
     include_private: bool | Unset = False,
 ) -> Any | RobloxGroupsApiModelsResponseApiSearchPageResponseRobloxGroupsApiUserGroupRolesResponse | None:
-    """Searches the members of a group by name. The caller must be authenticated. When the member list of
-    the group is not public, the caller must be a member of the group.
+    """Search Group Members
+
+     Searches members by username or display name. You must be
+    authenticated. If the member list is private, you must also belong
+    to the group.
 
     Args:
         group_id (int):
@@ -204,8 +210,11 @@ async def asyncio_detailed(
     include_roles: bool | Unset = False,
     include_private: bool | Unset = False,
 ) -> Response[Any | RobloxGroupsApiModelsResponseApiSearchPageResponseRobloxGroupsApiUserGroupRolesResponse]:
-    """Searches the members of a group by name. The caller must be authenticated. When the member list of
-    the group is not public, the caller must be a member of the group.
+    """Search Group Members
+
+     Searches members by username or display name. You must be
+    authenticated. If the member list is private, you must also belong
+    to the group.
 
     Args:
         group_id (int):
@@ -247,8 +256,11 @@ async def asyncio(
     include_roles: bool | Unset = False,
     include_private: bool | Unset = False,
 ) -> Any | RobloxGroupsApiModelsResponseApiSearchPageResponseRobloxGroupsApiUserGroupRolesResponse | None:
-    """Searches the members of a group by name. The caller must be authenticated. When the member list of
-    the group is not public, the caller must be a member of the group.
+    """Search Group Members
+
+     Searches members by username or display name. You must be
+    authenticated. If the member list is private, you must also belong
+    to the group.
 
     Args:
         group_id (int):

@@ -111,13 +111,20 @@ def sync_detailed(
     client: AuthenticatedClient,
     send_notifications: bool,
 ) -> Response[Any | RobloxGroupsApiAnnouncementResponseModel]:
-    """Publishes a draft that the caller wrote, so that callers who can view the group's
-    announcements can see it. The caller must be able to post announcements in the group. The
-    text filter checks the text again. A draft cannot be published until moderation approves its
-    image. Try again after the image is approved. Other callers' drafts return 403. An ID that
-    does not exist or is not a draft returns 400. By default, members who turned on announcement
-    notifications get a notification. Publishing is recorded in the group's audit log. Returns 405
-    when announcements are not available for the group.
+    """Publish Group Announcement Draft
+
+     Publishes your draft to everyone who can view the group's
+    announcements. You need permission to post announcements. Publishing
+    adds an audit log entry.
+
+    The text filter checks the body again. If the draft includes an
+    image, wait for moderation to approve it before retrying. By
+    default, members who opted in receive a notification. Set
+    `sendNotifications` to `false` to skip it.
+
+    - `400` — The ID doesn't exist or doesn't identify a draft.
+    - `403` — The draft belongs to someone else.
+    - `405` — Announcements are unavailable for the group.
 
     Args:
         group_id (int):
@@ -152,13 +159,20 @@ def sync(
     client: AuthenticatedClient,
     send_notifications: bool,
 ) -> Any | RobloxGroupsApiAnnouncementResponseModel | None:
-    """Publishes a draft that the caller wrote, so that callers who can view the group's
-    announcements can see it. The caller must be able to post announcements in the group. The
-    text filter checks the text again. A draft cannot be published until moderation approves its
-    image. Try again after the image is approved. Other callers' drafts return 403. An ID that
-    does not exist or is not a draft returns 400. By default, members who turned on announcement
-    notifications get a notification. Publishing is recorded in the group's audit log. Returns 405
-    when announcements are not available for the group.
+    """Publish Group Announcement Draft
+
+     Publishes your draft to everyone who can view the group's
+    announcements. You need permission to post announcements. Publishing
+    adds an audit log entry.
+
+    The text filter checks the body again. If the draft includes an
+    image, wait for moderation to approve it before retrying. By
+    default, members who opted in receive a notification. Set
+    `sendNotifications` to `false` to skip it.
+
+    - `400` — The ID doesn't exist or doesn't identify a draft.
+    - `403` — The draft belongs to someone else.
+    - `405` — Announcements are unavailable for the group.
 
     Args:
         group_id (int):
@@ -188,13 +202,20 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     send_notifications: bool,
 ) -> Response[Any | RobloxGroupsApiAnnouncementResponseModel]:
-    """Publishes a draft that the caller wrote, so that callers who can view the group's
-    announcements can see it. The caller must be able to post announcements in the group. The
-    text filter checks the text again. A draft cannot be published until moderation approves its
-    image. Try again after the image is approved. Other callers' drafts return 403. An ID that
-    does not exist or is not a draft returns 400. By default, members who turned on announcement
-    notifications get a notification. Publishing is recorded in the group's audit log. Returns 405
-    when announcements are not available for the group.
+    """Publish Group Announcement Draft
+
+     Publishes your draft to everyone who can view the group's
+    announcements. You need permission to post announcements. Publishing
+    adds an audit log entry.
+
+    The text filter checks the body again. If the draft includes an
+    image, wait for moderation to approve it before retrying. By
+    default, members who opted in receive a notification. Set
+    `sendNotifications` to `false` to skip it.
+
+    - `400` — The ID doesn't exist or doesn't identify a draft.
+    - `403` — The draft belongs to someone else.
+    - `405` — Announcements are unavailable for the group.
 
     Args:
         group_id (int):
@@ -227,13 +248,20 @@ async def asyncio(
     client: AuthenticatedClient,
     send_notifications: bool,
 ) -> Any | RobloxGroupsApiAnnouncementResponseModel | None:
-    """Publishes a draft that the caller wrote, so that callers who can view the group's
-    announcements can see it. The caller must be able to post announcements in the group. The
-    text filter checks the text again. A draft cannot be published until moderation approves its
-    image. Try again after the image is approved. Other callers' drafts return 403. An ID that
-    does not exist or is not a draft returns 400. By default, members who turned on announcement
-    notifications get a notification. Publishing is recorded in the group's audit log. Returns 405
-    when announcements are not available for the group.
+    """Publish Group Announcement Draft
+
+     Publishes your draft to everyone who can view the group's
+    announcements. You need permission to post announcements. Publishing
+    adds an audit log entry.
+
+    The text filter checks the body again. If the draft includes an
+    image, wait for moderation to approve it before retrying. By
+    default, members who opted in receive a notification. Set
+    `sendNotifications` to `false` to skip it.
+
+    - `400` — The ID doesn't exist or doesn't identify a draft.
+    - `403` — The draft belongs to someone else.
+    - `405` — Announcements are unavailable for the group.
 
     Args:
         group_id (int):

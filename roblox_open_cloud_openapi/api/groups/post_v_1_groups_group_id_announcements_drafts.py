@@ -113,14 +113,23 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: RobloxGroupsApiCreateAnnouncementDraftRequest | RobloxGroupsApiCreateAnnouncementDraftRequest | Unset = UNSET,
 ) -> Response[Any | RobloxGroupsApiAnnouncementDraftResponseModel]:
-    """Creates an announcement draft in a group. Publish the draft to make it visible. The caller
-    must be able to post announcements in the group. Each user can have one unpublished draft per
-    group, and a limited number across all groups. Drafts cannot be deleted. To post again, edit
-    and publish the existing draft. The text filter checks the title and the text. An optional
-    image must be an Image asset that the caller created. Upload it with the Assets API first. Any
-    other image fails the request with 500. This is a known issue. A draft cannot be published
-    until moderation approves its image. Returns 405 when announcements are not available for the
-    group.
+    """Create Group Announcement Draft
+
+     Creates a draft. You need permission to post announcements. Publish
+    the draft to make it visible.
+
+    - You can have one unpublished draft per group and a limited number
+      across groups. You can't delete drafts. Edit and publish your
+      existing draft before creating another.
+    - The text filter checks the title and body.
+    - To include an image, follow the Assets API
+      [guide](https://create.roblox.com/docs/cloud/guides/usage-assets)
+      to upload an Image asset you created.
+      Other images currently return `500`. Wait for moderation to
+      approve the image before publishing.
+
+    If announcements are unavailable for the group, the request returns
+    `405`.
 
     Args:
         group_id (int):
@@ -155,14 +164,23 @@ def sync(
     client: AuthenticatedClient,
     body: RobloxGroupsApiCreateAnnouncementDraftRequest | RobloxGroupsApiCreateAnnouncementDraftRequest | Unset = UNSET,
 ) -> Any | RobloxGroupsApiAnnouncementDraftResponseModel | None:
-    """Creates an announcement draft in a group. Publish the draft to make it visible. The caller
-    must be able to post announcements in the group. Each user can have one unpublished draft per
-    group, and a limited number across all groups. Drafts cannot be deleted. To post again, edit
-    and publish the existing draft. The text filter checks the title and the text. An optional
-    image must be an Image asset that the caller created. Upload it with the Assets API first. Any
-    other image fails the request with 500. This is a known issue. A draft cannot be published
-    until moderation approves its image. Returns 405 when announcements are not available for the
-    group.
+    """Create Group Announcement Draft
+
+     Creates a draft. You need permission to post announcements. Publish
+    the draft to make it visible.
+
+    - You can have one unpublished draft per group and a limited number
+      across groups. You can't delete drafts. Edit and publish your
+      existing draft before creating another.
+    - The text filter checks the title and body.
+    - To include an image, follow the Assets API
+      [guide](https://create.roblox.com/docs/cloud/guides/usage-assets)
+      to upload an Image asset you created.
+      Other images currently return `500`. Wait for moderation to
+      approve the image before publishing.
+
+    If announcements are unavailable for the group, the request returns
+    `405`.
 
     Args:
         group_id (int):
@@ -192,14 +210,23 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: RobloxGroupsApiCreateAnnouncementDraftRequest | RobloxGroupsApiCreateAnnouncementDraftRequest | Unset = UNSET,
 ) -> Response[Any | RobloxGroupsApiAnnouncementDraftResponseModel]:
-    """Creates an announcement draft in a group. Publish the draft to make it visible. The caller
-    must be able to post announcements in the group. Each user can have one unpublished draft per
-    group, and a limited number across all groups. Drafts cannot be deleted. To post again, edit
-    and publish the existing draft. The text filter checks the title and the text. An optional
-    image must be an Image asset that the caller created. Upload it with the Assets API first. Any
-    other image fails the request with 500. This is a known issue. A draft cannot be published
-    until moderation approves its image. Returns 405 when announcements are not available for the
-    group.
+    """Create Group Announcement Draft
+
+     Creates a draft. You need permission to post announcements. Publish
+    the draft to make it visible.
+
+    - You can have one unpublished draft per group and a limited number
+      across groups. You can't delete drafts. Edit and publish your
+      existing draft before creating another.
+    - The text filter checks the title and body.
+    - To include an image, follow the Assets API
+      [guide](https://create.roblox.com/docs/cloud/guides/usage-assets)
+      to upload an Image asset you created.
+      Other images currently return `500`. Wait for moderation to
+      approve the image before publishing.
+
+    If announcements are unavailable for the group, the request returns
+    `405`.
 
     Args:
         group_id (int):
@@ -232,14 +259,23 @@ async def asyncio(
     client: AuthenticatedClient,
     body: RobloxGroupsApiCreateAnnouncementDraftRequest | RobloxGroupsApiCreateAnnouncementDraftRequest | Unset = UNSET,
 ) -> Any | RobloxGroupsApiAnnouncementDraftResponseModel | None:
-    """Creates an announcement draft in a group. Publish the draft to make it visible. The caller
-    must be able to post announcements in the group. Each user can have one unpublished draft per
-    group, and a limited number across all groups. Drafts cannot be deleted. To post again, edit
-    and publish the existing draft. The text filter checks the title and the text. An optional
-    image must be an Image asset that the caller created. Upload it with the Assets API first. Any
-    other image fails the request with 500. This is a known issue. A draft cannot be published
-    until moderation approves its image. Returns 405 when announcements are not available for the
-    group.
+    """Create Group Announcement Draft
+
+     Creates a draft. You need permission to post announcements. Publish
+    the draft to make it visible.
+
+    - You can have one unpublished draft per group and a limited number
+      across groups. You can't delete drafts. Edit and publish your
+      existing draft before creating another.
+    - The text filter checks the title and body.
+    - To include an image, follow the Assets API
+      [guide](https://create.roblox.com/docs/cloud/guides/usage-assets)
+      to upload an Image asset you created.
+      Other images currently return `500`. Wait for moderation to
+      approve the image before publishing.
+
+    If announcements are unavailable for the group, the request returns
+    `405`.
 
     Args:
         group_id (int):

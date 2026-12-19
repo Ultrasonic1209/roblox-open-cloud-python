@@ -17,7 +17,8 @@ T = TypeVar("T", bound="RobloxGroupsApiShoutResponse")
 
 @_attrs_define
 class RobloxGroupsApiShoutResponse:
-    """
+    """A group shout.
+
     Attributes:
         body (str | Unset): The shout's message
         poster (RobloxGroupsApiModelsResponseUserModel | Unset): A Roblox user.

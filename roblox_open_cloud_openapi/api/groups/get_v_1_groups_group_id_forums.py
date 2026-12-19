@@ -1,0 +1,304 @@
+from http import HTTPStatus
+from typing import TYPE_CHECKING, Any, cast
+from urllib.parse import quote
+
+if TYPE_CHECKING:
+    import httpx2 as httpx
+else:
+    try:
+        import httpx2 as httpx
+    except ModuleNotFoundError:
+        try:
+            import httpx
+        except ModuleNotFoundError:
+            raise RuntimeError(
+                "This module requires the httpx2 package to be installed.\n"
+                "You can install it with:\n"
+                "    $ pip install httpx2\n"
+            ) from None
+
+
+from ... import errors
+from ...client import AuthenticatedClient, Client
+from ...types import UNSET, Response
+
+"""
+{'x-roblox-stability': 'EXPERIMENTAL', 'x-roblox-engine-usability': {'apiKeyWithHttpService': False}, 'x-roblox-primary-feature': 'Groups'}
+"""
+
+
+from ...models.get_v1_groups_group_id_forums_limit import GetV1GroupsGroupIdForumsLimit
+from ...models.get_v1_groups_group_id_forums_sort_order import GetV1GroupsGroupIdForumsSortOrder
+from ...models.roblox_web_web_api_models_api_page_response_roblox_groups_client_forum_category_model import (
+    RobloxWebWebAPIModelsApiPageResponseRobloxGroupsClientForumCategoryModel,
+)
+from ...types import Unset
+
+
+def _get_kwargs(
+    group_id: int,
+    *,
+    archived: bool,
+    limit: GetV1GroupsGroupIdForumsLimit | Unset = GetV1GroupsGroupIdForumsLimit.VALUE_10,
+    cursor: str | Unset = UNSET,
+    sort_order: GetV1GroupsGroupIdForumsSortOrder | Unset = GetV1GroupsGroupIdForumsSortOrder.ASC,
+) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
+
+    params["archived"] = archived
+
+    json_limit: int | Unset = UNSET
+    if not isinstance(limit, Unset):
+        json_limit = limit.value
+
+    params["limit"] = json_limit
+
+    params["cursor"] = cursor
+
+    json_sort_order: str | Unset = UNSET
+    if not isinstance(sort_order, Unset):
+        json_sort_order = sort_order.value
+
+    params["sortOrder"] = json_sort_order
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
+    _kwargs: dict[str, Any] = {
+        "method": "get",
+        "url": "https://groups.roblox.com/v1/groups/{group_id}/forums".format(
+            group_id=quote(str(group_id), safe=""),
+        ),
+        "params": params,
+    }
+
+    return _kwargs
+
+
+def _parse_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Any | RobloxWebWebAPIModelsApiPageResponseRobloxGroupsClientForumCategoryModel | None:
+    if response.status_code == 200:
+        response_200 = RobloxWebWebAPIModelsApiPageResponseRobloxGroupsClientForumCategoryModel.from_dict(
+            response.json()
+        )
+
+        return response_200
+
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
+
+    if response.status_code == 500:
+        response_500 = cast(Any, None)
+        return response_500
+
+    if client.raise_on_unexpected_status:
+        raise errors.UnexpectedStatus(response.status_code, response.content)
+    else:
+        return None
+
+
+def _build_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[Any | RobloxWebWebAPIModelsApiPageResponseRobloxGroupsClientForumCategoryModel]:
+    return Response(
+        status_code=HTTPStatus(response.status_code),
+        content=response.content,
+        headers=response.headers,
+        parsed=_parse_response(client=client, response=response),
+    )
+
+
+def sync_detailed(
+    group_id: int,
+    *,
+    client: AuthenticatedClient,
+    archived: bool,
+    limit: GetV1GroupsGroupIdForumsLimit | Unset = GetV1GroupsGroupIdForumsLimit.VALUE_10,
+    cursor: str | Unset = UNSET,
+    sort_order: GetV1GroupsGroupIdForumsSortOrder | Unset = GetV1GroupsGroupIdForumsSortOrder.ASC,
+) -> Response[Any | RobloxWebWebAPIModelsApiPageResponseRobloxGroupsClientForumCategoryModel]:
+    """List Group Forum Categories
+
+     Lists active or archived forum categories for a group.
+
+    - A category can appear even if you aren't eligible to read its
+      posts.
+    - The service enforces a configurable maximum `limit` (default 25).
+      Use `10` or `25` under default settings; larger values return
+      `400`. The API ignores `sortOrder`.
+
+    Args:
+        group_id (int):
+        archived (bool):
+        limit (GetV1GroupsGroupIdForumsLimit | Unset):  Default:
+            GetV1GroupsGroupIdForumsLimit.VALUE_10.
+        cursor (str | Unset):
+        sort_order (GetV1GroupsGroupIdForumsSortOrder | Unset):  Default:
+            GetV1GroupsGroupIdForumsSortOrder.ASC.
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Any | RobloxWebWebAPIModelsApiPageResponseRobloxGroupsClientForumCategoryModel]
+    """
+
+    kwargs = _get_kwargs(
+        group_id=group_id,
+        archived=archived,
+        limit=limit,
+        cursor=cursor,
+        sort_order=sort_order,
+    )
+
+    response = client.get_httpx_client().request(
+        **kwargs,
+    )
+
+    return _build_response(client=client, response=response)
+
+
+def sync(
+    group_id: int,
+    *,
+    client: AuthenticatedClient,
+    archived: bool,
+    limit: GetV1GroupsGroupIdForumsLimit | Unset = GetV1GroupsGroupIdForumsLimit.VALUE_10,
+    cursor: str | Unset = UNSET,
+    sort_order: GetV1GroupsGroupIdForumsSortOrder | Unset = GetV1GroupsGroupIdForumsSortOrder.ASC,
+) -> Any | RobloxWebWebAPIModelsApiPageResponseRobloxGroupsClientForumCategoryModel | None:
+    """List Group Forum Categories
+
+     Lists active or archived forum categories for a group.
+
+    - A category can appear even if you aren't eligible to read its
+      posts.
+    - The service enforces a configurable maximum `limit` (default 25).
+      Use `10` or `25` under default settings; larger values return
+      `400`. The API ignores `sortOrder`.
+
+    Args:
+        group_id (int):
+        archived (bool):
+        limit (GetV1GroupsGroupIdForumsLimit | Unset):  Default:
+            GetV1GroupsGroupIdForumsLimit.VALUE_10.
+        cursor (str | Unset):
+        sort_order (GetV1GroupsGroupIdForumsSortOrder | Unset):  Default:
+            GetV1GroupsGroupIdForumsSortOrder.ASC.
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Any | RobloxWebWebAPIModelsApiPageResponseRobloxGroupsClientForumCategoryModel
+    """
+
+    return sync_detailed(
+        group_id=group_id,
+        client=client,
+        archived=archived,
+        limit=limit,
+        cursor=cursor,
+        sort_order=sort_order,
+    ).parsed
+
+
+async def asyncio_detailed(
+    group_id: int,
+    *,
+    client: AuthenticatedClient,
+    archived: bool,
+    limit: GetV1GroupsGroupIdForumsLimit | Unset = GetV1GroupsGroupIdForumsLimit.VALUE_10,
+    cursor: str | Unset = UNSET,
+    sort_order: GetV1GroupsGroupIdForumsSortOrder | Unset = GetV1GroupsGroupIdForumsSortOrder.ASC,
+) -> Response[Any | RobloxWebWebAPIModelsApiPageResponseRobloxGroupsClientForumCategoryModel]:
+    """List Group Forum Categories
+
+     Lists active or archived forum categories for a group.
+
+    - A category can appear even if you aren't eligible to read its
+      posts.
+    - The service enforces a configurable maximum `limit` (default 25).
+      Use `10` or `25` under default settings; larger values return
+      `400`. The API ignores `sortOrder`.
+
+    Args:
+        group_id (int):
+        archived (bool):
+        limit (GetV1GroupsGroupIdForumsLimit | Unset):  Default:
+            GetV1GroupsGroupIdForumsLimit.VALUE_10.
+        cursor (str | Unset):
+        sort_order (GetV1GroupsGroupIdForumsSortOrder | Unset):  Default:
+            GetV1GroupsGroupIdForumsSortOrder.ASC.
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Any | RobloxWebWebAPIModelsApiPageResponseRobloxGroupsClientForumCategoryModel]
+    """
+
+    kwargs = _get_kwargs(
+        group_id=group_id,
+        archived=archived,
+        limit=limit,
+        cursor=cursor,
+        sort_order=sort_order,
+    )
+
+    response = await client.get_async_httpx_client().request(**kwargs)
+
+    return _build_response(client=client, response=response)
+
+
+async def asyncio(
+    group_id: int,
+    *,
+    client: AuthenticatedClient,
+    archived: bool,
+    limit: GetV1GroupsGroupIdForumsLimit | Unset = GetV1GroupsGroupIdForumsLimit.VALUE_10,
+    cursor: str | Unset = UNSET,
+    sort_order: GetV1GroupsGroupIdForumsSortOrder | Unset = GetV1GroupsGroupIdForumsSortOrder.ASC,
+) -> Any | RobloxWebWebAPIModelsApiPageResponseRobloxGroupsClientForumCategoryModel | None:
+    """List Group Forum Categories
+
+     Lists active or archived forum categories for a group.
+
+    - A category can appear even if you aren't eligible to read its
+      posts.
+    - The service enforces a configurable maximum `limit` (default 25).
+      Use `10` or `25` under default settings; larger values return
+      `400`. The API ignores `sortOrder`.
+
+    Args:
+        group_id (int):
+        archived (bool):
+        limit (GetV1GroupsGroupIdForumsLimit | Unset):  Default:
+            GetV1GroupsGroupIdForumsLimit.VALUE_10.
+        cursor (str | Unset):
+        sort_order (GetV1GroupsGroupIdForumsSortOrder | Unset):  Default:
+            GetV1GroupsGroupIdForumsSortOrder.ASC.
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Any | RobloxWebWebAPIModelsApiPageResponseRobloxGroupsClientForumCategoryModel
+    """
+
+    return (
+        await asyncio_detailed(
+            group_id=group_id,
+            client=client,
+            archived=archived,
+            limit=limit,
+            cursor=cursor,
+            sort_order=sort_order,
+        )
+    ).parsed

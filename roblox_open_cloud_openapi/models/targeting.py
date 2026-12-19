@@ -21,7 +21,7 @@ class Targeting:
     Attributes:
         age_groups (list[TargetingAgeGroupsItem] | Unset): The age brackets to deliver to. Empty means all ages. Values
             can be `AGE_13_17`,
-            `AGE_18_24`, or `AGE_25_PLUS`.
+            `AGE_18_24`, or `AGE_25_PLUS`. `LONG_PLAYS` campaigns don't accept this field.
         audience_type (TargetingAudienceType | Unset): Omitted or `ALL_PLAYERS` delivers to all players. Other values
             restrict delivery
             to a retargeting audience of the target experience. For `ENGAGEMENT`, only

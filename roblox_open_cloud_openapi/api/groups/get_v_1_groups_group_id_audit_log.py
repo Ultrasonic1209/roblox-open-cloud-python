@@ -143,11 +143,14 @@ def sync_detailed(
     cursor: str | Unset = UNSET,
     sort_order: GetV1GroupsGroupIdAuditLogSortOrder | Unset = GetV1GroupsGroupIdAuditLogSortOrder.ASC,
 ) -> Response[Any | RobloxGroupsApiGroupAuditLogPageResponseRobloxGroupsApiModelsResponseGroupAuditLogResponseItem]:
-    """Gets a page of the audit log of a group. The caller needs permission to view the audit log of the
-    group.
-    Callers get an error when the group is locked. A limit above 500 gets an error.
-    When no action type is set, the page does not include join and leave actions.
-    The number of entries on a page can differ from the limit.
+    """List Group Audit Log Entries
+
+     Lists one page of audit log entries. You need permission to view the
+    audit log. The request fails if the group is locked.
+
+    If you omit `actionType`, the results exclude join and leave
+    actions. A `limit` above 500 returns an error. The number of entries
+    can differ from the requested page size.
 
     Args:
         group_id (int):
@@ -196,11 +199,14 @@ def sync(
     cursor: str | Unset = UNSET,
     sort_order: GetV1GroupsGroupIdAuditLogSortOrder | Unset = GetV1GroupsGroupIdAuditLogSortOrder.ASC,
 ) -> Any | RobloxGroupsApiGroupAuditLogPageResponseRobloxGroupsApiModelsResponseGroupAuditLogResponseItem | None:
-    """Gets a page of the audit log of a group. The caller needs permission to view the audit log of the
-    group.
-    Callers get an error when the group is locked. A limit above 500 gets an error.
-    When no action type is set, the page does not include join and leave actions.
-    The number of entries on a page can differ from the limit.
+    """List Group Audit Log Entries
+
+     Lists one page of audit log entries. You need permission to view the
+    audit log. The request fails if the group is locked.
+
+    If you omit `actionType`, the results exclude join and leave
+    actions. A `limit` above 500 returns an error. The number of entries
+    can differ from the requested page size.
 
     Args:
         group_id (int):
@@ -244,11 +250,14 @@ async def asyncio_detailed(
     cursor: str | Unset = UNSET,
     sort_order: GetV1GroupsGroupIdAuditLogSortOrder | Unset = GetV1GroupsGroupIdAuditLogSortOrder.ASC,
 ) -> Response[Any | RobloxGroupsApiGroupAuditLogPageResponseRobloxGroupsApiModelsResponseGroupAuditLogResponseItem]:
-    """Gets a page of the audit log of a group. The caller needs permission to view the audit log of the
-    group.
-    Callers get an error when the group is locked. A limit above 500 gets an error.
-    When no action type is set, the page does not include join and leave actions.
-    The number of entries on a page can differ from the limit.
+    """List Group Audit Log Entries
+
+     Lists one page of audit log entries. You need permission to view the
+    audit log. The request fails if the group is locked.
+
+    If you omit `actionType`, the results exclude join and leave
+    actions. A `limit` above 500 returns an error. The number of entries
+    can differ from the requested page size.
 
     Args:
         group_id (int):
@@ -295,11 +304,14 @@ async def asyncio(
     cursor: str | Unset = UNSET,
     sort_order: GetV1GroupsGroupIdAuditLogSortOrder | Unset = GetV1GroupsGroupIdAuditLogSortOrder.ASC,
 ) -> Any | RobloxGroupsApiGroupAuditLogPageResponseRobloxGroupsApiModelsResponseGroupAuditLogResponseItem | None:
-    """Gets a page of the audit log of a group. The caller needs permission to view the audit log of the
-    group.
-    Callers get an error when the group is locked. A limit above 500 gets an error.
-    When no action type is set, the page does not include join and leave actions.
-    The number of entries on a page can differ from the limit.
+    """List Group Audit Log Entries
+
+     Lists one page of audit log entries. You need permission to view the
+    audit log. The request fails if the group is locked.
+
+    If you omit `actionType`, the results exclude join and leave
+    actions. A `limit` above 500 returns an error. The number of entries
+    can differ from the requested page size.
 
     Args:
         group_id (int):

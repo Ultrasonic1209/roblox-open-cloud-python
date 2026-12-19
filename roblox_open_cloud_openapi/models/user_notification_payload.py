@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import datetime
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
 
@@ -47,6 +48,12 @@ class UserNotificationPayload:
         join_experience (UserNotificationPayloadJoinExperience | Unset): A call-to-action that represents joining an
             experience.
         analytics_data (UserNotificationPayloadAnalyticsData | Unset): Data for how analytics are reported.
+        schedule_time (datetime.datetime | Unset): The time to deliver the notification, as an RFC 3339 date-time
+            string.
+            Use a `Z` suffix for UTC or specify a numeric offset.
+
+            The time must be strictly in the future. Omit this field to send the
+            notification immediately.
     """
 
     type_: UserNotificationPayloadType | Unset = UNSET
@@ -54,6 +61,7 @@ class UserNotificationPayload:
     parameters: UserNotificationPayloadParameters | Unset = UNSET
     join_experience: UserNotificationPayloadJoinExperience | Unset = UNSET
     analytics_data: UserNotificationPayloadAnalyticsData | Unset = UNSET
+    schedule_time: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -75,6 +83,10 @@ class UserNotificationPayload:
         if not isinstance(self.analytics_data, Unset):
             analytics_data = self.analytics_data.to_dict()
 
+        schedule_time: str | Unset = UNSET
+        if not isinstance(self.schedule_time, Unset):
+            schedule_time = self.schedule_time.isoformat()
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -88,6 +100,8 @@ class UserNotificationPayload:
             field_dict["joinExperience"] = join_experience
         if analytics_data is not UNSET:
             field_dict["analyticsData"] = analytics_data
+        if schedule_time is not UNSET:
+            field_dict["scheduleTime"] = schedule_time
 
         return field_dict
 
@@ -128,12 +142,20 @@ class UserNotificationPayload:
         else:
             analytics_data = UserNotificationPayloadAnalyticsData.from_dict(_analytics_data)
 
+        _schedule_time = d.pop("scheduleTime", UNSET)
+        schedule_time: datetime.datetime | Unset
+        if isinstance(_schedule_time, Unset):
+            schedule_time = UNSET
+        else:
+            schedule_time = datetime.datetime.fromisoformat(_schedule_time)
+
         user_notification_payload = cls(
             type_=type_,
             message_id=message_id,
             parameters=parameters,
             join_experience=join_experience,
             analytics_data=analytics_data,
+            schedule_time=schedule_time,
         )
 
         user_notification_payload.additional_properties = d

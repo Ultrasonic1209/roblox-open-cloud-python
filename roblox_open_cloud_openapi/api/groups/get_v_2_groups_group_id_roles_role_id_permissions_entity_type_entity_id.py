@@ -101,12 +101,16 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | RobloxGroupsApiRolePermissionsForEntityResponse]:
-    """Gets the permissions of a role on a group, or on an experience or forum category of the group. When
-    you omit entityType and entityId, the entity is the group.
-    The group owner can call it. Other callers must have permission to view role permissions, and their
-    highest role must rank above the target role.
-    Callers who can view and edit role permissions can also view the permissions of their own highest
-    role.
+    """Get Group Role Permissions
+
+     Gets a role's permissions on a group, one of its experiences, or a
+    forum category. Omit `entityType` and `entityId` to get permissions
+    on the group itself.
+
+    The group owner can view any role's permissions. Other callers need
+    permission to view role permissions and must outrank the target
+    role. If you can both view and edit role permissions, you can also
+    view permissions for your highest role.
 
     Args:
         group_id (int):
@@ -144,12 +148,16 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | RobloxGroupsApiRolePermissionsForEntityResponse | None:
-    """Gets the permissions of a role on a group, or on an experience or forum category of the group. When
-    you omit entityType and entityId, the entity is the group.
-    The group owner can call it. Other callers must have permission to view role permissions, and their
-    highest role must rank above the target role.
-    Callers who can view and edit role permissions can also view the permissions of their own highest
-    role.
+    """Get Group Role Permissions
+
+     Gets a role's permissions on a group, one of its experiences, or a
+    forum category. Omit `entityType` and `entityId` to get permissions
+    on the group itself.
+
+    The group owner can view any role's permissions. Other callers need
+    permission to view role permissions and must outrank the target
+    role. If you can both view and edit role permissions, you can also
+    view permissions for your highest role.
 
     Args:
         group_id (int):
@@ -182,12 +190,16 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | RobloxGroupsApiRolePermissionsForEntityResponse]:
-    """Gets the permissions of a role on a group, or on an experience or forum category of the group. When
-    you omit entityType and entityId, the entity is the group.
-    The group owner can call it. Other callers must have permission to view role permissions, and their
-    highest role must rank above the target role.
-    Callers who can view and edit role permissions can also view the permissions of their own highest
-    role.
+    """Get Group Role Permissions
+
+     Gets a role's permissions on a group, one of its experiences, or a
+    forum category. Omit `entityType` and `entityId` to get permissions
+    on the group itself.
+
+    The group owner can view any role's permissions. Other callers need
+    permission to view role permissions and must outrank the target
+    role. If you can both view and edit role permissions, you can also
+    view permissions for your highest role.
 
     Args:
         group_id (int):
@@ -223,12 +235,16 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | RobloxGroupsApiRolePermissionsForEntityResponse | None:
-    """Gets the permissions of a role on a group, or on an experience or forum category of the group. When
-    you omit entityType and entityId, the entity is the group.
-    The group owner can call it. Other callers must have permission to view role permissions, and their
-    highest role must rank above the target role.
-    Callers who can view and edit role permissions can also view the permissions of their own highest
-    role.
+    """Get Group Role Permissions
+
+     Gets a role's permissions on a group, one of its experiences, or a
+    forum category. Omit `entityType` and `entityId` to get permissions
+    on the group itself.
+
+    The group owner can view any role's permissions. Other callers need
+    permission to view role permissions and must outrank the target
+    role. If you can both view and edit role permissions, you can also
+    view permissions for your highest role.
 
     Args:
         group_id (int):

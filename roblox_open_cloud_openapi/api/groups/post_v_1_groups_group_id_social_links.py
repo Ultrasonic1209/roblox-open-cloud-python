@@ -109,10 +109,14 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: RobloxGroupsApiSocialLinkRequest | RobloxGroupsApiSocialLinkRequest | Unset = UNSET,
 ) -> Response[Any | RobloxGroupsApiSocialLinkResponse]:
-    """Creates a social link on a group. The caller must own the group or have permission to configure the
-    social links of the group. Callers who are not eligible to create social links get an error. A group
-    has a maximum number of social links. The text filter checks the title. A moderated title gets an
-    error.
+    """Create Group Social Link
+
+     Adds a social link. You must be eligible to create social links and
+    either own the group or have permission to configure its social
+    links.
+
+    Each group has a limit on social links. The text filter checks the
+    title and rejects moderated titles.
 
     Args:
         group_id (int):
@@ -145,10 +149,14 @@ def sync(
     client: AuthenticatedClient,
     body: RobloxGroupsApiSocialLinkRequest | RobloxGroupsApiSocialLinkRequest | Unset = UNSET,
 ) -> Any | RobloxGroupsApiSocialLinkResponse | None:
-    """Creates a social link on a group. The caller must own the group or have permission to configure the
-    social links of the group. Callers who are not eligible to create social links get an error. A group
-    has a maximum number of social links. The text filter checks the title. A moderated title gets an
-    error.
+    """Create Group Social Link
+
+     Adds a social link. You must be eligible to create social links and
+    either own the group or have permission to configure its social
+    links.
+
+    Each group has a limit on social links. The text filter checks the
+    title and rejects moderated titles.
 
     Args:
         group_id (int):
@@ -176,10 +184,14 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: RobloxGroupsApiSocialLinkRequest | RobloxGroupsApiSocialLinkRequest | Unset = UNSET,
 ) -> Response[Any | RobloxGroupsApiSocialLinkResponse]:
-    """Creates a social link on a group. The caller must own the group or have permission to configure the
-    social links of the group. Callers who are not eligible to create social links get an error. A group
-    has a maximum number of social links. The text filter checks the title. A moderated title gets an
-    error.
+    """Create Group Social Link
+
+     Adds a social link. You must be eligible to create social links and
+    either own the group or have permission to configure its social
+    links.
+
+    Each group has a limit on social links. The text filter checks the
+    title and rejects moderated titles.
 
     Args:
         group_id (int):
@@ -210,10 +222,14 @@ async def asyncio(
     client: AuthenticatedClient,
     body: RobloxGroupsApiSocialLinkRequest | RobloxGroupsApiSocialLinkRequest | Unset = UNSET,
 ) -> Any | RobloxGroupsApiSocialLinkResponse | None:
-    """Creates a social link on a group. The caller must own the group or have permission to configure the
-    social links of the group. Callers who are not eligible to create social links get an error. A group
-    has a maximum number of social links. The text filter checks the title. A moderated title gets an
-    error.
+    """Create Group Social Link
+
+     Adds a social link. You must be eligible to create social links and
+    either own the group or have permission to configure its social
+    links.
+
+    Each group has a limit on social links. The text filter checks the
+    title and rejects moderated titles.
 
     Args:
         group_id (int):

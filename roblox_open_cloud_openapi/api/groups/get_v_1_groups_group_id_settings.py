@@ -95,8 +95,10 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | RobloxGroupsApiGroupSettingsResponse]:
-    """Gets the settings of a group. Only members of the group can call it. Callers get an error when the
-    group is locked.
+    """Get Group Settings
+
+     Gets the group's settings. You must be a member of the group. The
+    request fails if the group is locked.
 
     Args:
         group_id (int):
@@ -128,8 +130,10 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | RobloxGroupsApiGroupSettingsResponse | None:
-    """Gets the settings of a group. Only members of the group can call it. Callers get an error when the
-    group is locked.
+    """Get Group Settings
+
+     Gets the group's settings. You must be a member of the group. The
+    request fails if the group is locked.
 
     Args:
         group_id (int):
@@ -156,8 +160,10 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | RobloxGroupsApiGroupSettingsResponse]:
-    """Gets the settings of a group. Only members of the group can call it. Callers get an error when the
-    group is locked.
+    """Get Group Settings
+
+     Gets the group's settings. You must be a member of the group. The
+    request fails if the group is locked.
 
     Args:
         group_id (int):
@@ -187,8 +193,10 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | RobloxGroupsApiGroupSettingsResponse | None:
-    """Gets the settings of a group. Only members of the group can call it. Callers get an error when the
-    group is locked.
+    """Get Group Settings
+
+     Gets the group's settings. You must be a member of the group. The
+    request fails if the group is locked.
 
     Args:
         group_id (int):

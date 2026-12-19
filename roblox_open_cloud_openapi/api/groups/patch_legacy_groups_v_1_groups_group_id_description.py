@@ -101,11 +101,14 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: RobloxGroupsApiUpdateGroupDescriptionRequest | RobloxGroupsApiUpdateGroupDescriptionRequest | Unset = UNSET,
 ) -> Response[Any | RobloxGroupsApiGroupDescriptionResponse]:
-    """Changes the description of a group. Only the group owner or a user with permission to change the
-    group description can call it.
-    The new description goes through text filtering. The change is recorded in the audit log of the
-    group.
-    Callers get an error when the group is locked, or when policy does not allow content for the group.
+    """Update Group Description
+
+     Changes the group description. You must own the group or have
+    permission to change its description.
+
+    The text filter checks the new description. The change appears in
+    the audit log. The request fails if the group is locked or policy
+    prevents the group from posting content.
 
     Args:
         group_id (int):
@@ -138,11 +141,14 @@ def sync(
     client: AuthenticatedClient,
     body: RobloxGroupsApiUpdateGroupDescriptionRequest | RobloxGroupsApiUpdateGroupDescriptionRequest | Unset = UNSET,
 ) -> Any | RobloxGroupsApiGroupDescriptionResponse | None:
-    """Changes the description of a group. Only the group owner or a user with permission to change the
-    group description can call it.
-    The new description goes through text filtering. The change is recorded in the audit log of the
-    group.
-    Callers get an error when the group is locked, or when policy does not allow content for the group.
+    """Update Group Description
+
+     Changes the group description. You must own the group or have
+    permission to change its description.
+
+    The text filter checks the new description. The change appears in
+    the audit log. The request fails if the group is locked or policy
+    prevents the group from posting content.
 
     Args:
         group_id (int):
@@ -170,11 +176,14 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: RobloxGroupsApiUpdateGroupDescriptionRequest | RobloxGroupsApiUpdateGroupDescriptionRequest | Unset = UNSET,
 ) -> Response[Any | RobloxGroupsApiGroupDescriptionResponse]:
-    """Changes the description of a group. Only the group owner or a user with permission to change the
-    group description can call it.
-    The new description goes through text filtering. The change is recorded in the audit log of the
-    group.
-    Callers get an error when the group is locked, or when policy does not allow content for the group.
+    """Update Group Description
+
+     Changes the group description. You must own the group or have
+    permission to change its description.
+
+    The text filter checks the new description. The change appears in
+    the audit log. The request fails if the group is locked or policy
+    prevents the group from posting content.
 
     Args:
         group_id (int):
@@ -205,11 +214,14 @@ async def asyncio(
     client: AuthenticatedClient,
     body: RobloxGroupsApiUpdateGroupDescriptionRequest | RobloxGroupsApiUpdateGroupDescriptionRequest | Unset = UNSET,
 ) -> Any | RobloxGroupsApiGroupDescriptionResponse | None:
-    """Changes the description of a group. Only the group owner or a user with permission to change the
-    group description can call it.
-    The new description goes through text filtering. The change is recorded in the audit log of the
-    group.
-    Callers get an error when the group is locked, or when policy does not allow content for the group.
+    """Update Group Description
+
+     Changes the group description. You must own the group or have
+    permission to change its description.
+
+    The text filter checks the new description. The change appears in
+    the audit log. The request fails if the group is locked or policy
+    prevents the group from posting content.
 
     Args:
         group_id (int):

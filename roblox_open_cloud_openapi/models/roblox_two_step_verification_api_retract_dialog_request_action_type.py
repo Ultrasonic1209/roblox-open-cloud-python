@@ -11,6 +11,7 @@ class RobloxTwoStepVerificationApiRetractDialogRequestActionType(IntEnum):
     VALUE_6 = 6
     VALUE_7 = 7
     VALUE_8 = 8
+    VALUE_9 = 9
 
     def __str__(self) -> str:
         return str(self.value)

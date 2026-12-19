@@ -142,10 +142,13 @@ def sync_detailed(
 ) -> Response[
     Any | RobloxWebWebAPIModelsApiPageResponseRobloxGroupsApiModelsResponseResolvedPermissionsForEntityPageItemResponse
 ]:
-    """Gets the roles of a group and the permissions that the caller has on each role. The caller must be
-    authenticated.
-    The response includes the private roles that the caller can view. All roles are on one page, and the
-    response has no page cursors.
+    """List Resolved Permissions for Group Roles
+
+     Lists the group's roles and your permissions on each role. You must
+    be authenticated. The response includes private roles you can view.
+
+    All roles appear on one page. The API ignores `limit` and `cursor`
+    and returns no page cursors. Use `sortOrder` to order the roles.
 
     Args:
         group_id (int):
@@ -194,10 +197,13 @@ def sync(
     | RobloxWebWebAPIModelsApiPageResponseRobloxGroupsApiModelsResponseResolvedPermissionsForEntityPageItemResponse
     | None
 ):
-    """Gets the roles of a group and the permissions that the caller has on each role. The caller must be
-    authenticated.
-    The response includes the private roles that the caller can view. All roles are on one page, and the
-    response has no page cursors.
+    """List Resolved Permissions for Group Roles
+
+     Lists the group's roles and your permissions on each role. You must
+    be authenticated. The response includes private roles you can view.
+
+    All roles appear on one page. The API ignores `limit` and `cursor`
+    and returns no page cursors. Use `sortOrder` to order the roles.
 
     Args:
         group_id (int):
@@ -239,10 +245,13 @@ async def asyncio_detailed(
 ) -> Response[
     Any | RobloxWebWebAPIModelsApiPageResponseRobloxGroupsApiModelsResponseResolvedPermissionsForEntityPageItemResponse
 ]:
-    """Gets the roles of a group and the permissions that the caller has on each role. The caller must be
-    authenticated.
-    The response includes the private roles that the caller can view. All roles are on one page, and the
-    response has no page cursors.
+    """List Resolved Permissions for Group Roles
+
+     Lists the group's roles and your permissions on each role. You must
+    be authenticated. The response includes private roles you can view.
+
+    All roles appear on one page. The API ignores `limit` and `cursor`
+    and returns no page cursors. Use `sortOrder` to order the roles.
 
     Args:
         group_id (int):
@@ -289,10 +298,13 @@ async def asyncio(
     | RobloxWebWebAPIModelsApiPageResponseRobloxGroupsApiModelsResponseResolvedPermissionsForEntityPageItemResponse
     | None
 ):
-    """Gets the roles of a group and the permissions that the caller has on each role. The caller must be
-    authenticated.
-    The response includes the private roles that the caller can view. All roles are on one page, and the
-    response has no page cursors.
+    """List Resolved Permissions for Group Roles
+
+     Lists the group's roles and your permissions on each role. You must
+    be authenticated. The response includes private roles you can view.
+
+    All roles appear on one page. The API ignores `limit` and `cursor`
+    and returns no page cursors. Use `sortOrder` to order the roles.
 
     Args:
         group_id (int):

@@ -30,10 +30,12 @@ class CreateCampaignRequest:
             assets must already exist and be usable by the caller.
             These are Roblox asset IDs, the same values as Creative.assetId.
         name (str): The display name of the campaign. Required.
-        objective (CreateCampaignRequestObjective): The advertising goal. Required. Can be `PLAYS`, `ENGAGEMENT`, or
-            `ROBUX_SPEND`. `ENGAGEMENT` is the API value for the Qualify for Kids and Select
-            objective in Ads Manager. `ENGAGEMENT` does not support targeting; `ENGAGEMENT` and
-            `ROBUX_SPEND` are not available for every experience.
+        objective (CreateCampaignRequestObjective): The advertising goal. Required. Can be `PLAYS`, `ENGAGEMENT`,
+            `ROBUX_SPEND`, or
+            `LONG_PLAYS`. `ENGAGEMENT` is the API value for the Roblox Kids and Select
+            objective in Ads Manager. `ENGAGEMENT` does not support targeting, and `LONG_PLAYS`
+            does not support age targeting. `ENGAGEMENT` and `ROBUX_SPEND` are not available for
+            every experience.
         payment_type (CreateCampaignRequestPaymentType): How the campaign is paid for. Required. Choose a value that the
             billing account
             supports: `CREDIT_CARD`, `ADS_CREDIT`, `INVOICE`, or `FIAT_WALLET`.

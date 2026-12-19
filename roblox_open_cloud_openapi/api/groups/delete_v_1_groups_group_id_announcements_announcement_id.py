@@ -86,11 +86,16 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """Deletes a published announcement from a group. Any caller who can post announcements in the
-    group can delete any announcement in it, not only their own. A poll on the announcement is
-    deleted too. Drafts cannot be deleted. An ID that does not exist or is a draft returns 400. An
-    ID from another group returns 403. Deleting is recorded in the group's audit log. Returns 405
-    when announcements are not available for the group.
+    """Delete Group Announcement
+
+     Deletes a published announcement and its poll, if any. Anyone with
+    permission to post announcements can delete another author's
+    announcement. Deletion adds an audit log entry.
+
+    - `400` — The announcement doesn't exist or is a draft. You can't
+      delete drafts.
+    - `403` — The announcement belongs to another group.
+    - `405` — Announcements are unavailable for the group.
 
     Args:
         group_id (int):
@@ -122,11 +127,16 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """Deletes a published announcement from a group. Any caller who can post announcements in the
-    group can delete any announcement in it, not only their own. A poll on the announcement is
-    deleted too. Drafts cannot be deleted. An ID that does not exist or is a draft returns 400. An
-    ID from another group returns 403. Deleting is recorded in the group's audit log. Returns 405
-    when announcements are not available for the group.
+    """Delete Group Announcement
+
+     Deletes a published announcement and its poll, if any. Anyone with
+    permission to post announcements can delete another author's
+    announcement. Deletion adds an audit log entry.
+
+    - `400` — The announcement doesn't exist or is a draft. You can't
+      delete drafts.
+    - `403` — The announcement belongs to another group.
+    - `405` — Announcements are unavailable for the group.
 
     Args:
         group_id (int):
