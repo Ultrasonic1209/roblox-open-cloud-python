@@ -18,6 +18,7 @@ from .advertisable_universe import AdvertisableUniverse
 from .affiliate_link import AffiliateLink
 from .affiliate_links_api_error_code import AffiliateLinksApiErrorCode
 from .affiliate_links_api_error_response import AffiliateLinksApiErrorResponse
+from .age_bracket_enum import AgeBracketEnum
 from .age_guidelines_insight import AgeGuidelinesInsight
 from .agent_response import AgentResponse
 from .agent_type import AgentType
@@ -31,6 +32,7 @@ from .alert_storage_resource_type import AlertStorageResourceType
 from .alert_storage_severity import AlertStorageSeverity
 from .alert_storage_webhook_receiver import AlertStorageWebhookReceiver
 from .alert_storage_webhook_receiver_config import AlertStorageWebhookReceiverConfig
+from .allowlist_type_enum import AllowlistTypeEnum
 from .analytics_alert_control_plane_models_alert_condition_input import (
     AnalyticsAlertControlPlaneModelsAlertConditionInput,
 )
@@ -125,6 +127,9 @@ from .assign_role_group_membership_request import AssignRoleGroupMembershipReque
 from .attribute_aggregation_function import AttributeAggregationFunction
 from .audience_estimate_request import AudienceEstimateRequest
 from .audience_estimate_response import AudienceEstimateResponse
+from .audience_reach_notice_key_enum import AudienceReachNoticeKeyEnum
+from .audience_reach_notice_key_enum_notice import AudienceReachNoticeKeyEnumNotice
+from .audience_reach_notice_key_enum_notice_metadata_type_0 import AudienceReachNoticeKeyEnumNoticeMetadataType0
 from .audio_metadata import AudioMetadata
 from .audio_metadata_result import AudioMetadataResult
 from .audio_search_filters_type_0 import AudioSearchFiltersType0
@@ -143,6 +148,11 @@ from .batch_get_product_transaction_volumes_request import BatchGetProductTransa
 from .batch_get_product_transaction_volumes_response import BatchGetProductTransactionVolumesResponse
 from .batch_get_status_request import BatchGetStatusRequest
 from .batch_get_status_response import BatchGetStatusResponse
+from .batch_get_universe_publish_eligibility_request import BatchGetUniversePublishEligibilityRequest
+from .batch_get_universe_publish_eligibility_response import BatchGetUniversePublishEligibilityResponse
+from .batch_get_universe_publish_eligibility_response_universe_eligibilities import (
+    BatchGetUniversePublishEligibilityResponseUniverseEligibilities,
+)
 from .batch_grant_permissions_request import BatchGrantPermissionsRequest
 from .batch_grant_permissions_response import BatchGrantPermissionsResponse
 from .benchmark_data import BenchmarkData
@@ -215,6 +225,8 @@ from .cancel_transfer_request import CancelTransferRequest
 from .capabilities import Capabilities
 from .catalog_item_restriction import CatalogItemRestriction
 from .category import Category
+from .category_group_output import CategoryGroupOutput
+from .category_output import CategoryOutput
 from .category_response import CategoryResponse
 from .category_type import CategoryType
 from .changelog_link import ChangelogLink
@@ -233,6 +245,7 @@ from .chart_tile_metric import ChartTileMetric
 from .chart_tile_metric_aggregation_type_0_type_0 import ChartTileMetricAggregationType0Type0
 from .check_eligibility_response import CheckEligibilityResponse
 from .child_access_reason import ChildAccessReason
+from .chip_status_enum import ChipStatusEnum
 from .client_log import ClientLog
 from .client_status_get_request import ClientStatusGetRequest
 from .client_status_set_request import ClientStatusSetRequest
@@ -320,8 +333,12 @@ from .configure_experience_notifications_list_response import ConfigureExperienc
 from .consumer_configuration_request import ConsumerConfigurationRequest
 from .consumer_configuration_response import ConsumerConfigurationResponse
 from .consumer_usage import ConsumerUsage
+from .content_maturity import ContentMaturity
+from .content_maturity_enum import ContentMaturityEnum
 from .content_message import ContentMessage
 from .content_type import ContentType
+from .core_content_api_error_response import CoreContentApiErrorResponse
+from .core_content_transaction_api_error_code_enum import CoreContentTransactionApiErrorCodeEnum
 from .core_content_transaction_api_error_response import CoreContentTransactionApiErrorResponse
 from .core_content_transaction_api_timestamp import CoreContentTransactionApiTimestamp
 from .create_affiliate_link_request import CreateAffiliateLinkRequest
@@ -396,17 +413,27 @@ from .creator_contact_info import CreatorContactInfo
 from .creator_contact_type import CreatorContactType
 from .creator_devex_data_service_error_code import CreatorDevexDataServiceErrorCode
 from .creator_devex_data_service_error_response import CreatorDevexDataServiceErrorResponse
+from .creator_eligibility_enum import CreatorEligibilityEnum
+from .creator_eligibility_warning_enum import CreatorEligibilityWarningEnum
 from .creator_invoice_readiness_requirement import CreatorInvoiceReadinessRequirement
 from .creator_model_v2_type_0 import CreatorModelV2Type0
+from .creator_notice_key_enum import CreatorNoticeKeyEnum
+from .creator_notice_key_enum_notice import CreatorNoticeKeyEnumNotice
+from .creator_notice_key_enum_notice_metadata_type_0 import CreatorNoticeKeyEnumNoticeMetadataType0
 from .creator_notification import CreatorNotification
 from .creator_notification_category import CreatorNotificationCategory
 from .creator_notification_streams_api_error_code import CreatorNotificationStreamsApiErrorCode
 from .creator_notification_streams_api_error_response import CreatorNotificationStreamsApiErrorResponse
+from .creator_publish_permission_requirement import CreatorPublishPermissionRequirement
+from .creator_publish_permission_tier_requirement import CreatorPublishPermissionTierRequirement
+from .creator_publish_permissions_response import CreatorPublishPermissionsResponse
+from .creator_reach import CreatorReach
 from .creator_store_asset_type_0 import CreatorStoreAssetType0
 from .creator_store_capabilities_model_type_0 import CreatorStoreCapabilitiesModelType0
 from .creator_store_product_type_0 import CreatorStoreProductType0
 from .creator_stream_notification import CreatorStreamNotification
 from .creator_stream_notification_content import CreatorStreamNotificationContent
+from .creator_tier_enum import CreatorTierEnum
 from .creator_type import CreatorType
 from .cross_server_messaging_models_requests_publish_request import CrossServerMessagingModelsRequestsPublishRequest
 from .currency_type import CurrencyType
@@ -689,6 +716,7 @@ from .generic_signal_data import GenericSignalData
 from .get_account_response import GetAccountResponse
 from .get_all_creator_notification_settings_request import GetAllCreatorNotificationSettingsRequest
 from .get_all_creator_notification_settings_response import GetAllCreatorNotificationSettingsResponse
+from .get_allowlist_self_enrollment_eligibility_response import GetAllowlistSelfEnrollmentEligibilityResponse
 from .get_asset_dependencies_page_response import GetAssetDependenciesPageResponse
 from .get_asset_dependencies_request import GetAssetDependenciesRequest
 from .get_asset_dependencies_result import GetAssetDependenciesResult
@@ -707,6 +735,8 @@ from .get_channel_information_response import GetChannelInformationResponse
 from .get_creator_account_info_response import GetCreatorAccountInfoResponse
 from .get_creator_contact_response import GetCreatorContactResponse
 from .get_creator_devex_eligible_robux_response import GetCreatorDevexEligibleRobuxResponse
+from .get_creator_eligibility_response import GetCreatorEligibilityResponse
+from .get_creator_eligibility_response_warning_metadata import GetCreatorEligibilityResponseWarningMetadata
 from .get_creator_invoice_readiness_response import GetCreatorInvoiceReadinessResponse
 from .get_creator_metadata_response import GetCreatorMetadataResponse
 from .get_creator_stream_notifications_by_user_response import GetCreatorStreamNotificationsByUserResponse
@@ -770,6 +800,7 @@ from .get_place_safety_status_by_id_response_place_safety_status_type_0 import (
 from .get_place_version_history_response import GetPlaceVersionHistoryResponse
 from .get_private_server_list_response import GetPrivateServerListResponse
 from .get_requirements_response import GetRequirementsResponse
+from .get_restriction_response import GetRestrictionResponse
 from .get_sales_limit_info_response import GetSalesLimitInfoResponse
 from .get_saves_response_type_0 import GetSavesResponseType0
 from .get_scopes_response import GetScopesResponse
@@ -778,7 +809,12 @@ from .get_session_places_with_versions_response import GetSessionPlacesWithVersi
 from .get_shop_config_response import GetShopConfigResponse
 from .get_start_place_override_response import GetStartPlaceOverrideResponse
 from .get_status_request import GetStatusRequest
+from .get_universe_age_estimation_status_response import GetUniverseAgeEstimationStatusResponse
+from .get_universe_audience_reach_response import GetUniverseAudienceReachResponse
+from .get_universe_chip_status_response import GetUniverseChipStatusResponse
+from .get_universe_creator_eligibility_response import GetUniverseCreatorEligibilityResponse
 from .get_universe_eligibility_response import GetUniverseEligibilityResponse
+from .get_universe_preset_state_response import GetUniversePresetStateResponse
 from .get_update_status_response import GetUpdateStatusResponse
 from .get_upload_material_async_request import GetUploadMaterialAsyncRequest
 from .get_upload_material_async_response import GetUploadMaterialAsyncResponse
@@ -1069,6 +1105,8 @@ from .groups_api_roblox_web_responses_related_entity_type_response_roblox_platfo
     GroupsApiRobloxWebResponsesRelatedEntityTypeResponseRobloxPlatformCoreCreatorTypeType,
 )
 from .head_shape import HeadShape
+from .highly_engaged_players import HighlyEngagedPlayers
+from .highly_engaged_players_status_enum import HighlyEngagedPlayersStatusEnum
 from .hold import Hold
 from .hold_state import HoldState
 from .home_swimlane_ref_type_0 import HomeSwimlaneRefType0
@@ -1483,6 +1521,10 @@ from .power_curve_analysis_result import PowerCurveAnalysisResult
 from .pre_signed_upload_url import PreSignedUploadUrl
 from .presence_api_error_response import PresenceApiErrorResponse
 from .presence_type import PresenceType
+from .preset_category_input import PresetCategoryInput
+from .preset_input import PresetInput
+from .preset_output import PresetOutput
+from .preset_validation_error import PresetValidationError
 from .preview import Preview
 from .preview_ad_credit_conversion_request import PreviewAdCreditConversionRequest
 from .preview_assets_model_type_0 import PreviewAssetsModelType0
@@ -1538,7 +1580,10 @@ from .public_user_universe_payout import PublicUserUniversePayout
 from .publish_dashboard_response import PublishDashboardResponse
 from .publish_draft_request import PublishDraftRequest
 from .publish_draft_response import PublishDraftResponse
+from .publish_preset_version_response import PublishPresetVersionResponse
 from .publish_status import PublishStatus
+from .publishing_fee import PublishingFee
+from .publishing_fee_status_enum import PublishingFeeStatusEnum
 from .publishing_model import PublishingModel
 from .purchase_details_request import PurchaseDetailsRequest
 from .purchase_rev_share_payout import PurchaseRevSharePayout
@@ -1559,6 +1604,7 @@ from .raqi_query import RaqiQuery
 from .ratio_kpi_change_attribution_data import RatioKpiChangeAttributionData
 from .read_memory_store_queue_items_response import ReadMemoryStoreQueueItemsResponse
 from .reason import Reason
+from .reason_enum import ReasonEnum
 from .reason_type import ReasonType
 from .recommendation import Recommendation
 from .recommendation_type import RecommendationType
@@ -1594,6 +1640,7 @@ from .retention_power_curve_data import RetentionPowerCurveData
 from .rev_share_stat_model import RevShareStatModel
 from .revenue_summary_response import RevenueSummaryResponse
 from .revenue_summary_time_frame import RevenueSummaryTimeFrame
+from .revert_to_defaults_response import RevertToDefaultsResponse
 from .review_category_type import ReviewCategoryType
 from .reviews_error import ReviewsError
 from .revision_change import RevisionChange
@@ -4523,6 +4570,7 @@ from .seasonal_benchmark_period_type import SeasonalBenchmarkPeriodType
 from .secret import Secret
 from .secret_paginated_list import SecretPaginatedList
 from .secrets_store_service_problem_details import SecretsStoreServiceProblemDetails
+from .select_status_enum import SelectStatusEnum
 from .seller_onboarding_model import SellerOnboardingModel
 from .server_categorical_signal_configuration import ServerCategoricalSignalConfiguration
 from .server_list_sort_option import ServerListSortOption
@@ -4609,6 +4657,7 @@ from .text_to_speech_service_operation_metadata import TextToSpeechServiceOperat
 from .text_to_speech_service_operation_response import TextToSpeechServiceOperationResponse
 from .text_to_speech_service_status import TextToSpeechServiceStatus
 from .text_to_speech_service_status_details_item import TextToSpeechServiceStatusDetailsItem
+from .threshold_bar_color_enum import ThresholdBarColorEnum
 from .thumbnail import Thumbnail
 from .thumbnail_personalization_api_moderation_status import ThumbnailPersonalizationApiModerationStatus
 from .thumbnail_personalized_config import ThumbnailPersonalizedConfig
@@ -4651,6 +4700,9 @@ from .universe_analytics_insights_api_metric_granularity import UniverseAnalytic
 from .universe_analytics_insights_api_query_filter import UniverseAnalyticsInsightsApiQueryFilter
 from .universe_analytics_insights_api_resource_type import UniverseAnalyticsInsightsApiResourceType
 from .universe_analytics_insights_api_status import UniverseAnalyticsInsightsApiStatus
+from .universe_audience_reach_enum import UniverseAudienceReachEnum
+from .universe_eligibility import UniverseEligibility
+from .universe_eligibility_reasons_metadata import UniverseEligibilityReasonsMetadata
 from .universe_experiment_metric import UniverseExperimentMetric
 from .universe_metric_configuration import UniverseMetricConfiguration
 from .universe_quality_status_response import UniverseQualityStatusResponse
@@ -4724,6 +4776,8 @@ from .upsert_creator_account_info_request import UpsertCreatorAccountInfoRequest
 from .upsert_creator_account_info_response import UpsertCreatorAccountInfoResponse
 from .upsert_creator_contact_request import UpsertCreatorContactRequest
 from .upsert_creator_contact_response import UpsertCreatorContactResponse
+from .upsert_preset_draft_request import UpsertPresetDraftRequest
+from .upsert_preset_draft_response import UpsertPresetDraftResponse
 from .user import User
 from .user_game_vote_request import UserGameVoteRequest
 from .user_game_vote_response import UserGameVoteResponse
@@ -4821,6 +4875,7 @@ __all__ = (
     "AffiliateLink",
     "AffiliateLinksApiErrorCode",
     "AffiliateLinksApiErrorResponse",
+    "AgeBracketEnum",
     "AgeGuidelinesInsight",
     "AgentResponse",
     "AgentType",
@@ -4834,6 +4889,7 @@ __all__ = (
     "AlertStorageSeverity",
     "AlertStorageWebhookReceiver",
     "AlertStorageWebhookReceiverConfig",
+    "AllowlistTypeEnum",
     "AnalyticsAlertControlPlaneModelsAlertConditionInput",
     "AnalyticsAlertControlPlaneModelsAlertConfigSummary",
     "AnalyticsAlertControlPlaneModelsAlertDetailResponse",
@@ -4892,6 +4948,9 @@ __all__ = (
     "AttributeAggregationFunction",
     "AudienceEstimateRequest",
     "AudienceEstimateResponse",
+    "AudienceReachNoticeKeyEnum",
+    "AudienceReachNoticeKeyEnumNotice",
+    "AudienceReachNoticeKeyEnumNoticeMetadataType0",
     "AudioMetadata",
     "AudioMetadataResult",
     "AudioSearchFiltersType0",
@@ -4910,6 +4969,9 @@ __all__ = (
     "BatchGetProductTransactionVolumesResponse",
     "BatchGetStatusRequest",
     "BatchGetStatusResponse",
+    "BatchGetUniversePublishEligibilityRequest",
+    "BatchGetUniversePublishEligibilityResponse",
+    "BatchGetUniversePublishEligibilityResponseUniverseEligibilities",
     "BatchGrantPermissionsRequest",
     "BatchGrantPermissionsResponse",
     "BenchmarkData",
@@ -4982,6 +5044,8 @@ __all__ = (
     "Capabilities",
     "CatalogItemRestriction",
     "Category",
+    "CategoryGroupOutput",
+    "CategoryOutput",
     "CategoryResponse",
     "CategoryType",
     "ChangelogLink",
@@ -5000,6 +5064,7 @@ __all__ = (
     "ChartTileMetricAggregationType0Type0",
     "CheckEligibilityResponse",
     "ChildAccessReason",
+    "ChipStatusEnum",
     "ClientLog",
     "ClientStatusGetRequest",
     "ClientStatusSetRequest",
@@ -5063,8 +5128,12 @@ __all__ = (
     "ConsumerConfigurationRequest",
     "ConsumerConfigurationResponse",
     "ConsumerUsage",
+    "ContentMaturity",
+    "ContentMaturityEnum",
     "ContentMessage",
     "ContentType",
+    "CoreContentApiErrorResponse",
+    "CoreContentTransactionApiErrorCodeEnum",
     "CoreContentTransactionApiErrorResponse",
     "CoreContentTransactionApiTimestamp",
     "CreateAffiliateLinkRequest",
@@ -5135,17 +5204,27 @@ __all__ = (
     "CreatorContactType",
     "CreatorDevexDataServiceErrorCode",
     "CreatorDevexDataServiceErrorResponse",
+    "CreatorEligibilityEnum",
+    "CreatorEligibilityWarningEnum",
     "CreatorInvoiceReadinessRequirement",
     "CreatorModelV2Type0",
+    "CreatorNoticeKeyEnum",
+    "CreatorNoticeKeyEnumNotice",
+    "CreatorNoticeKeyEnumNoticeMetadataType0",
     "CreatorNotification",
     "CreatorNotificationCategory",
     "CreatorNotificationStreamsApiErrorCode",
     "CreatorNotificationStreamsApiErrorResponse",
+    "CreatorPublishPermissionRequirement",
+    "CreatorPublishPermissionsResponse",
+    "CreatorPublishPermissionTierRequirement",
+    "CreatorReach",
     "CreatorStoreAssetType0",
     "CreatorStoreCapabilitiesModelType0",
     "CreatorStoreProductType0",
     "CreatorStreamNotification",
     "CreatorStreamNotificationContent",
+    "CreatorTierEnum",
     "CreatorType",
     "CrossServerMessagingModelsRequestsPublishRequest",
     "CurrencyType",
@@ -5408,6 +5487,7 @@ __all__ = (
     "GetAccountResponse",
     "GetAllCreatorNotificationSettingsRequest",
     "GetAllCreatorNotificationSettingsResponse",
+    "GetAllowlistSelfEnrollmentEligibilityResponse",
     "GetAssetDependenciesPageResponse",
     "GetAssetDependenciesRequest",
     "GetAssetDependenciesResult",
@@ -5422,6 +5502,8 @@ __all__ = (
     "GetCreatorAccountInfoResponse",
     "GetCreatorContactResponse",
     "GetCreatorDevexEligibleRobuxResponse",
+    "GetCreatorEligibilityResponse",
+    "GetCreatorEligibilityResponseWarningMetadata",
     "GetCreatorInvoiceReadinessResponse",
     "GetCreatorMetadataResponse",
     "GetCreatorStreamNotificationsByUserResponse",
@@ -5471,6 +5553,7 @@ __all__ = (
     "GetPlaceVersionHistoryResponse",
     "GetPrivateServerListResponse",
     "GetRequirementsResponse",
+    "GetRestrictionResponse",
     "GetSalesLimitInfoResponse",
     "GetSavesResponseType0",
     "GetScopesResponse",
@@ -5479,7 +5562,12 @@ __all__ = (
     "GetShopConfigResponse",
     "GetStartPlaceOverrideResponse",
     "GetStatusRequest",
+    "GetUniverseAgeEstimationStatusResponse",
+    "GetUniverseAudienceReachResponse",
+    "GetUniverseChipStatusResponse",
+    "GetUniverseCreatorEligibilityResponse",
     "GetUniverseEligibilityResponse",
+    "GetUniversePresetStateResponse",
     "GetUpdateStatusResponse",
     "GetUploadMaterialAsyncRequest",
     "GetUploadMaterialAsyncResponse",
@@ -5706,6 +5794,8 @@ __all__ = (
     "GroupsApiRobloxWebResponsesRelatedEntityTypeResponseRobloxPlatformCoreCreatorType",
     "GroupsApiRobloxWebResponsesRelatedEntityTypeResponseRobloxPlatformCoreCreatorTypeType",
     "HeadShape",
+    "HighlyEngagedPlayers",
+    "HighlyEngagedPlayersStatusEnum",
     "Hold",
     "HoldState",
     "HomepageThumbnail",
@@ -6053,6 +6143,10 @@ __all__ = (
     "PowerCurveAnalysisResult",
     "PresenceApiErrorResponse",
     "PresenceType",
+    "PresetCategoryInput",
+    "PresetInput",
+    "PresetOutput",
+    "PresetValidationError",
     "PreSignedUploadUrl",
     "Preview",
     "PreviewAdCreditConversionRequest",
@@ -6107,7 +6201,10 @@ __all__ = (
     "PublishDashboardResponse",
     "PublishDraftRequest",
     "PublishDraftResponse",
+    "PublishingFee",
+    "PublishingFeeStatusEnum",
     "PublishingModel",
+    "PublishPresetVersionResponse",
     "PublishStatus",
     "PurchaseDetailsRequest",
     "PurchaseRevSharePayout",
@@ -6128,6 +6225,7 @@ __all__ = (
     "RatioKpiChangeAttributionData",
     "ReadMemoryStoreQueueItemsResponse",
     "Reason",
+    "ReasonEnum",
     "ReasonType",
     "Recommendation",
     "RecommendationType",
@@ -6162,6 +6260,7 @@ __all__ = (
     "RetentionPowerCurveData",
     "RevenueSummaryResponse",
     "RevenueSummaryTimeFrame",
+    "RevertToDefaultsResponse",
     "ReviewCategoryType",
     "ReviewsError",
     "RevisionChange",
@@ -7512,6 +7611,7 @@ __all__ = (
     "Secret",
     "SecretPaginatedList",
     "SecretsStoreServiceProblemDetails",
+    "SelectStatusEnum",
     "SellerOnboardingModel",
     "ServerCategoricalSignalConfiguration",
     "ServerListSortOption",
@@ -7598,6 +7698,7 @@ __all__ = (
     "TextToSpeechServiceOperationResponse",
     "TextToSpeechServiceStatus",
     "TextToSpeechServiceStatusDetailsItem",
+    "ThresholdBarColorEnum",
     "Thumbnail",
     "ThumbnailPersonalizationApiModerationStatus",
     "ThumbnailPersonalizedConfig",
@@ -7640,6 +7741,9 @@ __all__ = (
     "UniverseAnalyticsInsightsApiQueryFilter",
     "UniverseAnalyticsInsightsApiResourceType",
     "UniverseAnalyticsInsightsApiStatus",
+    "UniverseAudienceReachEnum",
+    "UniverseEligibility",
+    "UniverseEligibilityReasonsMetadata",
     "UniverseExperimentMetric",
     "UniverseMetricConfiguration",
     "UniverseQualityStatusResponse",
@@ -7707,6 +7811,8 @@ __all__ = (
     "UpsertCreatorAccountInfoResponse",
     "UpsertCreatorContactRequest",
     "UpsertCreatorContactResponse",
+    "UpsertPresetDraftRequest",
+    "UpsertPresetDraftResponse",
     "User",
     "UserGameVoteRequest",
     "UserGameVoteResponse",

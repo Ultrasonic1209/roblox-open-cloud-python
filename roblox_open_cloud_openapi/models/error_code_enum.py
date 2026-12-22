@@ -2,25 +2,13 @@ from enum import StrEnum
 
 
 class ErrorCodeEnum(StrEnum):
-    ALREADYPAID = "AlreadyPaid"
     FEATUREDISABLED = "FeatureDisabled"
-    INSUFFICIENTFUNDS = "InsufficientFunds"
     INTERNALERROR = "InternalError"
+    INVALIDREQUEST = "InvalidRequest"
     NOTAUTHENTICATED = "NotAuthenticated"
-    NOTUNIVERSECREATOR = "NotUniverseCreator"
-    PARTIALREFUNDCONFLICT = "PartialRefundConflict"
-    PENDINGTRANSACTIONCONFLICT = "PendingTransactionConflict"
-    PENDINGTRANSACTIONDOESNOTEXIST = "PendingTransactionDoesNotExist"
-    PENDINGTRANSACTIONNOTELIGIBLEYET = "PendingTransactionNotEligibleYet"
-    PENDINGTRANSACTIONNOTSTALE = "PendingTransactionNotStale"
-    REFUNDABLETRANSACTIONDOESNOTEXIST = "RefundableTransactionDoesNotExist"
-    REFUNDABLETRANSACTIONNOTFOUND = "RefundableTransactionNotFound"
-    REFUNDALREADYPROCESSED = "RefundAlreadyProcessed"
-    REFUNDNOTELIGIBLEYET = "RefundNotEligibleYet"
-    TRANSACTIONNOTFOUND = "TransactionNotFound"
+    TOOMANYUNIVERSES = "TooManyUniverses"
     UNAUTHORIZEDUSERACCESS = "UnauthorizedUserAccess"
     UNIVERSENOTFOUND = "UniverseNotFound"
-    UPSTREAMDEPENDENCYFAILURE = "UpstreamDependencyFailure"
 
     def __str__(self) -> str:
         return str(self.value)
